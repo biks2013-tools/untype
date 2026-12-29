@@ -1,0 +1,7 @@
+# The overlay's tall cards (saved, reminder, naming).
+scale 2
+caption    12   6 188  24 text
+body       12  28 188  26 text
+buttons   202   7  66  46 control
+chips      58  60 158  24 chips
+whole       0   0 274  84 all

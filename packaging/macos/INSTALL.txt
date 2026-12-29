@@ -1,0 +1,71 @@
+untype - installation notes
+===========================
+
+1. Install
+   Drag "untype" onto the "Applications" shortcut in this window.
+   The app is signed with a Developer ID certificate and notarized by Apple,
+   so macOS opens it without any Gatekeeper warning. Requires macOS 14 or later.
+
+2. First launch
+   Open untype from Applications (or Spotlight). untype lives in the menu
+   bar (waveform icon, top right) and has no Dock icon. On the first launch
+   its window opens with an onboarding checklist for the items below.
+   Click the icon for the dropdown: the hotkey switch, push-to-talk or
+   push-to-listen, the mode, the R/T/C/I operators and the hotkeys, plus
+   Transcript (Cmd+1), History (Cmd+2), Settings... (Cmd+,) and Quit.
+   Settings > Prompts shows the refinement and translation prompts; edit
+   one and press Save (Cmd+S) - the next push-to-talk turn already uses it.
+
+3. Permissions (System Settings > Privacy & Security)
+   - Microphone: grant when macOS asks on the first recording.
+   - Device Control and Data Access (macOS 27; called "Accessibility" on
+     macOS 26 and earlier): add untype. Needed for the push-to-talk hotkey
+     and for inserting text into the focused input field.
+   - Input Monitoring: add untype if the hotkey does not fire while another
+     app is in front.
+   After changing a permission, quit and relaunch untype.
+
+4. Provider credentials
+   The welcome screen's "Set keys..." button (also Settings > Credentials >
+   "Edit keys...") stores your provider keys in ~/.tool-agents/untype/.env,
+   readable only by you. Enter at least one speech-to-text key; the LLM keys
+   are only needed if you enable refinement or translation.
+
+   You can also edit that file directly: on the first session start untype
+   creates it as a fully commented template listing every setting with its
+   description and default. Remove the leading "# " on the lines you need:
+
+     SONIOX_API_KEY=...          # default provider
+     ELEVENLABS_API_KEY=...      # alternative provider
+
+   Optional, only if you enable LLM refinement / translation:
+
+     AZURE_OPENAI_API_KEY=...    # default LLM provider
+     AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com
+     AZURE_OPENAI_DEPLOYMENT=<deployment-name>
+     AZURE_OPENAI_API_VERSION=<api-version>
+     GOOGLE_API_KEY=...          # if you switch the LLM provider to google
+     ANTHROPIC_FOUNDRY_API_KEY=...       # Claude on Azure Foundry (provider
+     ANTHROPIC_FOUNDRY_RESOURCE=<name>   #   azure-anthropic, model = deployment
+                                         #   name, e.g. claude-opus-5-5)
+
+   The prompt files the app uses are created in the same folder on first run.
+   Settings left commented out are simply unset: missing required settings
+   are reported as errors, nothing is silently defaulted.
+
+5. Use
+   Push-to-talk (top-bar switch on): hold the hotkey, speak, release.
+   Push-to-listen (switch off): press the hotkey once to start, speak, press
+   it again to stop. While you speak, the words are typed straight into the
+   focused input control and a small waveform shows at the bottom of the
+   screen, with R/T/C/I showing Refine, Translate, Clipboard and Input (press
+   the letter while holding the hotkey to switch one). On release the text is
+   replaced by the refined/translated version as configured and, if enabled,
+   copied to the clipboard. Don't move the cursor while holding the hotkey.
+
+Homebrew alternative: brew tap biks2013-tools/untype && brew install --cask untype
+(upgrades with brew upgrade --cask untype).
+
+Upgrading: replace the app in Applications with the new version; existing
+permissions and settings are kept as long as the app stays signed with the
+same Developer ID.

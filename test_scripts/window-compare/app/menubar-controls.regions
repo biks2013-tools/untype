@@ -1,0 +1,29 @@
+# The dropdown (the popover's window, 346 x 576; its content starts at 13, 13.5).
+scale 2
+brand      22  24  36  38 content
+name       60  27 142  30 text
+state     260  28  62  24 control
+tabs       25  64 296  25 control
+divider1   13  97 320   2 chrome
+hotkey-label 26 112 50 16 text
+hotkey-kbd 86 110  76  19 control
+hotkey-switch 285 109 36 21 control
+mode-label 26 142  50  16 text
+mode       85 137 236  25 control
+hint       26 169 230  17 text
+act-kbd    26 194 123  19 control
+act-text  154 196 164  16 text
+overlay-row 26 235 200 17 text
+overlay-switch 285 232 36 21 control
+experimental-row 26 261 205 17 text
+experimental-switch 285 258 36 21 control
+meeting-label 26 286 55 17 text
+record     81 281 128  27 control
+folder    239 281  86  27 control
+note       26 309 230  15 text
+rows-icons 24 342  24 190 icons
+rows-titles 50 342 135 190 text
+rows-keys 290 342  32 190 text
+version   110 544 124  14 text
+material  200 420  80  60 chrome
+whole      13  14 320 549 all

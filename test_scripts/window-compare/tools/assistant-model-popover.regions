@@ -1,0 +1,8 @@
+scale 2
+window 0 0 460 648 chrome
+popover 229 52 366 130 chrome
+provider 311 78 261 25 control
+model 298 106 274 25 control
+label-provider 256 83 52 13 text
+button-use 249 130 120 32 control
+now 369 139 107 14 text

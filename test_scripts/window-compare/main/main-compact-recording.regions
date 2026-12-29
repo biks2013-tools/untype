@@ -1,0 +1,11 @@
+# main-compact-recording: points from the top left of the capture
+scale 2
+traffic-lights 8 8 62 22 chrome
+toolbar-icons 76 8 56 22 chrome
+brand 4 74 50 50 head
+state 54 82 180 38 head
+record-button 330 74 110 48 head
+live-text 14 124 412 54 text
+operators 12 186 270 28 operators
+waveform 292 186 106 28 operators
+word 392 184 36 30 operators

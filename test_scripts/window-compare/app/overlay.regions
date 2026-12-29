@@ -1,0 +1,5 @@
+# The dictation overlay, 274 x 84 points: "name x y w h group", from the top-left corner.
+scale 2
+content     0   0 274  60 content
+chips      58  60 158  24 chips
+whole       0   0 274  84 all

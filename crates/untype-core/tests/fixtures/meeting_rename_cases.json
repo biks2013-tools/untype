@@ -1,0 +1,212 @@
+[
+  {
+    "after" : [
+      [
+        "Budget-recording-2026-11-11-14-30 (2)/recording-2026-11-11-14-30.transcript.txt",
+        "recording-2026-11-11-14-30/recording-2026-11-11-14-30.transcript.txt"
+      ],
+      [
+        "Budget-recording-2026-11-11-14-30/x",
+        "Budget-recording-2026-11-11-14-30/x"
+      ]
+    ],
+    "error" : "",
+    "folder" : "recording-2026-11-11-14-30",
+    "made" : [
+      "recording-2026-11-11-14-30/recording-2026-11-11-14-30.transcript.txt",
+      "Budget-recording-2026-11-11-14-30/x"
+    ],
+    "main" : "recording-2026-11-11-14-30.transcript.txt",
+    "original" : null,
+    "result" : "Budget-recording-2026-11-11-14-30 (2)",
+    "title" : "Budget"
+  },
+  {
+    "after" : [
+      [
+        "Budget-recording-2026-11-11-14-30 (2)/x",
+        "Budget-recording-2026-11-11-14-30 (2)/x"
+      ],
+      [
+        "Budget-recording-2026-11-11-14-30 (3)/Budget-recording-2026-11-11-14-30 (3).txt",
+        "2026-11-11 14.30/transcript.txt"
+      ],
+      [
+        "Budget-recording-2026-11-11-14-30/x",
+        "Budget-recording-2026-11-11-14-30/x"
+      ]
+    ],
+    "error" : "",
+    "folder" : "2026-11-11 14.30",
+    "made" : [
+      "2026-11-11 14.30/transcript.txt",
+      "Budget-recording-2026-11-11-14-30/x",
+      "Budget-recording-2026-11-11-14-30 (2)/x"
+    ],
+    "main" : "transcript.txt",
+    "original" : null,
+    "result" : "Budget-recording-2026-11-11-14-30 (3)",
+    "title" : "Budget"
+  },
+  {
+    "after" : [
+      [
+        "Budget-recording-2026-11-11-14-30/Budget-recording-2026-11-11-14-30.txt",
+        "Budget-recording-2026-11-11-14-30/Budget-recording-2026-11-11-14-30.txt"
+      ]
+    ],
+    "error" : "",
+    "folder" : "Budget-recording-2026-11-11-14-30",
+    "made" : [
+      "Budget-recording-2026-11-11-14-30/Budget-recording-2026-11-11-14-30.txt"
+    ],
+    "main" : "Budget-recording-2026-11-11-14-30.txt",
+    "original" : null,
+    "result" : "Budget-recording-2026-11-11-14-30",
+    "title" : "Budget"
+  },
+  {
+    "after" : [
+      [
+        "Budget-recording-2026-11-11-14-30/Budget-recording-2026-11-11-14-30.txt",
+        "Budget-recording-2026-11-11-14-30/transcript.txt"
+      ]
+    ],
+    "error" : "",
+    "folder" : "Budget-recording-2026-11-11-14-30",
+    "made" : [
+      "Budget-recording-2026-11-11-14-30/transcript.txt"
+    ],
+    "main" : "transcript.txt",
+    "original" : null,
+    "result" : "Budget-recording-2026-11-11-14-30",
+    "title" : "Budget"
+  },
+  {
+    "after" : [
+      [
+        "Σύνοψη-Μαρία-Notes/a.md",
+        "Notes/a.md"
+      ]
+    ],
+    "error" : "",
+    "folder" : "Notes",
+    "made" : [
+      "Notes/a.md"
+    ],
+    "main" : "transcript.txt",
+    "original" : null,
+    "result" : "Σύνοψη-Μαρία-Notes",
+    "title" : "Σύνοψη · Μαρία"
+  },
+  {
+    "after" : [
+      [
+        "New-Notes/New-Notes.txt",
+        "Notes/Notes.txt"
+      ],
+      [
+        "New-Notes/transcript.txt",
+        "Notes/transcript.txt"
+      ]
+    ],
+    "error" : "",
+    "folder" : "Notes",
+    "made" : [
+      "Notes/transcript.txt",
+      "Notes/Notes.txt"
+    ],
+    "main" : "Notes.txt",
+    "original" : null,
+    "result" : "New-Notes",
+    "title" : "New"
+  },
+  {
+    "after" : [
+      [
+        "Notes/Notes.txt",
+        "Notes/transcript.txt"
+      ]
+    ],
+    "error" : "",
+    "folder" : "Notes",
+    "made" : [
+      "Notes/transcript.txt"
+    ],
+    "main" : "transcript.txt",
+    "original" : null,
+    "result" : "Notes",
+    "title" : " // "
+  },
+  {
+    "after" : [
+      [
+        "New-one-recording-2026-11-11-14-30/New-one-recording-2026-11-11-14-30.txt",
+        "2026-11-11 14.30 – Old/2026-11-11 14.30 – Old.txt"
+      ],
+      [
+        "New-one-recording-2026-11-11-14-30/transcript.original.txt",
+        "2026-11-11 14.30 – Old/transcript.original.txt"
+      ]
+    ],
+    "error" : "",
+    "folder" : "2026-11-11 14.30 – Old",
+    "made" : [
+      "2026-11-11 14.30 – Old/2026-11-11 14.30 – Old.txt",
+      "2026-11-11 14.30 – Old/transcript.original.txt"
+    ],
+    "main" : "2026-11-11 14.30 – Old.txt",
+    "original" : "transcript.original.txt",
+    "result" : "New-one-recording-2026-11-11-14-30",
+    "title" : "New: one"
+  },
+  {
+    "after" : [
+      [
+        "Q1-recording-2026-11-11-14-30/recording-Z.transcript.txt",
+        "a-recording-2026-11-11-14-30/recording-Z.transcript.txt"
+      ],
+      [
+        "Q1-recording-2026-11-11-14-30/recording-a.transcript.original.txt",
+        "a-recording-2026-11-11-14-30/recording-a.transcript.original.txt"
+      ],
+      [
+        "Q1-recording-2026-11-11-14-30/recording-a.transcript.txt",
+        "a-recording-2026-11-11-14-30/recording-a.transcript.txt"
+      ],
+      [
+        "Q1-recording-2026-11-11-14-30/recording-b.transcript.txt",
+        "a-recording-2026-11-11-14-30/recording-b.transcript.txt"
+      ]
+    ],
+    "error" : "",
+    "folder" : "a-recording-2026-11-11-14-30",
+    "made" : [
+      "a-recording-2026-11-11-14-30/recording-b.transcript.txt",
+      "a-recording-2026-11-11-14-30/recording-a.transcript.txt",
+      "a-recording-2026-11-11-14-30/recording-a.transcript.original.txt",
+      "a-recording-2026-11-11-14-30/recording-Z.transcript.txt"
+    ],
+    "main" : "recording-Z.transcript.txt",
+    "original" : "recording-a.transcript.original.txt",
+    "result" : "Q1-recording-2026-11-11-14-30",
+    "title" : "Q1"
+  },
+  {
+    "after" : [
+      [
+        "other/x",
+        "other/x"
+      ]
+    ],
+    "error" : "“missing-recording-2026-11-11-14-30” couldn’t be moved to “ROOT” because either the former doesn’t exist, or the folder containing the latter doesn’t exist.",
+    "folder" : "missing-recording-2026-11-11-14-30",
+    "made" : [
+      "other/x"
+    ],
+    "main" : "transcript.txt",
+    "original" : null,
+    "result" : "",
+    "title" : "Q1"
+  }
+]

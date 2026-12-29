@@ -1,0 +1,12 @@
+# Points from the window's top-left corner (title bar included); frames from the Swift view dump.
+scale 2
+title-bar          0   0 460  28 chrome
+headline          18  46 245  19 text
+current           18  77 144  15 text
+notes-box         18 104 424 220 chrome
+notes-text        26 112 379  90 text
+status            18 336 406  42 text
+button-skip       11 385 130  32 control
+button-page      135 385 111  32 control
+button-later     257 385  62  32 control
+button-install   313 385 136  32 control

@@ -1,0 +1,26 @@
+# main-events: points from the top left of the capture
+scale 2
+traffic-lights 8 8 62 22 chrome
+sidebar-button 76 8 28 22 chrome
+brand 214 0 84 38 toolbar
+monitor-header 10 52 66 14 sidebar
+row-history 8 78 204 28 sidebar
+row-events 8 118 204 28 sidebar
+status-header 10 166 60 14 sidebar
+status-card 8 192 204 122 sidebar
+divider 218 300 5 400 sidebar
+background 500 735 200 20 content
+record-button 815 4 172 44 toolbar
+refresh 992 20 24 20 toolbar
+permissions 1025 20 25 20 toolbar
+appearance 1057 20 25 20 toolbar
+settings 1089 20 27 20 toolbar
+compact 1124 20 29 20 toolbar
+capsule-end 1150 8 14 44 toolbar
+status-strip 239 53 660 29 content
+list-title 239 94 160 34 content
+button-copy 1014 99 75 26 buttons
+button-save 1093 99 70 26 buttons
+filters 239 138 382 22 events
+lines 247 178 520 216 events
+panel 239 170 923 576 events

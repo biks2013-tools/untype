@@ -1,0 +1,17 @@
+# Push-to-Act, 440 x 345, on a selection without an alternative model.
+scale 2
+title      16  16 120  20 text
+characters 290 18 134  18 text
+selected   16  47 408  46 text
+model-title 16 105  60 14 text
+model      16 124 300  23 control
+operators-title 16 159 80 14 text
+operators  16 178 310  52 control
+translation-title 16 242 90 14 text
+translation 16 261 300 23 control
+divider    16 296 408   1 chrome
+footer     16 310 200  18 text
+cancel    294 305  66  28 control
+run       360 305  68  28 control
+material  330 100  90  80 chrome
+whole       0   0 440 345 all

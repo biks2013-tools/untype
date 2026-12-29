@@ -1,0 +1,27 @@
+.DS_Store
+target/
+node_modules/
+.build/
+*.dSYM/
+*.log
+# The localhost certificate of a recorder's test server: made again by the recorder, never published.
+*.pem
+# This machine only: where cargo writes (the project is on a shared volume, where rustc cannot build).
+.cargo/config.toml
+# What the recorders of test_scripts/swift-recorders make: built again by their scripts.
+test_scripts/swift-recorders/**/build/
+test_scripts/swift-recorders/**/work/
+test_scripts/swift-recorders/**/ModuleCache/
+test_scripts/swift-recorders/**/bin
+test_scripts/swift-recorders/**/*.txt
+test_scripts/swift-recorders/**/.env
+test_scripts/swift-recorders/**/pid
+test_scripts/swift-recorders/protocol/fold/f
+test_scripts/swift-recorders/protocol/fold/p
+test_scripts/swift-recorders/protocol/fold/q
+test_scripts/swift-recorders/resolver/harness
+test_scripts/swift-recorders/stt/asg
+test_scripts/swift-recorders/text/pg
+test_scripts/swift-recorders/text/sp
+test_scripts/swift-recorders/uistate/t/d
+!test_scripts/swift-recorders/**/licenses/*.txt

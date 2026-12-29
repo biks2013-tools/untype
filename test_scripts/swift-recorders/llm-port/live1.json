@@ -1,0 +1,376 @@
+[
+  {
+    "body" : "OiBrZWVwDQoNCmRhdGE6IHsiYSI6MX0NCg0KZXZlbnQ6IHgKZGF0YTp7ImIiOjJ9CgogZGF0YTogIHsiYyI6M30gCmRhdGE6CmRhdGE6IMKgCmRhdGF4OiBubwpkYXRhIDogbm8KZGF0YTogW0RPTkVdCmRhdGE6IHsiYWZ0ZXIiOjF9Cgo=",
+    "mode" : "perform",
+    "path" : "/sse",
+    "status" : 200
+  },
+  {
+    "mode" : "stream",
+    "path" : "/sse",
+    "payloads" : [
+      "{\"a\":1}",
+      "{\"b\":2}",
+      "{\"c\":3}"
+    ]
+  },
+  {
+    "body" : "ZGF0YTogYeKAqGIKZGF0YTogY8KFZGF0YTogZA1kYXRhOiBlC2RhdGE6IGYKZGF0YTog/wpkYXRhOsyBeApkYXRhOiDMgXkK77u/ZGF0YTogYm9tCmRhdGE6IFtET05FXSAKZGF0YTogeg==",
+    "mode" : "perform",
+    "path" : "/sse-odd",
+    "status" : 200
+  },
+  {
+    "mode" : "stream",
+    "path" : "/sse-odd",
+    "payloads" : [
+      "a",
+      "c",
+      "d",
+      "e",
+      "f",
+      "�",
+      "́y"
+    ]
+  },
+  {
+    "body" : "eyJlcnJvciI6Im5vIn0=",
+    "mode" : "perform",
+    "path" : "/err401",
+    "status" : 401
+  },
+  {
+    "error" : {
+      "kind" : "auth",
+      "localized" : "LLM HTTP 401: {\"error\":\"no\"}",
+      "message" : "LLM HTTP 401: {\"error\":\"no\"}",
+      "status" : 401
+    },
+    "mode" : "stream",
+    "path" : "/err401",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "body" : "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4",
+    "mode" : "perform",
+    "path" : "/err500",
+    "status" : 500
+  },
+  {
+    "error" : {
+      "kind" : "server",
+      "localized" : "LLM HTTP 500: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+      "message" : "LLM HTTP 500: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+      "status" : 500
+    },
+    "mode" : "stream",
+    "path" : "/err500",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1001,
+      "other" : "The request timed out."
+    },
+    "mode" : "perform",
+    "path" : "/slow"
+  },
+  {
+    "error" : {
+      "kind" : "timeout",
+      "localized" : "LLM request timeout: The request timed out.",
+      "message" : "LLM request timeout: The request timed out.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "path" : "/slow",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1005,
+      "other" : "The network connection was lost."
+    },
+    "mode" : "perform",
+    "path" : "/cut"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: The network connection was lost.",
+      "message" : "LLM request network: The network connection was lost.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "path" : "/cut",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1005,
+      "other" : "The network connection was lost."
+    },
+    "mode" : "perform",
+    "path" : "/cutsse"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: The network connection was lost.",
+      "message" : "LLM request network: The network connection was lost.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "path" : "/cutsse",
+    "payloads" : [
+      "1"
+    ]
+  },
+  {
+    "body" : "ZGF0YTogUE9TVCBhdXRoPTAgdHlwZT0xCg==",
+    "mode" : "perform",
+    "path" : "/redirect307",
+    "status" : 200
+  },
+  {
+    "mode" : "stream",
+    "path" : "/redirect307",
+    "payloads" : [
+      "POST auth=0 type=1"
+    ]
+  },
+  {
+    "body" : "ZGF0YTogR0VUIGF1dGg9MCB0eXBlPTAK",
+    "mode" : "perform",
+    "path" : "/redirect302",
+    "status" : 200
+  },
+  {
+    "mode" : "stream",
+    "path" : "/redirect302",
+    "payloads" : [
+      "GET auth=0 type=0"
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1007,
+      "other" : "too many HTTP redirects"
+    },
+    "mode" : "perform",
+    "path" : "/redirect-loop"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: too many HTTP redirects",
+      "message" : "LLM request network: too many HTTP redirects",
+      "status" : null
+    },
+    "mode" : "stream",
+    "path" : "/redirect-loop",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "body" : "",
+    "mode" : "perform",
+    "path" : "/empty",
+    "status" : 200
+  },
+  {
+    "mode" : "stream",
+    "path" : "/empty",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1005,
+      "other" : "The network connection was lost."
+    },
+    "mode" : "perform",
+    "path" : "/close"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: The network connection was lost.",
+      "message" : "LLM request network: The network connection was lost.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "path" : "/close",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "body" : "ZGF0YTogMApkYXRhOiAxCmRhdGE6IDIKZGF0YTogMwo=",
+    "mode" : "perform",
+    "path" : "/slowdrip",
+    "status" : 200
+  },
+  {
+    "mode" : "stream",
+    "path" : "/slowdrip",
+    "payloads" : [
+      "0",
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1005,
+      "other" : "The network connection was lost."
+    },
+    "mode" : "perform",
+    "path" : "/nolength-cut"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: The network connection was lost.",
+      "message" : "LLM request network: The network connection was lost.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "path" : "/nolength-cut",
+    "payloads" : [
+
+    ]
+  },
+  {
+    "error" : {
+      "code" : -1004,
+      "other" : "Could not connect to the server."
+    },
+    "mode" : "perform",
+    "url" : "http://127.0.0.1:1/"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: Could not connect to the server.",
+      "message" : "LLM request network: Could not connect to the server.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "url" : "http://127.0.0.1:1/"
+  },
+  {
+    "error" : {
+      "code" : -1003,
+      "other" : "A server with the specified hostname could not be found."
+    },
+    "mode" : "perform",
+    "url" : "https://no-such-host.invalid/"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: A server with the specified hostname could not be found.",
+      "message" : "LLM request network: A server with the specified hostname could not be found.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "url" : "https://no-such-host.invalid/"
+  },
+  {
+    "error" : {
+      "code" : -1002,
+      "other" : "unsupported URL"
+    },
+    "mode" : "perform",
+    "url" : "nope/x"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: unsupported URL",
+      "message" : "LLM request network: unsupported URL",
+      "status" : null
+    },
+    "mode" : "stream",
+    "url" : "nope/x"
+  },
+  {
+    "error" : {
+      "code" : -1,
+      "other" : "unknown error"
+    },
+    "mode" : "perform",
+    "url" : "ftp://127.0.0.1:1/x"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: unknown error",
+      "message" : "LLM request network: unknown error",
+      "status" : null
+    },
+    "mode" : "stream",
+    "url" : "ftp://127.0.0.1:1/x"
+  },
+  {
+    "error" : {
+      "code" : -1001,
+      "other" : "The request timed out."
+    },
+    "mode" : "perform",
+    "url" : "https://127.0.0.1:18473/sse"
+  },
+  {
+    "error" : {
+      "kind" : "timeout",
+      "localized" : "LLM request timeout: The request timed out.",
+      "message" : "LLM request timeout: The request timed out.",
+      "status" : null
+    },
+    "mode" : "stream",
+    "url" : "https://127.0.0.1:18473/sse"
+  },
+  {
+    "error" : {
+      "code" : -1002,
+      "other" : "unsupported URL"
+    },
+    "mode" : "perform",
+    "url" : "foo://x/y"
+  },
+  {
+    "error" : {
+      "kind" : "network",
+      "localized" : "LLM request network: unsupported URL",
+      "message" : "LLM request network: unsupported URL",
+      "status" : null
+    },
+    "mode" : "stream",
+    "url" : "foo://x/y"
+  },
+  {
+    "cancel" : "perform",
+    "error" : {
+      "code" : -999,
+      "other" : "cancelled"
+    }
+  },
+  {
+    "cancel" : "stream",
+    "payloads" : [
+      "0"
+    ]
+  }
+]

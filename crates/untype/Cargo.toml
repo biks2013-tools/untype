@@ -1,0 +1,40 @@
+[package]
+name = "untype"
+description = "The untype app and CLI: port of Sources/untype and of the SwiftUI part of Sources/UntypeMac, drawn with GPUI."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+gpui-kit.workspace = true
+gpui-lib.workspace = true
+untype-core.workspace = true
+untype-mac.workspace = true
+tokio.workspace = true
+objc2.workspace = true
+block2.workspace = true
+objc2-foundation.workspace = true
+objc2-app-kit.workspace = true
+objc2-core-foundation.workspace = true
+raw-window-handle.workspace = true
+jiff.workspace = true
+dispatch2.workspace = true
+futures-util.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+url.workspace = true
+tempfile.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+async-trait.workspace = true
+bytes.workspace = true
+libc.workspace = true
+
+# Construction switches, one per window group (removed when all are complete).
+[features]
+default = ["ui-app", "ui-main", "ui-settings", "ui-tools"]
+ui-app = []
+ui-main = []
+ui-settings = []
+ui-tools = []

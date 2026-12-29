@@ -1,0 +1,33 @@
+# Made by regions_from_dump.py from the view dump of the Swift app.
+scale 2
+sidebar-8-38                 8.0    38.0   200.0    30.0 sidebar
+sidebar-8-81                 8.0    81.0   200.0    30.0 sidebar
+sidebar-8-111                8.0   111.0   200.0    30.0 sidebar
+sidebar-8-141                8.0   141.0   200.0    30.0 sidebar
+sidebar-8-184                8.0   184.0   200.0    30.0 sidebar
+sidebar-8-214                8.0   214.0   200.0    30.0 sidebar
+sidebar-8-244                8.0   244.0   200.0    30.0 sidebar
+sidebar-8-274                8.0   274.0   200.0    30.0 sidebar
+sidebar-8-317                8.0   317.0   200.0    30.0 sidebar
+header-235-9               235.0     9.5    68.5    19.0 header
+header-235-29              235.0    29.5   322.0    13.0 header
+footer-235-45              235.0    53.0   594.0   174.0 footer
+text-245-257               245.0   257.0   169.5    16.0 text
+text-245-293               245.0   293.0   223.0    16.0 text
+switch-803-294             803.0   294.0    28.0    16.0 switch
+footer-235-329             235.0   329.0   589.0    39.0 footer
+text-245-398               245.0   398.0    31.5    16.0 text
+text-245-434               245.0   434.0    40.5    16.0 text
+text-505-435               505.0   435.0   188.5    16.0 text
+button-693-428             693.5   428.0    86.5    32.0 button
+button-774-428             774.0   428.0    63.0    32.0 button
+text-245-474               245.0   474.0   238.5    16.0 text
+switch-803-475             803.0   475.0    28.0    16.0 switch
+footer-235-510             235.0   510.0   595.0    65.0 footer
+text-245-605               245.0   605.0    45.5    16.0 text
+stepper-812-638            812.0   638.5    18.0     1.5 stepper
+scroller-845-53            845.0    53.0    15.0   587.0 scroller
+header-all                 216.0     0.0   644.0    53.0 header
+version                      8.0   607.0   200.0    33.0 sidebar
+whole-sidebar                0.0    30.0   216.0   610.0 whole
+whole-pane                 216.0     0.0   644.0   626.0 whole

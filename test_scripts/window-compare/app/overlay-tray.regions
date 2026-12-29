@@ -1,0 +1,10 @@
+# The overlay's open tray.
+scale 2
+translate   8   8  50  18 text
+choices    58   8  84  18 control
+record    160   7  60  21 control
+icons     220   8  44  18 control
+title      30  30 214  14 text
+detail     30  44 214  13 text
+chips      58  52 158  30 chips
+whole       0   0 274  84 all

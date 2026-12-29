@@ -1,0 +1,8 @@
+scale 2
+divider1   13  65 320   2 chrome
+hotkey-kbd 86  78  76  19 control
+overlay-switch 285 200 36 21 control
+on-now     26 278 140  16 text
+note       26 300 210  15 text
+rows-titles 50 333 135 190 text
+whole      13  14 320 540 all

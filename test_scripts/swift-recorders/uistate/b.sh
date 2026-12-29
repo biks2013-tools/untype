@@ -1,0 +1,1 @@
+cd /private/tmp/claude-501/s/411994933016/scratchpad/rerec/uistate && python3 gen.py && cd pkg && swift build --scratch-path ../build --product Rec 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "error:" -A3 | cut -c1-240| grep -v "^\[" | head -${1:-60}

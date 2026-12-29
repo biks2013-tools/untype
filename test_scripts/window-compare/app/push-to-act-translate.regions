@@ -1,0 +1,14 @@
+# Push-to-Act, 440 x 338, on a whole field with an alternative model.
+scale 2
+title      16  16 120  20 text
+characters 180 18 244  18 text
+selected   16  47 408  31 text
+model      16 109 330  23 control
+operators  16 163 320  52 control
+translation 16 246 310 23 control
+divider    16 281 408   1 chrome
+footer     16 294 230  28 text
+cancel    294 294  66  28 control
+run       360 294  68  28 control
+material  330  90  90  60 chrome
+whole       0   0 440 338 all

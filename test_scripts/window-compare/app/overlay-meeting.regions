@@ -1,0 +1,8 @@
+scale 2
+dot        44  20  19  19 content
+texts      62  14  56  31 text
+bars      121  18  80  22 content
+stop      204  15  28  28 control
+card       30   4 214  52 content
+chips      58  60 158  24 chips
+whole       0   0 274  84 all

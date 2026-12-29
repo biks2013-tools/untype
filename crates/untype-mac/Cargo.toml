@@ -1,0 +1,70 @@
+[package]
+name = "untype-mac"
+description = "Port of the non-UI part of the Swift module UntypeMac: runtime, protocol controller, hotkeys, focused-input delivery, audio, meeting recording, UI settings store."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+agent-rustlib.workspace = true
+untype-core = { workspace = true, features = ["protocol", "meeting"] }
+tokio.workspace = true
+reqwest.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+bytes.workspace = true
+url.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+jiff.workspace = true
+uuid.workspace = true
+base64.workspace = true
+sha2.workspace = true
+flate2.workspace = true
+regex.workspace = true
+fancy-regex.workspace = true
+unicode-segmentation.workspace = true
+unicode-normalization.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+libc.workspace = true
+objc2.workspace = true
+block2.workspace = true
+dispatch2.workspace = true
+objc2-foundation.workspace = true
+objc2-app-kit.workspace = true
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-application-services.workspace = true
+objc2-av-foundation.workspace = true
+objc2-avf-audio.workspace = true
+objc2-core-audio.workspace = true
+objc2-core-audio-types.workspace = true
+objc2-audio-toolbox.workspace = true
+objc2-core-media.workspace = true
+objc2-screen-capture-kit.workspace = true
+objc2-user-notifications.workspace = true
+objc2-security.workspace = true
+objc2-pdf-kit.workspace = true
+objc2-image-io.workspace = true
+objc2-uniform-type-identifiers.workspace = true
+objc2-carbon.workspace = true
+objc2-core-ml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# During the port each group of modules is behind a feature (see untype-core).
+[features]
+default = ["data", "text", "audio", "hotkeys", "models", "runtime", "recorder", "cli", "app"]
+data = []
+runtime = ["data", "text"]
+text = ["data"]
+audio = ["data"]
+hotkeys = ["data"]
+models = ["data"]
+recorder = ["audio"]
+cli = ["runtime", "recorder", "models", "hotkeys"]
+app = ["cli"]
