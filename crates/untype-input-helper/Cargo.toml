@@ -3,6 +3,7 @@ name = "untype-input-helper"
 description = "Port of Sources/untype-input-helper: delivers text to the focused input on behalf of the CLI."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish.workspace = true
 
 [dependencies]

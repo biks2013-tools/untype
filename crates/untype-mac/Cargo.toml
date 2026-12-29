@@ -3,6 +3,7 @@ name = "untype-mac"
 description = "Port of the non-UI part of the Swift module UntypeMac: runtime, protocol controller, hotkeys, focused-input delivery, audio, meeting recording, UI settings store."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish.workspace = true
 build = "build.rs"
 

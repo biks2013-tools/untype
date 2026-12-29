@@ -3,6 +3,7 @@ name = "untype-core"
 description = "Port of the Swift module UntypeCore: configuration, speech providers, model calls, protocol, meeting and video formats."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish.workspace = true
 
 [dependencies]

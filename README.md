@@ -37,6 +37,10 @@ scripts/package-macos-app.sh --bundle-id com.example.untype --version 0.1.0 --bu
 The controls come from [gpui-lib](https://github.com/BikS2013-worktrail/gpui-lib), the agent's loop from
 [Agent-RustLib](https://github.com/BikS2013-worktrail/Agent-RustLib).
 
+## Licence
+
+MIT (`LICENSE`), except for others' work below, which keeps its own licence.
+
 ## Others' work
 
 WebRTC's echo canceller (`vendor/UntypeAEC/licenses`); the voice model ERes2Net and voice prints computed from FLEURS

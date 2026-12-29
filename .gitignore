@@ -25,3 +25,5 @@ test_scripts/swift-recorders/text/pg
 test_scripts/swift-recorders/text/sp
 test_scripts/swift-recorders/uistate/t/d
 !test_scripts/swift-recorders/**/licenses/*.txt
+# The pane of action items writes it, with paths of this machine.
+docs/action-items.html

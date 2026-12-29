@@ -11,8 +11,6 @@
   `src/catalog.json` of Agent-RustLib. **On that library since 2026-12-29, in build 126**: Claude was not asked for real through it (no key that works
   outside the app); OpenAI, Gemini and Azure were, with tools and a picture. Some models in it are no longer offered by their providers (`gpt-5-mini`, `gemini-2.5-flash`).
 - **Never tried live, or no record of it**: the quality of the echo cancellation. A whole meeting was recorded by the user on 2026-12-29 (build 124): 86 lines of transcript, saved to Apple Notes too, by the event log.
-- **`latency_paths_timestamps_and_errors_are_swifts` fails where a file `/private/tmp/x` exists** (2026-12-29): the path then resolves to `/tmp/x`. The test should use a name of its own.
-- **No licence** in this repository, `gpui-lib` and `Agent-RustLib`: public to read, but nobody else may use them until one is chosen.
 - **The recorded fixtures still hold cases of the removed parts** (`cli_group.json`, `models_group.json`, `audio_group.json`,
   `ui_model.json`): the tests leave them out; they go when the fixtures are recorded again.
 
@@ -58,6 +56,8 @@
 
 ## Completed
 
+- 2026-12-29: **MIT licence** for this repository, `gpui-lib` and `Agent-RustLib` (the user's choice).
+- 2026-12-29: `latency_paths_timestamps_and_errors_are_swifts` failed because of a stray file `/private/tmp/x` (the path then resolves to `/tmp/x`). The file was deleted at the user's word.
 - 2026-12-29: **untype-2 became untype and replaced the Swift app** (build 130, `com.local.untype`, Developer ID, notarized): released in `untype-s`
   (`v0.1.0-b130`), in the Homebrew cask, and tried: the Swift build 112 offered it by itself, installed it and restarted as 130; no setting was lost. Notarization and
   the disk image ran for the first time. The programs no longer hold the home folder of whoever builds. Released from the uncommitted tree that became
