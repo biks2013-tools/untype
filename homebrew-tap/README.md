@@ -1,6 +1,6 @@
 # homebrew-untype
 
-Homebrew tap for [untype](https://github.com/BikS2013-tools-history/untype-s), push-to-talk voice dictation for macOS with optional LLM refinement and translation. The cask installs the notarized `untype.app` from the project's GitHub Releases.
+Homebrew tap for [untype](https://github.com/biks2013-tools/untype), push-to-talk voice dictation for macOS with optional LLM refinement and translation. The cask installs the notarized `untype.app` from the project's GitHub Releases.
 
 ## Install
 
@@ -33,10 +33,10 @@ brew uninstall --zap --cask untype  # also removes prompts, UI state and the lat
 
 ## Maintainers
 
-This repository is the Homebrew tap that `brew tap biks2013-tools/untype` clones. It is maintained from the application repository [BikS2013-tools-history/untype-s](https://github.com/BikS2013-tools-history/untype-s), folder `homebrew-tap/`: edit there and publish here, never commit here directly. After each release:
+This repository is the Homebrew tap that `brew tap biks2013-tools/untype` clones. It is maintained from the application repository [biks2013-tools/untype](https://github.com/biks2013-tools/untype), folder `homebrew-tap/`: edit there and publish here, never commit here directly. After each release:
 
 ```bash
-# in untype-s
+# in untype
 scripts/update-homebrew-cask.sh --version <version> --build <N> --sha256 <dmg sha256> --push
 git push origin main
 ```

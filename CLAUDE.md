@@ -49,9 +49,9 @@
 
 </structure-and-conventions>
 
-# untype (folder Untype-2)
+# untype
 
-untype for the Mac, in Rust: since build 130 (2026-12-29) it is `untype.app` (`com.local.untype`) and replaces the Swift app it
+untype for the Mac, in Rust (folder `untype`, until 2026-12-29 `Untype-2`; a link with the old name stays beside it): since build 130 (2026-12-29) it is `untype.app` (`com.local.untype`) and replaces the Swift app it
 was ported from (`../untype-s`, build 112, commit `4be0338`). Public repository: `biks2013-tools/untype`; the history before it is
 in a private archive (remote `archive`, branches `archive-main` and `deck`): never push those to `origin`.
 What serves the iPhone app is **not here**: the video digest, channels, the video agent, spoken conversation, web search and the
@@ -79,7 +79,8 @@ What was ported behaves like the Swift app: same algorithms, strings, file forma
 - Rust 1.100.1 (`rust-toolchain.toml`): GPUI 0.3.0 does not build with 1.98.1.
 - `cargo test -p untype-core`, `cargo test -p untype-mac`, `cargo run -p untype -- ui`.
 - The installed app is `/Applications/untype.app`, installed by Homebrew (`biks2013-tools/untype/untype`). Package: `scripts/package-macos-app.sh --bundle-id com.local.untype --version 0.1.0 --build <n> --sign-identity 2C7D6068C232BA74073D56085DDBB04E5F14DF30 --notary-profile untype-notary --dmg`. Always this identity (Developer ID): macOS ties the permissions to it, and the updater of installed copies refuses any other.
-- Releases (dmg, notarized zip, `SHA256SUMS`, tag `v<version>-b<build>`) go to `untype-s` (`BikS2013-tools-history/untype-s`), where the updater of every installed copy and the Homebrew cask look; then the cask in `biks2013-tools/homebrew-untype`. That repository must stay public. The build number only goes up.
+- Releases (dmg, notarized zip, `SHA256SUMS`, tag `v<version>-b<build>`) go to this repository, `biks2013-tools/untype`; then the cask: `scripts/update-homebrew-cask.sh … --push`. The build number only goes up. The repository must stay public.
+- **Copies up to build 130 look for updates in `BikS2013-tools-history/untype-s`** (through GitHub's redirect from `biks2013-tools/untype-s`; never create a repository of that name). The next release, the first whose updater looks here, goes to both repositories with the same files; so does each one after it while copies up to 130 are in use. That repository must stay public until then.
 - A test app needs another `--bundle-id` and `--app-name`; with the real `~/.tool-agents/untype/`, only one of the two may run.
 - No version-control operation unless the user asks for it.
 
@@ -91,7 +92,7 @@ What was ported behaves like the Swift app: same algorithms, strings, file forma
 
 ## Tools
 
-None yet.
+- `scripts/update-homebrew-cask.sh` — writes the Homebrew cask of a published release and publishes `homebrew-tap/` to `biks2013-tools/homebrew-untype`. Docs: `docs/tools/update-homebrew-cask.md`.
 
 ## Controls
 

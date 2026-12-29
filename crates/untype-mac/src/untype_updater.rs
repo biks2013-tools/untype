@@ -244,7 +244,7 @@ pub enum UntypeUpdateInstaller {}
 
 impl UntypeUpdateInstaller {
     pub const LATEST_RELEASE_URL: &'static str =
-        "https://api.github.com/repos/biks2013-tools/untype-s/releases/latest";
+        "https://api.github.com/repos/biks2013-tools/untype/releases/latest";
 
     /// A GET with Swift's headers and limits: a generic client name (nothing
     /// about the user or the Mac), and 60 s without any data at most.

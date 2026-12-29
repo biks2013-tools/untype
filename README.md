@@ -4,7 +4,7 @@ Push-to-talk voice dictation for the Mac, in Rust: hold a hotkey, speak, release
 are typed while you speak; a language model can refine, translate or answer them. It also records meetings with a transcript and an
 assistant, and can keep to your voice alone when others speak around you ("Only my voice", judged on the Mac).
 
-It replaces the Swift app of [untype-s](https://github.com/BikS2013-tools-history/untype-s), whose releases page it keeps using.
+It replaces the Swift app of [untype-s](https://github.com/BikS2013-tools-history/untype-s).
 
 ## Install
 
@@ -12,7 +12,7 @@ It replaces the Swift app of [untype-s](https://github.com/BikS2013-tools-histor
 brew install --cask biks2013-tools/untype/untype
 ```
 
-or the disk image from the [releases](https://github.com/BikS2013-tools-history/untype-s/releases/latest). Apple silicon, macOS 14 or later;
+or the disk image from the [releases](https://github.com/biks2013-tools/untype/releases/latest). Apple silicon, macOS 14 or later;
 signed and notarized. You need a key of your own for one speech provider (Soniox, ElevenLabs or Google). First steps:
 [`packaging/macos/INSTALL.txt`](packaging/macos/INSTALL.txt).
 

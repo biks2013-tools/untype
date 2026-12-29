@@ -2,10 +2,10 @@ cask "untype" do
   version "0.1.0,130"
   sha256 "2b6139636a9b69d8cf6b6176e2191365f8f0aac2c80ff9e2f90335c3de24dafc"
 
-  url "https://github.com/BikS2013-tools-history/untype-s/releases/download/v#{version.csv.first}-b#{version.csv.second}/untype-#{version.csv.first}.dmg"
+  url "https://github.com/biks2013-tools/untype/releases/download/v#{version.csv.first}-b#{version.csv.second}/untype-#{version.csv.first}.dmg"
   name "untype"
   desc "Push-to-talk voice dictation with optional LLM refinement and translation"
-  homepage "https://github.com/BikS2013-tools-history/untype-s"
+  homepage "https://github.com/biks2013-tools/untype"
 
   livecheck do
     url :url
