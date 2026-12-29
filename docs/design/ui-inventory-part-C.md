@@ -1,6 +1,6 @@
 # Part C: Settings window, Prompts pane, menu-bar icon and dropdown, update window
 
-Source folder: `untype-s/Sources/UntypeMac/`. Abbreviations used for `file:line`:
+Source folder: `Sources/UntypeMac/` of https://github.com/BikS2013-tools-history/untype-s. Abbreviations used for `file:line`:
 
 | Abbr. | File |
 |---|---|

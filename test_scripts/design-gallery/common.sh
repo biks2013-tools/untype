@@ -5,6 +5,6 @@
 HERE="${0:A:h}"
 REPO="${HERE:h:h}"
 SPEC="$REPO/crates/untype/examples/design_gallery.spec"
-SWIFT_SOURCE="${UNTYPE_SWIFT_REPO:?set UNTYPE_SWIFT_REPO to the untype-s checkout}/Sources/UntypeMac/UntypeDesignSystem.swift"
+SWIFT_SOURCE="${UNTYPE_SWIFT_REPO:?set UNTYPE_SWIFT_REPO to a clone of https://github.com/BikS2013-tools-history/untype-s}/Sources/UntypeMac/UntypeDesignSystem.swift"
 RUST_GALLERY="${CARGO_TARGET_DIR:?set CARGO_TARGET_DIR to the cargo target folder (see .cargo/config.toml)}/debug/examples/design_gallery"
 mkdir -p "$DESIGN_GALLERY_WORK/shots"

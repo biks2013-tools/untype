@@ -1,5 +1,5 @@
-import re
-src=open("/Volumes/My Shared Files/aiwork/tools/untype-s/Sources/UntypeCore/MeetingTranscript.swift",encoding="utf8").read()
+import os,re
+src=open(os.environ["UNTYPE_SWIFT_REPO"]+"/Sources/UntypeCore/MeetingTranscript.swift",encoding="utf8").read()
 def block(name):
     b=re.search(name+r' = """\n(.*?)\n    """',src,re.S).group(1)
     s="\n".join(l[4:] if l.startswith("    ") else l for l in b.split("\n"))

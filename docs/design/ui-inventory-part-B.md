@@ -1,6 +1,6 @@
 # UI inventory, part B: overlay, caret indicator, credentials editor, onboarding, mini view, hotkey monitors
 
-Sources (all under `untype-s/Sources/UntypeMac/`):
+Sources (all under `Sources/UntypeMac/` of https://github.com/BikS2013-tools-history/untype-s):
 
 - `NUL` = `NativeUntypeUILauncher.swift` lines 4439–7773 (read in full). References outside that range are marked "(outside range)" and given only where a view here depends on them.
 - `OL` = `UntypeOverlayLayout.swift` (whole file, 184 lines)

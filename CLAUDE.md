@@ -52,7 +52,7 @@
 # untype
 
 untype for the Mac, in Rust (folder `untype`, until 2026-12-29 `Untype-2`; a link with the old name stays beside it): since build 130 (2026-12-29) it is `untype.app` (`com.local.untype`) and replaces the Swift app it
-was ported from (`../untype-s`, build 112, commit `4be0338`). Public repository: `biks2013-tools/untype`; the history before it is
+was ported from (https://github.com/BikS2013-tools-history/untype-s, build 112, commit `4be0338`). Public repository: `biks2013-tools/untype`; the history before it is
 in a private archive (remote `archive`, branches `archive-main` and `deck`): never push those to `origin`.
 What serves the iPhone app is **not here**: the video digest, channels, the video agent, spoken conversation, web search and the
 tools for contacts, calendar and work mail were moved to `../Untype-iOS-2` on 2026-12-28, and must not come back. Windows is
@@ -61,7 +61,7 @@ GPUI through `gpui-kit` (GPUI + `gpui-component`).
 
 What was ported behaves like the Swift app: same algorithms, strings, file formats, files under
 `~/.tool-agents/untype/`, hotkeys, windows and their behaviour. What was added since is in
-`docs/design/project-design.md`. `../untype-s` is the reference and is never edited from here.
+`docs/design/project-design.md`. The Swift app is no longer on this disk: where it has to be read, clone that repository.
 
 ## Where things are
 

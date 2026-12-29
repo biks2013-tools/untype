@@ -27,7 +27,7 @@ not start the app.
 
 ```sh
 export REFERENCE_UI_WORK=<a folder on the local disk>     # used here: ~/.cache/untype-2/reference-ui
-export UNTYPE_SWIFT_REPO=<path to untype-s>
+export UNTYPE_SWIFT_REPO=<a clone of https://github.com/BikS2013-tools-history/untype-s>
 test_scripts/reference-ui/build.sh                        # about 30 s after the first build
 test_scripts/reference-ui/run_scene.sh settings-speech light [seconds]
 DUMP_VIEWS=1 test_scripts/reference-ui/run_scene.sh settings-speech dark

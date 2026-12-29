@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Port of ../untype-s/scripts/package-macos-app.sh: the same bundle, built with cargo.
+# Port of the Swift project's scripts/package-macos-app.sh: the same bundle, built with cargo.
 # Differences: work folders on the local disk (cargo and codesign misbehave on the
 # shared folder) and a check of the SDK stamp.
 set -euo pipefail

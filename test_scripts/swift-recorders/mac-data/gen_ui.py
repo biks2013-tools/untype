@@ -1,5 +1,5 @@
-import re
-sw=open("/Volumes/My Shared Files/aiwork/tools/untype-s/Sources/UntypeMac/UntypeUISettings.swift").read().split("\n")
+import os,re
+sw=open(os.environ["UNTYPE_SWIFT_REPO"]+"/Sources/UntypeMac/UntypeUISettings.swift").read().split("\n")
 def snake(n): return re.sub(r'([A-Z])',lambda m:'_'+m.group(1).lower(),n)
 def ty(t):
     o=t.endswith("?"); t=t.rstrip("?")

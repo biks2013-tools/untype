@@ -1,5 +1,5 @@
-import re
-src=open('/Volumes/My Shared Files/aiwork/tools/untype-s/Sources/UntypeMac/UntypeCommand.swift').read()
+import os,re
+src=open(os.environ["UNTYPE_SWIFT_REPO"]+'/Sources/UntypeMac/UntypeCommand.swift').read()
 t=open('/private/tmp/claude-501/s/411994933016/scratchpad/cli/command.tpl').read()
 for name in ['helpText','videoDigestUsage','videoTalkUsage','videoAgentUsage','videoChannelsUsage']:
     m=re.search(r'let '+name+r' = """\n(.*?)\n    """',src,re.S)

@@ -1,6 +1,6 @@
 # Plan 001 — Rust port of the Mac app
 
-Source: `../untype-s` at commit `4be0338` (Mac build 112). 47,136 lines of Swift in scope
+Source: https://github.com/BikS2013-tools-history/untype-s at commit `4be0338` (Mac build 112). 47,136 lines of Swift in scope
 (`UntypeCore` 19,380; `UntypeMac` 27,756, of which about 15,000 are SwiftUI views), 731 tests.
 
 State values: `todo`, `in progress`, `ported` (code and tests pass), `reviewed` (compared line by

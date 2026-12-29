@@ -1,6 +1,6 @@
 # Part D: transcription window, meeting assistant, Push-to-Act pop-up, video windows, notifications
 
-Source folder: `untype-s/Sources/UntypeMac/`. Abbreviations used for references:
+Source folder: `Sources/UntypeMac/` of https://github.com/BikS2013-tools-history/untype-s. Abbreviations used for references:
 
 - **TW** = `TranscriptionWindow.swift`, **MA** = `MeetingAssistant.swift`, **PA** = `PushToActPanel.swift`, **VC** = `VideoConversationWindow.swift`, **VD** = `VideoDigestWindow.swift`
 - **NL** = `NativeUntypeUILauncher.swift` (only cited for wiring), **Core/** = `Sources/UntypeCore/`

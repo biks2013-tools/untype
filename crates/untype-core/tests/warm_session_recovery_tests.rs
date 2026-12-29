@@ -56,7 +56,7 @@ fn warm_session_recovery_does_not_retry_configuration_or_auth_failures() {
 fn event_log_persists_diagnostics_but_never_dictated_text() {
     let temp = tempfile::tempdir().unwrap();
     // As in Swift, the log's folder does not exist yet.
-    let directory = temp.path().join("untype-s-tests").join("log");
+    let directory = temp.path().join("untype-tests").join("log");
     let log = UntypeEventLogFile::new(directory.join("events.log"));
 
     log.append("session.state: stopped (transcriber-error)");
@@ -77,7 +77,7 @@ fn event_log_persists_diagnostics_but_never_dictated_text() {
 #[test]
 fn event_log_rotates_past_its_limit() {
     let temp = tempfile::tempdir().unwrap();
-    let directory = temp.path().join("untype-s-tests").join("log");
+    let directory = temp.path().join("untype-tests").join("log");
     let log = UntypeEventLogFile::new(directory.join("events.log"));
     let line = format!("diagnostic.info: {}", "x".repeat(10_000));
     for _ in 0..(UntypeEventLogFile::MAX_BYTES / 10_000 + 5) {

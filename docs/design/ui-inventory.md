@@ -8,7 +8,7 @@ This document is the base for rebuilding the untype windows with GPUI (`crates/u
 4. **Consolidated tables**: every window, panel, popover, sheet, menu and dialog; every SF Symbol; every animation; the system controls; the view structs; tooltips, shortcuts and the rest.
 5. **Per-file detail** (parts A to D): every view with its line range, layout values and observed model.
 
-Swift sources are in `untype-s/Sources/UntypeMac/`; a reference `File.swift:123` is a line of a file in that folder. All measurements were taken on macOS 27.3.1, on a display of scale 2, with the blue system accent.
+Swift sources are in `Sources/UntypeMac/` of https://github.com/BikS2013-tools-history/untype-s; a reference `File.swift:123` is a line of a file in that folder. All measurements were taken on macOS 27.3.1, on a display of scale 2, with the blue system accent.
 
 ---
 
@@ -203,7 +203,7 @@ Reproduce (the scripts are in `test_scripts/design-gallery/`; Python runs with `
 
 ```sh
 export DESIGN_GALLERY_WORK=<a folder on the local disk>
-export UNTYPE_SWIFT_REPO=<path to untype-s>
+export UNTYPE_SWIFT_REPO=<a clone of https://github.com/BikS2013-tools-history/untype-s>
 export CARGO_TARGET_DIR=<the target-dir of .cargo/config.toml>
 test_scripts/design-gallery/build.sh                 # copies UntypeDesignSystem.swift, builds both galleries
 test_scripts/design-gallery/run_swift.sh light       # also: dark
@@ -292,7 +292,7 @@ GPUI API names below were checked in the sources of `gpui 0.3.0`, `gpui-componen
 
 # Part 4. Consolidated tables
 
-Built from the four per-file parts (Part 5) and checked against the sources in `untype-s/Sources/UntypeMac/`. A reference `File.swift:123` is a line of a file in that folder; after a comma, a bare number is another line of the same file. "Default" means the code sets nothing and SwiftUI or AppKit decides. *(platform)* marks macOS behaviour that is not in the code and should be checked in the running app. Detail pointers: "A 1.2" is section 1.2 of part A. The parts give a type's range from its attribute line (`@MainActor`); this file gives the line of the declaration itself, so a start can differ by one.
+Built from the four per-file parts (Part 5) and checked against the sources in `Sources/UntypeMac/` there. A reference `File.swift:123` is a line of a file in that folder; after a comma, a bare number is another line of the same file. "Default" means the code sets nothing and SwiftUI or AppKit decides. *(platform)* marks macOS behaviour that is not in the code and should be checked in the running app. Detail pointers: "A 1.2" is section 1.2 of part A. The parts give a type's range from its attribute line (`@MainActor`); this file gives the line of the declaration itself, so a start can differ by one.
 
 Deployment target: macOS 14. The app is an accessory (`setActivationPolicy(.accessory)`, NativeUntypeUILauncher.swift:39): no Dock icon.
 

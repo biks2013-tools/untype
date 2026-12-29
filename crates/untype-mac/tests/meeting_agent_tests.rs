@@ -491,7 +491,7 @@ fn only_a_packaged_app_is_its_own_helper() {
     assert_eq!(untype_mac::meeting_assistant::MeetingAssistantInstallation::bundled(), None, "a test is no app");
 }
 
-/// `UNTYPE_TEST_APP=/path/untype-2.app cargo test … -- --ignored a_packaged_app`
+/// `UNTYPE_TEST_APP=/path/untype.app cargo test … -- --ignored a_packaged_app`
 #[tokio::test]
 #[ignore = "needs a packaged app"]
 async fn a_packaged_app_lists_its_models() {

@@ -1,8 +1,8 @@
-# Porting conventions (Swift `untype-s` → Rust `Untype-2`)
+# Porting conventions (Swift → Rust)
 
-The source of truth is the Swift project at `../untype-s` (Mac scope: `Sources/UntypeCore`,
+The source of truth is the Swift project https://github.com/BikS2013-tools-history/untype-s (Mac scope: `Sources/UntypeCore`,
 `Sources/UntypeMac`, `Sources/untype`, `Sources/untype-input-helper`, and their tests under
-`Tests/`). `ios/` is out of scope. Never edit anything under `../untype-s`.
+`Tests/`). `ios/` is out of scope. Never edit anything there.
 
 The goal is an exact copy: same algorithms, same constants, same strings, same file formats, same
 order of side effects. When the Swift code does something that looks odd, port it as it is and add

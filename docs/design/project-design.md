@@ -1,6 +1,6 @@
-# Untype-2 — project design
+# untype — project design
 
-Always current. The behaviour itself is specified by the Swift project (`../untype-s`,
+Always current. The behaviour itself is specified by the Swift project (https://github.com/BikS2013-tools-history/untype-s,
 `docs/design/project-design.md` and `project-functions.md` there); this document covers only what
 is particular to the Rust copy.
 

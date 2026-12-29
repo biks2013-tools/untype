@@ -4,8 +4,8 @@ You are porting part of a Swift macOS app to Rust, exactly. Read this whole brie
 `docs/design/porting-conventions.md` before writing code.
 
 ## Where things are
-- Swift source of truth (read-only, never edit): `/Volumes/My Shared Files/aiwork/tools/untype-s` — `Sources/UntypeCore`, `Sources/UntypeMac`; tests in `Tests/UntypeCoreTests`, `Tests/UntypeMacTests` (Swift Testing, `@Test func`).
-- Rust workspace: `/Volumes/My Shared Files/aiwork/tools/Untype-2`.
+- Swift source of truth (read-only, never edit): a clone of https://github.com/BikS2013-tools-history/untype-s — `Sources/UntypeCore`, `Sources/UntypeMac`; tests in `Tests/UntypeCoreTests`, `Tests/UntypeMacTests` (Swift Testing, `@Test func`).
+- Rust workspace: the folder of this repository.
 - Scratchpad for throw-away files: `/private/tmp/claude-501/s/411994933016/scratchpad/` (make your own subfolder).
 
 ## The foundation that exists — use it, copy its patterns
@@ -21,7 +21,7 @@ You are porting part of a Swift macOS app to Rust, exactly. Read this whole brie
 
 ## Proof of exactness
 1. Port every Swift test that covers your files — same name in snake_case, same inputs, same expected values. Never weaken or drop a test to make it pass. Put them in `crates/<crate>/tests/<swift_test_file_snake_case>.rs` (if that file already exists with a few tests ported, add to it).
-2. Where Swift tests are thin, do what the foundation did: write a small Swift program in the scratchpad that calls the real Swift code (the package builds with `swift build` — do NOT build inside the untype-s folder; copy what you need or use a scratch package that depends on it by path with its own `--scratch-path` in the scratchpad), record its outputs for many inputs as a JSON fixture under `crates/<crate>/tests/fixtures/`, and compare the Rust port against the fixture. Do this for every non-trivial pure function and every encoder.
+2. Where Swift tests are thin, do what the foundation did: write a small Swift program in the scratchpad that calls the real Swift code (the package builds with `swift build` — do NOT build inside that clone; copy what you need or use a scratch package that depends on it by path with its own `--scratch-path` in the scratchpad), record its outputs for many inputs as a JSON fixture under `crates/<crate>/tests/fixtures/`, and compare the Rust port against the fixture. Do this for every non-trivial pure function and every encoder.
 3. Network code: the Swift code has mockable transports (`RealtimeWebSocketClient`, `LLMHTTPClient`, …). Keep the same seams as traits; tests use mocks exactly as the Swift tests do; the live implementations use `tokio-tungstenite` / `reqwest`. The frames and request bodies sent must be byte-identical to Swift's wherever Swift's output is deterministic; headers, URLs, query strings, timeouts and retry counts identical.
 
 ## Rules

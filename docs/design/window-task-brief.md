@@ -1,6 +1,6 @@
 # Standing brief for the window-building tasks
 
-Goal: an exact Rust copy of the macOS app in `../untype-s` (Swift, the source of truth, **never edited**). All logic is ported (`crates/untype-core`, `crates/untype-mac`). The windows are rebuilt with GPUI in `crates/untype`. The result must look and behave exactly like the Swift app: sizes, spacing, colours in light and dark, texts, states, animations, keyboard, focus, scrolling, tooltips, menus.
+Goal: an exact Rust copy of the macOS app in https://github.com/BikS2013-tools-history/untype-s (Swift, the source of truth, **never edited**). All logic is ported (`crates/untype-core`, `crates/untype-mac`). The windows are rebuilt with GPUI in `crates/untype`. The result must look and behave exactly like the Swift app: sizes, spacing, colours in light and dark, texts, states, animations, keyboard, focus, scrolling, tooltips, menus.
 
 ## Read first
 1. `docs/design/ui-architecture.md` — in full. Its decisions are final; its last section is a list of rules.
@@ -29,7 +29,7 @@ Goal: an exact Rust copy of the macOS app in `../untype-s` (Swift, the source of
 - Everything that shows windows or captures runs through `test_scripts/with-screen.sh <command>` (one at a time across all agents). Hold it for one scene at a time and as briefly as possible.
 - Correct until each region matches, or the rest is one of the inexactnesses already listed in `ui-architecture.md`; give numbers for what remains. Look at the pictures yourself too: a mean hides a wrong word.
 - Behaviour that needs no input events is exercised in the process (focus calls, `performClick`, model changes). Everything else goes on a checklist for the user.
-- Run cargo from the Untype-2 folder only (its config keeps the target folder on the local disk). `CARGO_TARGET_DIR=~/.cache/untype-2/target` for the scripts.
+- Run cargo from the folder of this repository only (its config keeps the target folder on the local disk). `CARGO_TARGET_DIR=~/.cache/untype-2/target` for the scripts.
 
 ## Report
 Files and Swift lines covered; table of scenes with mean / >8 % per region group, light and dark; what does not match and why; defects found in ported code; behaviour exercised and not exercised; what the integration must wire; a manual checklist. State plainly what was not verified.

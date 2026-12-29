@@ -1,5 +1,5 @@
 //! Port of the non-UI part of the Swift module `UntypeMac`
-//! (../untype-s/Sources/UntypeMac). One Swift file is one module here; see
+//! (Sources/UntypeMac of untype-s). One Swift file is one module here; see
 //! docs/design/porting-conventions.md.
 
 // --- Groups under construction (see Cargo.toml [features]) ---
