@@ -2,7 +2,7 @@
 
 The tap that `brew tap biks2013-tools/untype` clones is https://github.com/biks2013-tools/homebrew-untype. It is maintained
 only here, in `homebrew-tap/` (casks of untype and of untype studio, README); nothing is committed in the tap directly.
-It was moved from untype-s on 2026-12-29.
+It was moved here from the Swift project on 2026-12-29.
 
 After a release is published in `biks2013-tools/untype`:
 

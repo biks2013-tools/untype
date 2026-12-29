@@ -8,7 +8,9 @@ This document is the base for rebuilding the untype windows with GPUI (`crates/u
 4. **Consolidated tables**: every window, panel, popover, sheet, menu and dialog; every SF Symbol; every animation; the system controls; the view structs; tooltips, shortcuts and the rest.
 5. **Per-file detail** (parts A to D): every view with its line range, layout values and observed model.
 
-Swift sources are in `Sources/UntypeMac/` of https://github.com/BikS2013-tools-history/untype-s; a reference `File.swift:123` is a line of a file in that folder. All measurements were taken on macOS 27.3.1, on a display of scale 2, with the blue system accent.
+This is the record of what was measured in December 2026. A reference `File.swift:123` is a line of a file in `Sources/UntypeMac/` of
+the Swift app at build 112; it says where a value came from, and nobody needs to look it up: the code in `crates/untype` decides. All
+measurements were taken on macOS 27.3.1, on a display of scale 2, with the blue system accent.
 
 ---
 
@@ -128,7 +130,7 @@ Not yet in the design system, to add when a window needs them: multi-line text w
 
 ## 1.5 SF Symbols
 
-The 93 symbols the app uses, with size, weight, colour and line of each use, are in Part 4 ("SF Symbols"). The generated table covers 80 symbols at the sizes 6.5, 7, 7.5, 9, 9.5, 10, 11, 11.5, 12, 13, 14, 15, 16, 18, 20, 22 and the five weights. Symbols or sizes of Part 4 that are missing from it must be added when their window is built: add the name to `test_scripts/design-gallery/symbol_names.txt` (or the size to `tableSizes` in the Swift gallery's `main.swift`) and run the Swift gallery once with `GALLERY_SYMBOL_NAMES=<that file> GALLERY_SYMBOL_TABLE=<path of sf_symbol_table.rs>`; it measures the frames with SwiftUI and writes the file.
+The 93 symbols the app uses, with size, weight, colour and line of each use, are in Part 4 ("SF Symbols"). The generated table covers 80 symbols at the sizes 6.5, 7, 7.5, 9, 9.5, 10, 11, 11.5, 12, 13, 14, 15, 16, 18, 20, 22 and the five weights. For a symbol, size or weight outside it `sf_symbols.rs` takes AppKit's frame, which can be half a point too tall (the program that measured the table was removed on 2026-12-29).
 
 A symbol with no font in code takes the font of its context (body 13 regular, or the control's font); symbols inside system controls (`.controlSize(.small)` buttons, toolbar items, menus) are sized by the control: those need a capture of the real control (listed as open points at the end of Part 4).
 
@@ -199,22 +201,17 @@ What does not match, and why:
 - **One glyph tie**: where a glyph position falls exactly on a rounding boundary, float arithmetic can pick the other side (one glyph in 263 cells).
 - **Blur of detailed content under a material**: not available in GPUI.
 
-Reproduce (the scripts are in `test_scripts/design-gallery/`; Python runs with `-I`, standard library and `sips` only):
+The comparison with the Swift gallery is no longer made (2026-12-29). The gallery of this app is shown and captured with:
 
 ```sh
 export DESIGN_GALLERY_WORK=<a folder on the local disk>
-export UNTYPE_SWIFT_REPO=<a clone of https://github.com/BikS2013-tools-history/untype-s>
 export CARGO_TARGET_DIR=<the target-dir of .cargo/config.toml>
-test_scripts/design-gallery/build.sh                 # copies UntypeDesignSystem.swift, builds both galleries
-test_scripts/design-gallery/run_swift.sh light       # also: dark
-test_scripts/design-gallery/run_rust.sh light
-test_scripts/design-gallery/compare.sh light         # per cell and per kind; --only <cell> for one cell
-test_scripts/design-gallery/compare_pressed.sh light
+cargo build -p untype --example design_gallery
+test_scripts/design-gallery/run_rust.sh light        # also: dark
 GALLERY_MEASURE=1 GALLERY_SECONDS=8 "$CARGO_TARGET_DIR/debug/examples/design_gallery"   # text widths and colours against AppKit
-rm -rf "$DESIGN_GALLERY_WORK/swift-gallery/.build"   # when done
 ```
 
-The gallery windows are ordinary windows that close by themselves after `GALLERY_SECONDS`; nothing sends keyboard or mouse events to the system. To change the cells, edit `test_scripts/design-gallery/genspec.py` and run `python3 -I test_scripts/design-gallery/genspec.py crates/untype/examples/design_gallery.spec`; both galleries read the same file.
+The gallery window closes by itself after `GALLERY_SECONDS`; nothing sends keyboard or mouse events to the system. To change the cells, edit `test_scripts/design-gallery/genspec.py` and run `python3 -I test_scripts/design-gallery/genspec.py crates/untype/examples/design_gallery.spec`.
 
 ---
 

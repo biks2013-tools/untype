@@ -1,5 +1,5 @@
 //! The reference scenes of the app shell: overlay, caret indicator, menu-bar dropdown, status-item
-//! menu, Push-to-Act, with the scripted state of `test_scripts/reference-ui/swift/Scenes.swift`.
+//! menu, Push-to-Act, each with a scripted state.
 //!
 //! `SCENE=<name> SCENE_APPEARANCE=light|dark`; `SCENE_UPTIME` moves the frozen clock (1000). Prints
 //! `CAPTURE <name> <window id>` when the window is ready and quits by itself. Run it with

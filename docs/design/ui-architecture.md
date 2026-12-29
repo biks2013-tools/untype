@@ -14,11 +14,11 @@ that differ by more than 8.
 
 | Tool | What it does |
 |---|---|
-| `test_scripts/reference-ui/` | Shows any real view of the Swift app in its real window, with a scripted model state, without starting the app, and captures it by window id. Also writes the AppKit view tree of the window (`.views.txt`: class, frame, alignment insets, control size, bezel style of every view). See its `README.md`. |
+| The reference harness (removed 2026-12-29) | Showed the real views of the Swift app and captured them; the pictures decided the numbers below. |
 | `crates/untype/examples/drawn_fields_probe.rs` | Behaviour of the drawn text fields (typing, dead keys, undo, Edit menu, Tab, Return, wheel, secrets) and what Accessibility tells of them, asked from another process. |
 | `crates/untype/examples/shell_blocks_probe.rs` | One probe per shell building block: menus, sheets, the popover, the file panels, the non-activating panels, multi-line text. |
 | `test_scripts/design-gallery/run_fields_probe.sh`, `run_shell_probe.sh` | Run a probe; the second also captures its windows by id. |
-| `test_scripts/design-gallery/regions.py` | Compares two captures region by region (`settings-speech.regions`), finds the best shift, writes side-by-side pictures. |
+| `regions.py` (removed 2026-12-29) | Compared two captures region by region. |
 
 No probe sends keyboard or mouse events. Behaviour is driven from inside the process: focus through
 GPUI's own focus calls, values through `performClick`, `sendAction` and `insertText:`, menus and
@@ -26,13 +26,12 @@ modal panels through `shell::after_delay_in_common_modes`.
 
 ```sh
 export CARGO_TARGET_DIR=~/.cache/untype-2/target DESIGN_GALLERY_WORK=~/.cache/untype-2/design-gallery
-export REFERENCE_UI_WORK=~/.cache/untype-2/reference-ui
 cargo build -p untype --examples                       # from the repository folder
 test_scripts/with-screen.sh test_scripts/design-gallery/run_fields_probe.sh light
 test_scripts/design-gallery/run_shell_probe.sh sheet-own light
 ```
 
-The reference harness and the probes both need the key window: the scripts wait for each other.
+The probes need the key window: start them through `test_scripts/with-screen.sh`.
 
 ---
 
@@ -424,11 +423,9 @@ turns each callback into `cx.notify()` on the main thread through a channel drai
    `shell::after_delay_in_common_modes`.
 9. File panels: `shell::panels::open_panel` / `save_panel` (`runModal`, as the Swift app), not
    `cx.prompt_for_paths`.
-10. Compare by regions (`regions.py compare … --shift`), per control and per state, in both
-    appearances, with the window key in both captures: a switch that is on is accent-coloured in a
-    key window and grey otherwise, and that alone is a mean of 50 to 70 on its region.
-11. Captures need the key window. The reference harness and the probes wait for each other; do not
-    run two capturing scripts of the same kind at once.
+10. Look at every state in both appearances with the window key: a switch that is on is accent-coloured in a key window and
+    grey otherwise.
+11. Captures need the key window: run one capturing script at a time (`test_scripts/with-screen.sh`).
 
 ## File panels (table of Part 4, rows 23 and 24)
 

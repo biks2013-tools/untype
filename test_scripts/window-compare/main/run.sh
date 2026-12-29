@@ -2,7 +2,7 @@
 # usage: run.sh <scene> light|dark
 # Runs one scene of crates/untype/examples/main_window_scenes.rs in a temporary home with an empty
 # environment and captures its window by window id into $MAIN_COMPARE_WORK/<scene>-<appearance>.png
-# (with -sheet.png / -sheet2.png cut out of it, as the reference harness does). `probe`: only runs.
+# (with -sheet.png / -sheet2.png cut out of it). `probe`: only runs.
 # Takes the screen lock for the scene. Repeats (up to 4 times) when the window was not key.
 : "${MAIN_COMPARE_WORK:=$HOME/.cache/untype-2/main-compare}"
 : "${CARGO_TARGET_DIR:=$HOME/.cache/untype-2/target}"
@@ -17,7 +17,7 @@ BIN="$CARGO_TARGET_DIR/debug/examples/main_window_scenes"
 # No network, no child process, no microphone or camera, whatever the scene does.
 profile='(version 1)(allow default)(deny network-outbound (remote ip))(deny network-outbound (remote unix-socket (path-literal "/private/var/run/mDNSResponder")))(deny process-fork)(deny device-microphone)(deny device-camera)'
 for attempt in 1 2 3 4; do
-  # Never leave an older picture behind: it would be compared as if it were this one.
+  # Never leave an older picture behind: it would be taken for this one.
   rm -f "$out.png" "$out"-sheet*.png(N)
   tmp=$(mktemp -d "$MAIN_COMPARE_WORK/home.XXXXXX"); mkdir -p "$tmp/home" "$tmp/tmp"
   /usr/bin/env -i PATH=/usr/bin:/bin CFFIXED_USER_HOME="$tmp/home" HOME="$tmp/home" TMPDIR="$tmp/tmp/" TZ=Europe/Athens ${METRICS:+METRICS=1} \

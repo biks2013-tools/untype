@@ -1,12 +1,8 @@
 # Porting conventions (Swift → Rust)
 
-The source of truth is the Swift project https://github.com/BikS2013-tools-history/untype-s (Mac scope: `Sources/UntypeCore`,
-`Sources/UntypeMac`, `Sources/untype`, `Sources/untype-input-helper`, and their tests under
-`Tests/`). `ios/` is out of scope. Never edit anything there.
-
-The goal is an exact copy: same algorithms, same constants, same strings, same file formats, same
-order of side effects. When the Swift code does something that looks odd, port it as it is and add
-a `// PORT-NOTE:` comment; do not "improve" it.
+The port from Swift is finished (2026-12-29). The source of truth is now the Rust code with its tests; nothing reads the Swift
+project any more. These rules explain why the code is as it is: they hold for text, JSON, models and tests, and where they say
+"as in Swift", what is in the code and in the fixtures decides. A `// PORT-NOTE:` marks a place that differed from the Swift app.
 
 ## One Swift file → one Rust module
 
@@ -85,9 +81,9 @@ environment) is ported as it is.
 
 ## Tests
 
-Every test in `Tests/UntypeCoreTests` and `Tests/UntypeMacTests` that covers ported code is ported
-with the same name in `snake_case` and the same inputs and expected values. They are the proof of
-exactness: a test is never weakened or dropped to make it pass. A test that cannot be ported (it
+The Swift app's tests that cover ported code were ported with the same name in `snake_case`, the same inputs and expected
+values; the fixtures hold what the Swift app answered. A test is never weakened or dropped to make it pass; the expected value of a
+behaviour that is changed on purpose is changed by hand, in the same commit. A test that cannot be ported (it
 drives SwiftUI, a live device or a live service) is listed, with the reason, in the port report.
 
 - Unit tests of one module: `#[cfg(test)] mod tests` at the end of the module, or

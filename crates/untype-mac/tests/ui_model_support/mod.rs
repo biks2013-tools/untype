@@ -1,6 +1,6 @@
 //! The logging stand-ins of `UntypeUIModel`'s surroundings: the same ones,
-//! with the same words, as in the Swift recorder
-//! (`test_scripts/swift-recorders/uimodel`: `Rec.swift`, `Driver.swift`).
+//! with the same words, as when the
+//! fixture was recorded.
 //! Nothing here touches the user's apps, the microphone, the screen, the
 //! clipboard, the sound or a permission.
 #![allow(dead_code)]

@@ -12,8 +12,8 @@ use untype_mac::untype_overlay_controller::ScreenInfo;
 use untype_mac::untype_ui_settings::UntypeUISettings;
 
 /// `fixtures/app_ui_group.json`: what the real Swift code of untype-s did
-/// with stand-ins for its windows (macOS 27); see
-/// test_scripts/swift-recorders/uistate.
+/// with stand-ins for its windows (macOS 27),
+/// recorded in December 2026.
 pub static FIXTURE: LazyLock<Value> = LazyLock::new(|| {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/app_ui_group.json");
     let home = untype_core::untype_home::untype_home_directory();

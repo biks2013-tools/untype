@@ -4,13 +4,11 @@
 # menu-pulldown, sheet-own, sheet-dialog, popover, panel-open, panel-save, text), captures the
 # windows it names (lines "CAPTURE <name> <window id>") into
 # $DESIGN_GALLERY_WORK/shell/<probe>-<appearance>-<name>.png and prints its RESULT lines.
-# Waits while the reference harness (ReferenceUI) shows a window.
 : "${DESIGN_GALLERY_WORK:?set DESIGN_GALLERY_WORK to a work folder on the local disk}"
 : "${CARGO_TARGET_DIR:?set CARGO_TARGET_DIR to the cargo target folder (see .cargo/config.toml)}"
 P=$1; A=$2
 OUT="$DESIGN_GALLERY_WORK/shell"; mkdir -p "$OUT"
 LOG="$OUT/$P-$A.log"
-for i in {1..6000}; do pgrep -x ReferenceUI > /dev/null || break; sleep 0.02; done
 PROBE=$P PROBE_APPEARANCE=$A "$CARGO_TARGET_DIR/debug/examples/shell_blocks_probe" > "$LOG" 2>&1 &
 pid=$!
 seen=0

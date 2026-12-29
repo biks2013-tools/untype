@@ -1,5 +1,5 @@
-//! The reference scenes of the main window and its sheets (`main-*`, `credentials*`, `onboarding-*`
-//! of `test_scripts/reference-ui`), with the same scripted state, and a behaviour script (`probe`).
+//! The reference scenes of the main window and its sheets (`main-*`, `credentials*`, `onboarding-*`),
+//! each with a scripted state, and a behaviour script (`probe`).
 //!
 //! `SCENE=<name> SCENE_APPEARANCE=light|dark`, started by
 //! `test_scripts/window-compare/main/run.sh`. It refuses to run without `CFFIXED_USER_HOME`. Prints

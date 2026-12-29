@@ -1,5 +1,5 @@
-//! The reference scenes of the Settings window (`test_scripts/reference-ui`, `settings-*`) on the
-//! Rust view, with the same scripted state: `SCENE=<name> SCENE_APPEARANCE=light|dark`. Prints
+//! The reference scenes of the Settings window (`settings-*`), each with a
+//! scripted state: `SCENE=<name> SCENE_APPEARANCE=light|dark`. Prints
 //! `CAPTURE <name> <window id>` when the window can be captured and quits by itself.
 //! `SCENE=behaviour` operates every control of every pane inside the process and prints `PASS` or
 //! `FAIL` per control; `SCENE=window` goes through showing, closing and showing again.

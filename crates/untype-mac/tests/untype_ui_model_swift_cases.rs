@@ -1,6 +1,6 @@
 //! Not in the Swift tests: `fixtures/ui_model.json` holds 655 scripted lives
 //! of the real Swift `UntypeUIModel` (12,915 records: 395 written ones and 260
-//! random walks), recorded by `test_scripts/swift-recorders/uimodel` with
+//! random walks), recorded in December 2026 with
 //! the session, the audio, the overlay, the delivery, the apps, the clock
 //! and the network replaced by logging stand-ins. After every step it has
 //! the ordered list of all the model did (events and calls, with their

@@ -12,7 +12,7 @@
 //!   points; SwiftUI keeps half points and no public API returns them), so the frames come from a
 //!   table generated from SwiftUI itself (`sf_symbol_table.rs`, 80 symbols × 16 sizes × 5 weights).
 //!   For a symbol, size or weight outside the table the frame is the alignment rectangle's width and
-//!   the image's height, which can be half a point too tall — add the case to the table instead;
+//!   the image's height, which can be half a point too tall;
 //! - the bitmap's bottom edge is the frame's bottom edge (the baseline is kept; the frame may be
 //!   half a point shorter than the bitmap at the top) and its left edge is `alignmentRect.origin.x`
 //!   to the left of the frame's (0 for most symbols, 2 pt for `doc.badge.plus`).

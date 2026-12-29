@@ -1,8 +1,7 @@
 # untype — project design
 
-Always current. The behaviour itself is specified by the Swift project (https://github.com/BikS2013-tools-history/untype-s,
-`docs/design/project-design.md` and `project-functions.md` there); this document covers only what
-is particular to the Rust copy.
+Always current. untype was ported from a Swift app in December 2026; since 2026-12-29 the source of truth is this repository, its
+code and its tests, and nothing here reads the Swift code. The column "Ports" below only says where a part came from.
 
 ## Crates
 
@@ -36,8 +35,8 @@ What the Swift app does with AppKit, and how it is done here:
 
 The shared styles of the Swift UI (`UntypeDesignSystem.swift`, system colours, system fonts, SF
 Symbols, continuous corners, shadows, plain buttons, materials, animations) are ported in
-`crates/untype/src/design/` and compared with the Swift originals pixel by pixel through two
-galleries (`crates/untype/examples/design_gallery.rs` and `test_scripts/design-gallery/`). The
+`crates/untype/src/design/` and were compared with the Swift originals pixel by pixel in
+December 2026. `crates/untype/examples/design_gallery.rs` shows them all in one window (`test_scripts/design-gallery/run_rust.sh`). The
 rules every window follows, the measured values, the comparison numbers and the complete inventory
 of the Swift UI are in `docs/design/ui-inventory.md` (with `ui-inventory-part-A.md` to `-D.md`).
 

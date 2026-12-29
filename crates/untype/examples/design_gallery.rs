@@ -1,7 +1,6 @@
 //! The design gallery (stage U1a): one window that shows every token and component of
-//! `untype::design` in every state, laid out from `design_gallery.spec`. The Swift counterpart
-//! builds the same window from the real `UntypeDesignSystem.swift`; the two are captured and
-//! compared cell by cell (see docs/design/ui-inventory.md, "Design system").
+//! `untype::design` in every state, laid out from `design_gallery.spec`
+//! (see docs/design/ui-inventory.md, "Design system").
 //!
 //! Run: `cargo run -p untype --example design_gallery`
 //! Env: `GALLERY_APPEARANCE=light|dark` (default: the system's), `GALLERY_SECONDS=n` (quit after n

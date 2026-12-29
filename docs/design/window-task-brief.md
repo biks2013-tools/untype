@@ -1,5 +1,8 @@
 # Standing brief for the window-building tasks
 
+> **History.** The brief of a finished stage of the port (December 2026). Do not follow it: the Swift sources, the recorders, the
+> reference captures and the comparison scripts it names are no longer part of this project.
+
 Goal: an exact Rust copy of the macOS app in https://github.com/BikS2013-tools-history/untype-s (Swift, the source of truth, **never edited**). All logic is ported (`crates/untype-core`, `crates/untype-mac`). The windows are rebuilt with GPUI in `crates/untype`. The result must look and behave exactly like the Swift app: sizes, spacing, colours in light and dark, texts, states, animations, keyboard, focus, scrolling, tooltips, menus.
 
 ## Read first

@@ -2,7 +2,7 @@
 # usage: run_scene.sh <scene> light|dark
 # Runs one scene of crates/untype/examples/app_scenes.rs in a home of its own, captures the windows
 # it names by window id into $APP_SCENES_WORK/captures/<name>-<appearance>[-t<uptime>].png.
-# The program runs from a small bundle, so that the version line is that of the reference (0.1.0,
+# The program runs from a small bundle, so that the version line is always the same (0.1.0,
 # build 112). SCENE_UPTIME=<seconds> moves the frozen clock. Run it through with-screen.sh.
 set -e
 : "${CARGO_TARGET_DIR:=$HOME/.cache/untype-2/target}"

@@ -1,7 +1,7 @@
 //! Places the sections of a pane as SwiftUI's grouped `Form` does on macOS.
 //!
-//! The numbers of the texts come from the view dumps of the Swift app (`test_scripts/reference-ui`,
-//! the `settings-*` scenes; points). The controls are the library's and have its sizes: a row of one
+//! The numbers of the texts come from the view dumps of the Swift app (taken in
+//! December 2026; points). The controls are the library's and have its sizes: a row of one
 //! line is as tall as in the Swift app, 36 points, with the control in its middle. The rules, from
 //! the top of the scroll view's document:
 //!

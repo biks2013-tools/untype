@@ -3,7 +3,7 @@
 # Runs one scene of crates/untype/examples/tool_windows_scenes.rs in a temporary home with an empty
 # environment and no network, and captures its window by id into
 # ~/.cache/untype-2/tool-windows/captures/<scene>-<appearance>.png (a probe: one file per CAPTURE line).
-# The binary runs from a throw-away bundle, so that the version is the reference's 0.1.0 build 112.
+# The binary runs from a throw-away bundle, so that the version is always 0.1.0 build 112.
 # Start it through test_scripts/with-screen.sh. Build first:
 #   cargo build -p untype --features ui-tools --example tool_windows_scenes
 scene=$1; A=$2

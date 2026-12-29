@@ -59,14 +59,15 @@ tools for contacts, calendar and work mail were moved to `../Untype-iOS-2` on 20
 `../untype-w2`. The UI is built with
 GPUI through `gpui-kit` (GPUI + `gpui-component`).
 
-What was ported behaves like the Swift app: same algorithms, strings, file formats, files under
-`~/.tool-agents/untype/`, hotkeys, windows and their behaviour. What was added since is in
-`docs/design/project-design.md`. The Swift app is no longer on this disk: where it has to be read, clone that repository.
+**The source of truth is this repository: the Rust code and its tests** (the user's decision, 2026-12-29). Nothing here reads the
+Swift app's code, and no work needs it. The fixtures of the tests (`crates/*/tests/fixtures`) hold what the Swift app did, recorded
+in December 2026, and are not recorded again: when a behaviour changes on purpose, the expected value is changed by hand in the
+same commit. The file formats under `~/.tool-agents/untype/` stay readable by the builds in use.
 
 ## Where things are
 
-- `docs/design/porting-conventions.md` — the rules every ported file follows. Read before writing code.
-- `docs/plans/plan-001-rust-port.md` — the work plan and its current state (which Swift file is ported, by which Rust module, with how many tests). Update it whenever a file changes state.
+- `docs/design/porting-conventions.md` — the rules the code was written by (text, JSON, models, tests). Read before writing code.
+- `docs/plans/plan-001-rust-port.md` — the record of the port from Swift (which file became which module). Finished.
 - `docs/design/project-design.md` — the design of this project (crates, threads, how GPUI and AppKit meet).
 - `Issues - Pending Items.md` — open issues first, then the dependency vetting log, then completed items.
 - `crates/untype-core` — port of `Sources/UntypeCore`. `crates/untype-mac` — port of the non-UI part of `Sources/UntypeMac` (AppKit, Accessibility, audio through `objc2`). `crates/untype` — the app and CLI (`untype`), with the GPUI UI. `crates/untype-input-helper` — the helper executable.

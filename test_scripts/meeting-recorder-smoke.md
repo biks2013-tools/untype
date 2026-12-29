@@ -11,7 +11,7 @@ Real ScreenCaptureKit capture, the real microphone and the real Soniox connectio
 7. Silent for the configured minutes: stops with "N min of silence". With one side paused it does not stop.
 8. Echo cancellation on, call through the loudspeakers: the call is not under "You"; the statistics line is logged at the end.
 9. Stop sharing from the macOS menu bar during a recording: ends with "system audio: …", the transcript is saved.
-10. Unplug or switch the microphone during a meeting; compare the result with the Swift app.
+10. Unplug or switch the microphone during a meeting.
 11. "Only my voice" and room speakers with a learned voice: the summary line has plausible counts.
 12. Name a meeting by voice: words appear live, it ends after 4 s of quiet, the folder gets an English title. Cancel leaves the name unchanged.
 13. Record in English with Greek speech: the main transcript is translated; `.transcript.original.txt` stays as spoken.

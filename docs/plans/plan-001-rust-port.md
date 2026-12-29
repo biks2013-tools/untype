@@ -1,5 +1,7 @@
 # Plan 001 — Rust port of the Mac app
 
+**Finished 2026-12-29 (build 130).** Kept as a record; the Swift code is no longer read by anything here.
+
 Source: https://github.com/BikS2013-tools-history/untype-s at commit `4be0338` (Mac build 112). 47,136 lines of Swift in scope
 (`UntypeCore` 19,380; `UntypeMac` 27,756, of which about 15,000 are SwiftUI views), 731 tests.
 
@@ -42,11 +44,11 @@ All finished groups are on by default. `cargo test -p untype-core`: 555 passed, 
 
 `UntypeUIModel` matches the real Swift model on 655 scripted cases (12,915 steps); overlay, menu-bar, Push-to-Act, video models and view logic match their recordings. Remaining for `crates/untype`: implement the collaborator traits (`untype_ui_model::collaborators`, and the panel/window traits of the controllers), the `UntypeAppDelegate` launch wiring (Swift 73–283), all view bodies. Checklist: `test_scripts/push-to-talk-smoke.md`.
 
-`UntypeUIModel`, `HotkeySessionControl`, `UIEventTextOutput`; panel/overlay/menu-bar controllers' logic, video window models, scroll memory, view logic. Views themselves go to `crates/untype`. Recorder sources of all groups are kept in `test_scripts/swift-recorders/`.
+`UntypeUIModel`, `HotkeySessionControl`, `UIEventTextOutput`; panel/overlay/menu-bar controllers' logic, video window models, scroll memory, view logic. Views themselves go to `crates/untype`. The recorders were removed on 2026-12-29.
 
 ## UI stage (U1b done, U2 started 2026-12-27)
 
-Architecture settled by measurement: `docs/design/ui-architecture.md`; reference captures of 176 pictures of the real Swift views: `test_scripts/reference-ui/`. Windows are built in four groups, each behind a feature of `crates/untype`: `ui-app` (launcher, delegate, menu bar, overlay, caret, Push-to-Act), `ui-main` (main window, onboarding, credentials), `ui-settings`, `ui-tools` (transcription, assistant, video digest and channels, conversation, update). Brief: `docs/design/window-task-brief.md`. After them: integration, packaging with an own bundle id, the smoke checklists with the user.
+Architecture settled by measurement: `docs/design/ui-architecture.md`; 176 pictures of the real Swift views were the reference (their harness was removed on 2026-12-29). Windows are built in four groups, each behind a feature of `crates/untype`: `ui-app` (launcher, delegate, menu bar, overlay, caret, Push-to-Act), `ui-main` (main window, onboarding, credentials), `ui-settings`, `ui-tools` (transcription, assistant, video digest and channels, conversation, update). Brief: `docs/design/window-task-brief.md`. After them: integration, packaging with an own bundle id, the smoke checklists with the user.
 
 - `ui-main` built 2026-12-27: all 18 reference scenes compared in light and dark (`test_scripts/window-compare/main/`); not animated yet: the onboarding disclosure triangle and the fade between the two layouts. Checklist `test_scripts/main-window-smoke.md`.
 - `ui-tools` built 2026-12-27: five windows, the channels sheet and the model popover; 42 captures compared, whole-window mean 0.0 to 0.6 except where the reference was captured in another focus state. Checklist `test_scripts/tool-windows-smoke.md`.

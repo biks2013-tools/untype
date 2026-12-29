@@ -1,5 +1,8 @@
 # Standing brief for a port task
 
+> **History.** The brief of a finished stage of the port (December 2026). Do not follow it: the Swift sources, the recorders, the
+> reference captures and the comparison scripts it names are no longer part of this project.
+
 You are porting part of a Swift macOS app to Rust, exactly. Read this whole brief and
 `docs/design/porting-conventions.md` before writing code.
 

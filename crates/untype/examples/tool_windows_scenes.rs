@@ -1,5 +1,5 @@
 //! The reference scenes of the tool windows (`transcription-*`, `assistant-*`, `digest-*`,
-//! `conversation-*`, `update-*` of `test_scripts/reference-ui`), with the same scripted state, and
+//! `conversation-*`, `update-*`), each with a scripted state, and
 //! probes of their behaviour (`probe-*`).
 //!
 //! `SCENE=<name> SCENE_APPEARANCE=light|dark`, started by
