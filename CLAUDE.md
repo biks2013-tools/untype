@@ -51,7 +51,7 @@
 
 # untype
 
-untype for the Mac, in Rust (folder `untype`, until 2026-12-29 `Untype-2`; a link with the old name stays beside it): since build 130 (2026-12-29) it is `untype.app` (`com.local.untype`) and replaces the Swift app it
+untype for the Mac, in Rust (folder `untype`, until 2026-12-29 `Untype-2`): since build 130 (2026-12-29) it is `untype.app` (`com.local.untype`) and replaces the Swift app it
 was ported from (https://github.com/BikS2013-tools-history/untype-s, build 112, commit `4be0338`). Public repository: `biks2013-tools/untype`; the history before it is
 in a private archive (remote `archive`, branches `archive-main` and `deck`): never push those to `origin`.
 What serves the iPhone app is **not here**: the video digest, channels, the video agent, spoken conversation, web search and the
