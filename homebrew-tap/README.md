@@ -22,7 +22,7 @@ brew upgrade --cask untype
 2. Click **Start Listening** once and allow the **Microphone** when macOS asks.
 3. **System Settings → Privacy & Security → Accessibility**: enable untype. Add it under **Input Monitoring** too if the hotkey does not fire while another app is in front. Quit and relaunch after changing permissions.
 
-Technical deck: https://biks2013-tools-history.github.io/untype-s/
+User guide: https://biks2013-tools.github.io/untype/
 
 ## Uninstall
 

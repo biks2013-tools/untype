@@ -6,6 +6,8 @@ assistant, and can keep to your voice alone when others speak around you ("Only 
 
 It replaces the Swift app of [untype-s](https://github.com/BikS2013-tools-history/untype-s).
 
+**User guide:** https://biks2013-tools.github.io/untype/ (what it does, how to set it up, recipes).
+
 ## Install
 
 ```sh

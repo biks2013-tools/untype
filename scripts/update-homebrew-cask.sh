@@ -189,7 +189,7 @@ cask "untype" do
          Monitoring too if the hotkey does not fire while another app is in
          front. Quit and relaunch after changing permissions.
 
-    Technical deck: https://biks2013-tools-history.github.io/untype-s/
+    User guide: https://biks2013-tools.github.io/untype/
     ~/.tool-agents/untype/.env is kept on uninstall and on zap.
   EOS
 end
