@@ -44,8 +44,9 @@ impl UntypeEnvTemplate {
 # Reminder date (YYYY-MM-DD) for renewing ELEVENLABS_API_KEY. Optional.
 # ELEVENLABS_API_KEY_EXPIRES_AT=
 
-# Realtime transcription provider: soniox, elevenlabs or google. Default: soniox.
+# Realtime transcription provider: soniox, elevenlabs, google or local. Default: soniox.
 # google uses GOOGLE_API_KEY (the same key as the google LLM provider).
+# local is the speech model on this Mac and needs no key.
 # UNTYPE_STT_PROVIDER=
 
 # STT realtime model. Default: stt-rt-v6 (Soniox), scribe_v3_live (ElevenLabs)

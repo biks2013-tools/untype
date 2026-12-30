@@ -90,6 +90,8 @@ pub mod main_queue;
 pub mod workspace;
 pub mod observable;
 
+#[cfg(feature = "cli")]
+pub mod local_speech;
 #[cfg(feature = "models")]
 pub mod voice_model;
 #[cfg(feature = "models")]

@@ -13,12 +13,13 @@ brew install --cask biks2013-tools/untype/untype
 ```
 
 or the disk image from the [releases](https://github.com/biks2013-tools/untype/releases/latest). Apple silicon, macOS 14 or later;
-signed and notarized. You need a key of your own for one speech provider (Soniox, ElevenLabs or Google). First steps:
+signed and notarized. You need a key of your own for one speech provider (Soniox, ElevenLabs or Google), or the speech
+model that runs on the Mac without key or network (Settings → Speech → On this Mac, 2.4 GB). First steps:
 [`packaging/macos/INSTALL.txt`](packaging/macos/INSTALL.txt).
 
 ## Build
 
-Rust 1.100.1 (taken from `rust-toolchain.toml`) and Xcode's command line tools, on an Apple silicon Mac.
+Rust 1.100.1 (taken from `rust-toolchain.toml`) CMake and Xcode's command line tools, on an Apple silicon Mac.
 
 ```sh
 cargo test --workspace
@@ -44,4 +45,4 @@ MIT (`LICENSE`), except for others' work below, which keeps its own licence.
 ## Others' work
 
 WebRTC's echo canceller (`vendor/UntypeAEC/licenses`); the voice model ERes2Net and voice prints computed from FLEURS
-(`packaging/voice/README.md`); the guides of gpui-kit in `docs/reference` (Apache 2.0).
+(`packaging/voice/README.md`); transcribe.cpp and ggml (`packaging/speech/NOTICE.md`), with the model Cohere Transcribe 2, which is downloaded; the guides of gpui-kit in `docs/reference` (Apache 2.0).

@@ -449,7 +449,7 @@ impl UntypeUISettings {
         next.alt2_llm_provider =
             if alt2_provider.is_empty() { String::new() } else { normalize_llm_provider(alt2_provider)? };
         next.alt2_llm_model = swift_compat::trim_whitespaces_and_newlines(&self.alt2_llm_model).to_string();
-        next.api_key_name = stt_provider(&next.provider)?.api_key_env_name().to_string();
+        next.api_key_name = credential_name(stt_provider(&next.provider)?);
         next.api_key_status = non_empty_status(&self.api_key_status, "unknown");
         next.expiry_status = non_empty_status(&self.expiry_status, "not set");
         next.storage_status = non_empty_status(&self.storage_status, "resolved config");
@@ -571,6 +571,21 @@ impl UntypeUISettings {
         Ok(args.into_iter().map(str::to_string).collect())
     }
 
+    /// The arguments of a meeting recording: those of a session, but always
+    /// with Soniox and the meetings' own model.
+    pub fn meeting_arguments(&self) -> Result<Vec<String>, UntypeError> {
+        let mut settings = self.clone();
+        let is_soniox = settings.provider == STTProvider::Soniox.as_str();
+        settings.provider = STTProvider::Soniox.as_str().to_string();
+        settings.model = self.meeting.transcription_model();
+        let mut arguments = settings.session_arguments()?;
+        if !is_soniox {
+            // UNTYPE_ENDPOINT, where it is set, is the dictation provider's.
+            arguments.extend(["--endpoint", STTProvider::Soniox.default_endpoint()].map(str::to_string));
+        }
+        Ok(arguments)
+    }
+
     /// Swift `refreshingCredentialStatus()` with every parameter at its
     /// default: the process's working folder, the untype home, the process
     /// environment, the permissions as they are.
@@ -598,7 +613,7 @@ impl UntypeUISettings {
         };
         let key_name = provider.api_key_env_name();
         let expiry_name = provider.api_key_expiry_env_name();
-        next.api_key_name = key_name.to_string();
+        next.api_key_name = credential_name(provider);
         match EnvChain::new(cwd, home, shell.clone()) {
             Ok(chain) => {
                 if let Some(key) = chain.get(key_name) {
@@ -616,6 +631,13 @@ impl UntypeUISettings {
                 next.storage_status = error.to_string();
                 next.expiry_status = "unknown".to_string();
             }
+        }
+        if provider == STTProvider::Local {
+            // No key: what it needs is its model.
+            let installed = local_speech_is_installed();
+            next.api_key_status = if installed { "configured" } else { "missing" }.to_string();
+            next.storage_status = if installed { "on this Mac" } else { "not found" }.to_string();
+            next.expiry_status = "not set".to_string();
         }
         next.input_status = if next.focused_input { "Ready" } else { "Off" }.to_string();
         let permissions = permission_status();
@@ -1352,6 +1374,25 @@ fn normalize_provider(value: &str) -> Result<String, UntypeError> {
     Ok(stt_provider(&normalized)?.as_str().to_string())
 }
 
+/// What a provider needs before it can be used: the name of its key, or the
+/// model on this Mac.
+fn credential_name(provider: STTProvider) -> String {
+    match provider {
+        STTProvider::Local => "Speech model".to_string(),
+        _ => provider.api_key_env_name().to_string(),
+    }
+}
+
+#[cfg(feature = "cli")]
+fn local_speech_is_installed() -> bool {
+    crate::local_speech::LocalSpeechModel::is_installed()
+}
+
+#[cfg(not(feature = "cli"))]
+fn local_speech_is_installed() -> bool {
+    false
+}
+
 fn stt_provider(value: &str) -> Result<STTProvider, UntypeError> {
     let normalized = trimmed_lowercased(value);
     STTProvider::from_raw(&normalized)
@@ -1771,6 +1812,10 @@ pub struct MeetingPreferences {
     /// Apple Notes, in the folder "untype" (nil: the default, off).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub apple_notes: Option<bool>,
+    /// The Soniox model that transcribes meetings, whatever dictation uses
+    /// (nil: Soniox's current one). Not in the Swift app.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speech_model: Option<String>,
 }
 
 untype_core::swift_decodable!(MeetingPreferences {
@@ -1784,6 +1829,7 @@ untype_core::swift_decodable!(MeetingPreferences {
     echo_cancellation: decode_optional = "echoCancellation",
     only_my_voice: decode_optional = "onlyMyVoice",
     apple_notes: decode_optional = "appleNotes",
+    speech_model: decode_optional = "speechModel",
 });
 
 impl Default for MeetingPreferences {
@@ -1801,6 +1847,7 @@ impl Default for MeetingPreferences {
             echo_cancellation: None,
             only_my_voice: None,
             apple_notes: None,
+            speech_model: None,
         }
     }
 }
@@ -1812,6 +1859,16 @@ impl MeetingPreferences {
     /// the microphone.
     pub fn removes_speaker_sound(&self) -> bool {
         self.echo_cancellation.unwrap_or(false)
+    }
+
+    /// The Soniox model that transcribes meetings.
+    pub fn transcription_model(&self) -> String {
+        let chosen = swift_compat::trim_whitespaces_and_newlines(self.speech_model.as_deref().unwrap_or(""));
+        if chosen.is_empty() {
+            STTProvider::Soniox.default_model().to_string()
+        } else {
+            STTProvider::current_model(chosen)
+        }
     }
 
     /// Whether the finished transcript also goes to Apple Notes.

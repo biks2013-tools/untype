@@ -8,4 +8,5 @@ publish.workspace = true
 
 [dependencies]
 untype-core.workspace = true
-untype-mac.workspace = true
+# Not the speech engine and what else the app needs.
+untype-mac = { path = "../untype-mac", default-features = false, features = ["text"] }

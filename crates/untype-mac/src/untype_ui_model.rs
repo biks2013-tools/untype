@@ -26,6 +26,7 @@ pub mod collaborators;
 mod dictionary;
 mod focused_input;
 mod language_models;
+mod local_speech;
 mod main_actor;
 mod meetings;
 mod preferences;
@@ -87,6 +88,7 @@ use collaborators::{
     UntypeUIReturnEscapeKeys, UntypeUIRunningApplication,
 };
 pub use language_models::LanguageModelCheck;
+pub use local_speech::LocalSpeechState;
 pub use preferences::UntypeUILayoutPatch;
 use main_actor::{Cancellation, MainActor};
 use session::SessionTask;
@@ -144,6 +146,8 @@ pub struct UntypeUIState {
     /// Settings → Language Models: the deployment the primary model calls
     /// when it is not the model typed there (AZURE_OPENAI_DEPLOYMENT).
     pub primary_deployment_note: Option<String>,
+    /// The speech model on this Mac, for Settings (not in the Swift app).
+    pub local_speech: LocalSpeechState,
 }
 
 /// The other variables of the Swift class.
@@ -151,6 +155,8 @@ struct Inner {
     published: UntypeUIState,
     /// The Mac's sound, lowered while the user dictates to the assistant.
     output_volume_duck: OutputVolumeDuck,
+    /// Set to stop the download of the speech model.
+    local_speech_download: Option<Arc<std::sync::atomic::AtomicBool>>,
     runtime: Option<Arc<dyn UntypeRuntimeSession>>,
     session_task: Option<Arc<SessionTask>>,
     /// Which session start is the current one. A start that was given up or
@@ -365,6 +371,7 @@ impl UntypeUIModel {
                     voice_learn_pending: false,
                     voice_sample: Self::saved_voice_sample(),
                     taught_voices: (0, 0.0),
+                    local_speech: LocalSpeechState::now(),
                     voice_learn_status: String::new(),
                     dictionary: UserDictionaryStore::load(&UserDictionaryStore::path()).unwrap_or(UserDictionary::EMPTY),
                     dictionary_status: dictionary_problem.clone().unwrap_or_default(),
@@ -375,6 +382,7 @@ impl UntypeUIModel {
                     primary_deployment_note: None,
                 },
                 output_volume_duck: OutputVolumeDuck::new(),
+                local_speech_download: None,
                 runtime: None,
                 session_task: None,
                 session_generation: 0,

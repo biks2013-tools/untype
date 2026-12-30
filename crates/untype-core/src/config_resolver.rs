@@ -95,38 +95,46 @@ impl ConfigResolver {
         let provider_raw = self.resolve_string(parsed.value("--stt-provider"), &chain, "UNTYPE_STT_PROVIDER", "soniox");
         let Some(provider) = STTProvider::from_raw(&provider_raw) else {
             return Err(UntypeError::invalid_configuration(
-                "--stt-provider / UNTYPE_STT_PROVIDER must be one of: soniox, elevenlabs, google.",
+                "--stt-provider / UNTYPE_STT_PROVIDER must be one of: soniox, elevenlabs, google, local.",
             ));
         };
         let prompt_config = self.resolve_prompt_config(provider)?;
 
         let key_name = provider.api_key_env_name();
         let expiry_env_name = provider.api_key_expiry_env_name();
-        let (flag_name, expiry_flag_name) = match provider {
-            STTProvider::Soniox => ("--api-key", "--api-key-expires-at"),
-            STTProvider::Elevenlabs => ("--elevenlabs-api-key", "--elevenlabs-api-key-expires-at"),
-            STTProvider::Google => ("--google-api-key", "--google-api-key-expires-at"),
+        let flags = match provider {
+            STTProvider::Soniox => Some(("--api-key", "--api-key-expires-at")),
+            STTProvider::Elevenlabs => Some(("--elevenlabs-api-key", "--elevenlabs-api-key-expires-at")),
+            STTProvider::Google => Some(("--google-api-key", "--google-api-key-expires-at")),
+            STTProvider::Local => None,
         };
 
-        let key: Option<EnvValue> = match parsed.value(flag_name) {
-            Some(flag_value) if !swift_compat::trim_whitespaces_and_newlines(flag_value).is_empty() => Some(EnvValue {
-                value: swift_compat::trim_whitespaces_and_newlines(flag_value).to_string(),
-                source: EnvSource::Flag,
-            }),
-            _ => chain.get(key_name),
-        };
-
-        let Some(api_key) = key else {
-            return Err(UntypeError::missing_configuration(format!(
-                "{key_name} is not set. Provide via {flag_name}, <cwd>/.env, ~/.tool-agents/untype/.env, or shell environment."
-            )));
-        };
-
-        let api_key_expires_at = self.optional_iso_date(
-            parsed.value(expiry_flag_name).map(str::to_string).or_else(|| chain.get(&expiry_env_name).map(|found| found.value)),
-            expiry_flag_name,
-            &expiry_env_name,
-        )?;
+        // The model on this Mac has no key.
+        let mut api_key = EnvValue { value: String::new(), source: EnvSource::Flag };
+        let mut api_key_expires_at = None;
+        if let Some((flag_name, expiry_flag_name)) = flags {
+            let key: Option<EnvValue> = match parsed.value(flag_name) {
+                Some(flag_value) if !swift_compat::trim_whitespaces_and_newlines(flag_value).is_empty() => Some(EnvValue {
+                    value: swift_compat::trim_whitespaces_and_newlines(flag_value).to_string(),
+                    source: EnvSource::Flag,
+                }),
+                _ => chain.get(key_name),
+            };
+            let Some(key) = key else {
+                return Err(UntypeError::missing_configuration(format!(
+                    "{key_name} is not set. Provide via {flag_name}, <cwd>/.env, ~/.tool-agents/untype/.env, or shell environment."
+                )));
+            };
+            api_key = key;
+            api_key_expires_at = self.optional_iso_date(
+                parsed
+                    .value(expiry_flag_name)
+                    .map(str::to_string)
+                    .or_else(|| chain.get(&expiry_env_name).map(|found| found.value)),
+                expiry_flag_name,
+                &expiry_env_name,
+            )?;
+        }
 
         let default_model = provider.default_model();
         let default_endpoint = provider.default_endpoint();
@@ -134,6 +142,7 @@ impl ConfigResolver {
             STTProvider::Soniox => Self::DEFAULT_SONIOX_LANGUAGES,
             STTProvider::Elevenlabs => Self::DEFAULT_ELEVEN_LABS_LANGUAGES,
             STTProvider::Google => Self::DEFAULT_GOOGLE_LANGUAGES,
+            STTProvider::Local => "el,en",
         };
 
         let model = swift_compat::trim_whitespaces_and_newlines(&self.resolve_string(
@@ -147,11 +156,22 @@ impl ConfigResolver {
             return Err(UntypeError::invalid_configuration("--model / UNTYPE_MODEL must not be empty."));
         }
 
-        let endpoint = self.parse_ws_url(
-            &self.resolve_string(parsed.value("--endpoint"), &chain, "UNTYPE_ENDPOINT", default_endpoint),
-            "--endpoint",
-            "UNTYPE_ENDPOINT",
-        )?;
+        if provider == STTProvider::Local && !provider.models().contains(&model.as_str()) {
+            return Err(UntypeError::invalid_configuration(format!(
+                "--model / UNTYPE_MODEL must be {default_model} when --stt-provider=local. Got: '{model}'."
+            )));
+        }
+
+        // An endpoint that is set is that of a provider on the network.
+        let endpoint = if provider == STTProvider::Local {
+            String::new()
+        } else {
+            self.parse_ws_url(
+                &self.resolve_string(parsed.value("--endpoint"), &chain, "UNTYPE_ENDPOINT", default_endpoint),
+                "--endpoint",
+                "UNTYPE_ENDPOINT",
+            )?
+        };
 
         let mut languages: Vec<String> = if !parsed.values("--language").is_empty() {
             parsed.values("--language").to_vec()
@@ -167,6 +187,15 @@ impl ConfigResolver {
             return Err(UntypeError::invalid_configuration(
                 "--language may be 'auto' or a single language code when --stt-provider=elevenlabs.",
             ));
+        }
+
+        if provider == STTProvider::Local
+            && let Some(unknown) = languages.iter().find(|l| *l != "auto" && !STTProvider::LOCAL_LANGUAGES.contains(&l.as_str()))
+        {
+            return Err(UntypeError::invalid_configuration(format!(
+                "The speech model on this Mac does not know the language '{unknown}'. It knows: {}.",
+                STTProvider::LOCAL_LANGUAGES.join(", ")
+            )));
         }
 
         let sample_rate = self.parse_positive_int(
@@ -194,6 +223,12 @@ impl ConfigResolver {
                 "--sample-rate / UNTYPE_SAMPLE_RATE must be {} when --stt-provider=google. Got: {}.",
                 GoogleTranscriber::SAMPLE_RATE,
                 sample_rate
+            )));
+        }
+
+        if provider == STTProvider::Local && sample_rate != 16_000 {
+            return Err(UntypeError::invalid_configuration(format!(
+                "--sample-rate / UNTYPE_SAMPLE_RATE must be 16000 when --stt-provider=local. Got: {sample_rate}."
             )));
         }
 
@@ -669,7 +704,7 @@ impl ConfigResolver {
                     )));
                 }
             }
-            STTProvider::Google => {}
+            STTProvider::Google | STTProvider::Local => {}
         }
 
         Ok(PromptConfig {

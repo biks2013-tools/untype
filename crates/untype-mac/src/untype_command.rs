@@ -218,7 +218,7 @@ Options:
   -V, --version                           Print the untype version and exit.
   --api-key <value>                       Soniox API key. Env: SONIOX_API_KEY.
   --api-key-expires-at <YYYY-MM-DD>       Reminder date for SONIOX_API_KEY renewal. Env: SONIOX_API_KEY_EXPIRES_AT.
-  --stt-provider <soniox|elevenlabs|google>
+  --stt-provider <soniox|elevenlabs|google|local>
                                           Realtime transcription provider. Env: UNTYPE_STT_PROVIDER.
   --elevenlabs-api-key <value>            ElevenLabs API key. Env: ELEVENLABS_API_KEY.
   --elevenlabs-api-key-expires-at <date>  Reminder date for ELEVENLABS_API_KEY renewal. Env: ELEVENLABS_API_KEY_EXPIRES_AT.

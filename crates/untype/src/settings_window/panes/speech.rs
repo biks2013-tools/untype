@@ -14,6 +14,7 @@ use super::super::form::{
     options, picker, toggle,
 };
 use super::super::number::{format_amount, parse_amount};
+use super::speech_model;
 use crate::design::{SwiftTextStyle, SystemFont, Weight};
 
 pub(super) fn speech_pane(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Section> {
@@ -31,12 +32,12 @@ fn speech_recognition(snapshot: &Snapshot, cx: &PaneContext) -> Section {
     let settings = snapshot.settings();
     let shaping = snapshot.can_reshape_session;
     let provider = UntypeSettingsView::speech_provider(settings);
-    let model = cx.model.clone();
+    let (model, drafts) = (cx.model.clone(), cx.drafts.clone());
     let choose_provider = move |value: String| {
+        drafts.borrow_mut().typed_models.remove("speech.model");
         let patch = UntypeSettingsView::provider_patch(&model.settings(), &value);
         model.update(patch);
     };
-    let latest = cx.update(|model: &str| UntypeUISettingsPatch { model: Some(model.into()), ..Default::default() });
     let model = cx.model.clone();
     let step = move |delta: i64| {
         let sample_rate = (model.settings().sample_rate + delta * 1_000).clamp(8_000, 48_000);
@@ -49,50 +50,70 @@ fn speech_recognition(snapshot: &Snapshot, cx: &PaneContext) -> Section {
             model.update(UntypeSettingsView::languages_patch(&text))
         })
     };
+    let mut rows = vec![picker(
+        "speech.provider",
+        "Provider",
+        STTProvider::ALL_CASES.iter().map(|provider| (provider.title().into(), provider.as_str().into())).collect(),
+        &settings.provider,
+        shaping,
+        choose_provider,
+    )];
+    let set_model = cx.update(|value| UntypeUISettingsPatch { model: Some(value), ..Default::default() });
+    rows.extend(speech_model("speech.model", provider, &settings.model, shaping, cx, Rc::new(set_model)));
+    if provider == STTProvider::Local {
+        rows.extend(local_model(snapshot, cx));
+    }
+    rows.extend([
+        labeled("Languages", vec![Item::Field(languages)]),
+        labeled(
+            "Sample rate",
+            vec![
+                Item::text(format!("{} Hz", settings.sample_rate)),
+                Item::Stepper(Stepper {
+                    key: "speech.sampleRate".into(),
+                    enabled: shaping,
+                    step: Rc::new(step),
+                    can_step: (settings.sample_rate < 48_000, settings.sample_rate > 8_000),
+                }),
+            ],
+        ),
+        toggle("speech.endpoint", "Endpoint detection", settings.endpoint_detection, shaping, cx.update(|value| {
+            UntypeUISettingsPatch { endpoint_detection: Some(value), ..Default::default() }
+        })),
+    ]);
     Section::new(
         Some("Speech recognition"),
-        vec![
-            picker(
-                "speech.provider",
-                "Provider",
-                STTProvider::ALL_CASES.iter().map(|provider| (provider.title().into(), provider.as_str().into())).collect(),
-                &settings.provider,
-                shaping,
-                choose_provider,
-            ),
-            labeled(
-                "Model",
-                vec![
-                    Item::Field(field("speech.model", &settings.model, shaping, cx.update(|value| {
-                        UntypeUISettingsPatch { model: Some(value), ..Default::default() }
-                    }))),
-                    Item::Button(Button {
-                        help: Some(format!("Use {}'s current realtime model ({})", provider.title(), provider.default_model())),
-                        ..button("speech.latest", "Latest", shaping && settings.model != provider.default_model(), move || {
-                            latest(provider.default_model())
-                        })
-                    }),
-                ],
-            ),
-            labeled("Languages", vec![Item::Field(languages)]),
-            labeled(
-                "Sample rate",
-                vec![
-                    Item::text(format!("{} Hz", settings.sample_rate)),
-                    Item::Stepper(Stepper {
-                        key: "speech.sampleRate".into(),
-                        enabled: shaping,
-                        step: Rc::new(step),
-                        can_step: (settings.sample_rate < 48_000, settings.sample_rate > 8_000),
-                    }),
-                ],
-            ),
-            toggle("speech.endpoint", "Endpoint detection", settings.endpoint_detection, shaping, cx.update(|value| {
-                UntypeUISettingsPatch { endpoint_detection: Some(value), ..Default::default() }
-            })),
-        ],
+        rows,
         Some(UntypeSettingsView::speech_provider_caption(settings).into()),
     )
+}
+
+/// The files of the model on this Mac.
+fn local_model(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Row> {
+    let state = &snapshot.state.local_speech;
+    let (download, cancel, remove) = (cx.model.clone(), cx.model.clone(), cx.model.clone());
+    let items = if let Some(share) = state.downloading {
+        vec![
+            Item::text(format!("Downloading… {:.0}% of 2.4 GB", (share * 100.0).floor())),
+            Item::Button(button("speech.local.cancel", "Cancel", true, move || cancel.cancel_local_speech_download())),
+        ]
+    } else if state.is_installed {
+        vec![
+            Item::text("On this Mac, 2.4 GB"),
+            Item::Button(Button {
+                help: Some("Removes the model from this Mac, also for untype studio".into()),
+                ..button("speech.local.remove", "Remove", snapshot.can_reshape_session, move || remove.remove_local_speech())
+            }),
+        ]
+    } else {
+        vec![
+            Item::text("Not downloaded"),
+            Item::Button(button("speech.local.download", "Download 2.4 GB", true, move || download.download_local_speech())),
+        ]
+    };
+    let mut rows = vec![labeled("Model files", items)];
+    rows.extend(state.problem.as_ref().map(|problem| progress_note(problem, false)));
+    rows
 }
 
 /// 831-870.

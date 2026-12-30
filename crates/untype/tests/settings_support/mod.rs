@@ -268,6 +268,9 @@ pub fn cases() -> Vec<Case> {
         case!(PushToAct "pta.enabled" Click, |s| s.selection_hotkey_enabled = false),
         case!(PushToAct "pta.enabled" Click, |s| s.selection_hotkey_enabled = true),
         // Meetings
+        case!(Meetings "meetings.model" Choose(1), same),
+        case!(Meetings "meetings.model.name" Type("stt-rt-preview"), |s| s.meeting.speech_model = Some("stt-rt-preview".into())),
+        case!(Meetings "meetings.model" Choose(0), |s| s.meeting.speech_model = Some("stt-rt-v6".into())),
         case!(Meetings "meetings.language" Choose(1), |s| s.meeting.language = "original".into()),
         case!(Meetings "meetings.layout" Choose(1), |s| s.meeting.audio_layout = Some("mixed".into())),
         case!(Meetings "meetings.sources" Choose(3), |s| s.meeting.audio_sources = Some("system".into())),
@@ -288,8 +291,12 @@ pub fn cases() -> Vec<Case> {
         // Speech
         case!(Speech "speech.provider" Choose(1), |s| { s.provider = "elevenlabs".into(); s.model = "scribe_v3_live".into(); s.api_key_name = "ELEVENLABS_API_KEY".into(); }),
         case!(Speech "speech.provider" Choose(0), |s| { s.provider = "soniox".into(); s.model = "stt-rt-v6".into(); s.api_key_name = "SONIOX_API_KEY".into(); }),
-        case!(Speech "speech.model" Type("stt-rt-preview"), |s| s.model = "stt-rt-preview".into()),
-        case!(Speech "speech.latest" Click, |s| s.model = "stt-rt-v6".into()),
+        case!(Speech "speech.provider" Choose(3), |s| { s.provider = "local".into(); s.model = "cohere-transcribe-2".into(); s.api_key_name = "Speech model".into(); }),
+        case!(Speech "speech.provider" Choose(0), |s| { s.provider = "soniox".into(); s.model = "stt-rt-v6".into(); s.api_key_name = "SONIOX_API_KEY".into(); }),
+        // "Other…" changes nothing until a name is typed.
+        case!(Speech "speech.model" Choose(1), same),
+        case!(Speech "speech.model.name" Type("stt-rt-preview"), |s| s.model = "stt-rt-preview".into()),
+        case!(Speech "speech.model" Choose(0), |s| s.model = "stt-rt-v6".into()),
         case!(Speech "speech.languages" Type("el,en, fr,"), |s| s.languages = ["el", "en", "fr"].map(String::from).to_vec()),
         case!(Speech "speech.sampleRate" Step(1), |s| s.sample_rate = 17_000),
         case!(Speech "speech.sampleRate" Step(-1), |s| s.sample_rate = 16_000),

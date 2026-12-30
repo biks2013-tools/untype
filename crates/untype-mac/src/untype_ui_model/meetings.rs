@@ -357,7 +357,7 @@ impl UntypeUIModel {
     pub(super) fn meeting_options(&self) -> anyhow::Result<MeetingRecordingOptions> {
         let settings = self.settings();
         let voice_sample = self.read(|state| state.voice_sample.clone());
-        let config = resolve_config(&settings.session_arguments()?)?;
+        let config = resolve_config(&settings.meeting_arguments()?)?;
         let meeting = &settings.meeting;
         if meeting.keeps_only_my_voice() && voice_sample.is_none() {
             self.append_event(

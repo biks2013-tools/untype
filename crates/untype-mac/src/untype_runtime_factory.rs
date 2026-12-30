@@ -32,6 +32,7 @@ use untype_core::untype_error::UntypeError;
 use untype_core::user_dictionary::{DictionaryCorrector, UserDictionary};
 use untype_core::voice_filter::SonioxVoiceFilterMode;
 
+use crate::local_speech::{LocalTranscriber, LocalTranscriberOptions};
 use crate::av_foundation_audio_source::{AVFoundationAudioSource, AVFoundationAudioSourceOptions};
 use crate::focused_input_delivery::{FocusedInputDelivery, FocusedInputDeliveryMethod, FocusedInputDeliveryResult};
 use crate::live_focused_input_typer::LiveInputReconciliation;
@@ -299,6 +300,7 @@ impl UntypeRuntimeFactory {
             STTProvider::Google => {
                 Arc::new(GoogleTranscriber::with_options(GoogleTranscriberOptions::from_config(config))?)
             }
+            STTProvider::Local => Arc::new(LocalTranscriber::new(LocalTranscriberOptions::from_config(config))),
         };
 
         let verbose = config.verbose;
@@ -412,6 +414,7 @@ impl UntypeRuntimeFactory {
             STTProvider::Google => {
                 Arc::new(GoogleTranscriber::with_options(GoogleTranscriberOptions::from_config(config))?)
             }
+            STTProvider::Local => Arc::new(LocalTranscriber::new(LocalTranscriberOptions::from_config(config))),
         };
         let corrector = DictionaryCorrector::new(&dictionary);
         let text_corrector: Option<Arc<dyn Fn(&str) -> String + Send + Sync>> =

@@ -53,6 +53,8 @@ objc2-image-io.workspace = true
 objc2-uniform-type-identifiers.workspace = true
 objc2-carbon.workspace = true
 objc2-core-ml.workspace = true
+# Only with `cli`: the input helper must not carry it.
+transcribe-cpp = { workspace = true, optional = true }
 
 [dev-dependencies]
 tempfile.workspace = true
@@ -67,5 +69,5 @@ audio = ["data"]
 hotkeys = ["data"]
 models = ["data"]
 recorder = ["audio"]
-cli = ["runtime", "recorder", "models", "hotkeys"]
+cli = ["dep:transcribe-cpp", "runtime", "recorder", "models", "hotkeys"]
 app = ["cli"]

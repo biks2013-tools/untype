@@ -2,7 +2,7 @@
 
 use untype_core::llm_failure_notice::LLMSlot;
 use untype_mac::llm_setup::LLMConnectionCheck;
-use untype_mac::pane_scroll_memory::UntypeSettingsView;
+use untype_mac::pane_scroll_memory::{UntypeSettingsPane, UntypeSettingsView};
 use untype_mac::untype_ui_settings::UntypeUISettingsPatch;
 
 use super::super::context::{PaneContext, Snapshot};
@@ -68,7 +68,23 @@ pub(super) fn models_pane(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Section>
         alternative2.extend(check_rows(LLMSlot::Alternative2, snapshot, cx));
     }
 
+    let open = |key: &str, title: &str, pane: UntypeSettingsPane| {
+        let model = cx.model.clone();
+        Item::Button(button(key, title, true, move || model.set_settings_tab(pane.as_str())))
+    };
+    let provider = UntypeSettingsView::speech_provider(settings);
+    let speech = vec![
+        labeled("Dictation", vec![
+            Item::text(format!("{} · {}", provider.title(), settings.model)),
+            open("models.openSpeech", "Open Speech", UntypeSettingsPane::Speech),
+        ]),
+        labeled("Meetings", vec![
+            Item::text(format!("Soniox · {}", settings.meeting.transcription_model())),
+            open("models.openMeetings", "Open Meetings", UntypeSettingsPane::Meetings),
+        ]),
+    ];
     vec![
+        Section::new(Some("Speech"), speech, Some("The models that turn your voice into text are chosen in Speech and in Meetings.".into())),
         Section::new(Some("Primary"), primary, Some("Used by refine, translate and Ask. API keys are set in Permissions & Keys.".into())),
         Section::new(Some("Alternative"), alternative, Some(UntypeSettingsView::alternative_llm_caption(settings))),
         Section::new(

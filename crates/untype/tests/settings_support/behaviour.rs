@@ -128,15 +128,17 @@ pub async fn run(model: &Arc<UntypeUIModel>, log: &Log, view: Entity<UntypeSetti
     // A change from elsewhere while the field has the keyboard.
     model.set_settings_tab(Pane::Speech.as_str());
     pause(app, 150).await;
-    with!(view, handle, app, |view, window, cx| view.operate(Operation::Focus("speech.model"), window, cx));
+    with!(view, handle, app, |view, window, cx| view.operate(Operation::Choose("speech.model", 1), window, cx));
+    pause(app, 80).await;
+    with!(view, handle, app, |view, window, cx| view.operate(Operation::Focus("speech.model.name"), window, cx));
     pause(app, 60).await;
-    let type_model = Operation::Type { key: "speech.model", text: "q", select_all: true };
+    let type_model = Operation::Type { key: "speech.model.name", text: "q", select_all: true };
     with!(view, handle, app, |view, window, cx| view.operate(type_model, window, cx));
     pause(app, 80).await;
-    with!(view, handle, app, |view, window, cx| view.operate(Operation::Click("speech.latest"), window, cx));
+    with!(view, handle, app, |view, window, cx| view.operate(Operation::Choose("speech.model", 0), window, cx));
     pause(app, 80).await;
-    let shown = shows(app, "speech.model").unwrap_or_default();
-    report(shown == "\"stt-rt-v6\"", format!("Latest while the field has the keyboard: field {shown}"));
+    let (shown, set) = (shows(app, "speech.model.name"), model.settings().model);
+    report(shown.is_none() && set == "stt-rt-v6", format!("a listed model while the typed one has the keyboard: field {shown:?}, model {set}"));
 
     // Return in every kind of field: it answers, the field keeps the keyboard, the app goes on.
     model.set_balance_alert_threshold(Some(5.0));
@@ -221,9 +223,9 @@ pub async fn run(model: &Arc<UntypeUIModel>, log: &Log, view: Entity<UntypeSetti
         pause(app, 120).await;
         order.push(with!(view, handle, app, |view, window, cx| view.keyboard_owner(window, cx)));
     }
-    let wanted = ["sidebar", "speech.model", "speech.languages", "speech.newWord", "sidebar"];
+    let wanted = ["sidebar", "speech.languages", "speech.newWord", "sidebar"];
     let start = order.iter().position(|owner| owner == "sidebar").unwrap_or(0);
-    let turned: Vec<String> = order[..4].iter().cycle().skip(start).take(5).cloned().collect();
+    let turned: Vec<String> = order[..3].iter().cycle().skip(start).take(4).cloned().collect();
     report(turned == wanted, format!("Tab: {order:?}, scrolled to {}", offset(app)));
 
     // Prompts.

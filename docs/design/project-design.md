@@ -133,3 +133,12 @@ In the Swift app the agent is a TypeScript program (`pi-durable`) on a bundled N
   only when the filter was on as the stream began. Without a taught voice the change counts from the next dictation. A notice says which; within a
   dictation the overlay then goes back to it (`show_passing_notice`).
 - **`LeftShift`** as a modifier of the push-to-ask and Push-to-Act hotkeys.
+
+## Speech models in the settings (2026-12-30)
+
+- **Lists.** `STTProvider::models()` holds the models to choose from, the default first; "Other…" gives a row to type a name in (`panes::speech_model`). A
+  superseded model is never listed: `current_model` would replace it.
+- **Meetings** are always transcribed by Soniox, with a model of their own (`meeting.speechModel` in `ui-state.json`, absent: Soniox's current one), whatever
+  dictation uses: `UntypeUISettings::meeting_arguments`. Until then a meeting took dictation's provider and could not start unless that was Soniox.
+- **Language Models** shows both, with buttons to the panes where they are chosen.
+- **On this Mac** (`STTProvider::Local`): Cohere Transcribe 2 through transcribe.cpp, no key, no address (`docs/plans/plan-003-a-speech-model-on-this-mac.md`).

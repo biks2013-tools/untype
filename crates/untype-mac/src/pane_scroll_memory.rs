@@ -510,12 +510,15 @@ impl UntypeSettingsView {
     /// 778-787.
     pub fn speech_provider_caption(settings: &UntypeUISettings) -> &'static str {
         match Self::speech_provider(settings) {
-            STTProvider::Soniox => "Uses SONIOX_API_KEY. Meeting recording always uses Soniox.",
+            STTProvider::Soniox => "Uses SONIOX_API_KEY. Meetings have a model of their own (Settings → Meetings).",
             STTProvider::Elevenlabs => {
-                "Uses ELEVENLABS_API_KEY. One language or “auto”. Meeting recording needs Soniox as the provider."
+                "Uses ELEVENLABS_API_KEY. One language or “auto”. Meetings are transcribed by Soniox (Settings → Meetings)."
             }
             STTProvider::Google => {
-                "Uses GOOGLE_API_KEY (the same key as the Google LLM provider). Sample rate must be 16000 Hz. Meeting recording needs Soniox as the provider."
+                "Uses GOOGLE_API_KEY (the same key as the Google LLM provider). Sample rate must be 16000 Hz. Meetings are transcribed by Soniox (Settings → Meetings)."
+            }
+            STTProvider::Local => {
+                "Cohere Transcribe 2 runs on this Mac: no key, no network, and what you say stays here. It knows 14 languages, also mixed; name yours in Languages, the main one first. The model takes 2.4 GB and is shared with untype studio. “Only my voice” does not work with it. Meetings are transcribed by Soniox (Settings → Meetings)."
             }
         }
     }
@@ -535,6 +538,15 @@ impl UntypeSettingsView {
     /// follows the provider: another provider's model would be refused by
     /// this one. Every other setting's patch is just its own value.
     pub fn provider_patch(settings: &UntypeUISettings, value: &str) -> UntypeUISettingsPatch {
+        if value == STTProvider::Local.as_str() {
+            // It has one model, and hears at 16 kHz.
+            return UntypeUISettingsPatch {
+                provider: Some(value.to_string()),
+                model: Some(STTProvider::Local.default_model().to_string()),
+                sample_rate: Some(16_000),
+                ..Default::default()
+            };
+        }
         UntypeUISettingsPatch {
             provider: Some(value.to_string()),
             model: STTProvider::from_raw(value).map(|provider| STTProvider::model_moving_to(&settings.model, provider)),

@@ -82,7 +82,15 @@ mod scenes {
             "settings-permissions" => pane("permissions"),
             "settings-speech-bottom" => Scene { scroll: end, ..pane("speech") },
             "settings-speech-enabled" => Scene { state: vec![speech_enabled], ..pane("speech") },
-            "settings-speech-focus" => Scene { state: vec![speech_enabled, model_after_focus], focus: Some("speech.model"), ..pane("speech") },
+            "settings-speech-focus" => Scene { state: vec![speech_enabled, model_after_focus], focus: Some("speech.languages"), ..pane("speech") },
+            "settings-speech-local" => Scene {
+                state: vec![|s| {
+                    s.state.settings.provider = "local".into();
+                    s.state.settings.model = "cohere-transcribe-2".into();
+                    s.state.local_speech.is_installed = true;
+                }],
+                ..pane("speech")
+            },
             "settings-speech-filled" => Scene { state: vec![speech_filled], ..pane("speech") },
             "settings-models-locked" => Scene { state: vec![manual_session], ..pane("models") },
             "settings-prompts-selected" => Scene { prompt: Some(2), ..pane("prompts") },

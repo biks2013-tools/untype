@@ -4,6 +4,7 @@
 use std::rc::Rc;
 
 use untype_core::meeting_transcript::MeetingTranscriptLanguage;
+use untype_core::resolved_config::STTProvider;
 use untype_core::settings_deep_links::{UntypeSettingsDeepLink, UntypeSettingsDeepLinkPane};
 use untype_mac::meeting_assistant::MeetingAssistantChoice;
 use untype_mac::meeting_audio::{MeetingAudioLayout, MeetingAudioSources};
@@ -13,7 +14,7 @@ use super::super::context::{PaneContext, Request, Snapshot};
 use super::super::form::{
     Item, Note, NoteColor, Row, Section, Stepper, Truncation, button, field, labeled, picker, pop_up, toggle,
 };
-use super::{permission_row, tone};
+use super::{permission_row, speech_model, tone};
 use crate::design::SystemFont;
 
 pub(super) fn meetings_pane(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Section> {
@@ -62,27 +63,31 @@ pub(super) fn meetings_pane(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Sectio
     let open_folder = move || model.open_meetings_folder();
     let step = cx.meeting(|meeting, delta: i64| meeting.silence_minutes = (meeting.silence_minutes + delta).clamp(0, 60));
     let (value, screen_tone) = UntypeSettingsView::screen_recording_in_meetings(snapshot.screen_recording_granted);
+    let set_model = cx.meeting(|meeting, value| meeting.speech_model = Some(value));
+    let mut transcript =
+        speech_model("meetings.model", STTProvider::Soniox, &meeting.transcription_model(), true, cx, Rc::new(set_model));
+    transcript.extend([
+        picker(
+            "meetings.language",
+            "Language",
+            MeetingTranscriptLanguage::ALL_CASES
+                .iter()
+                .map(|language| (language.title().into(), language.as_str().into()))
+                .collect(),
+            &meeting.language,
+            true,
+            cx.meeting(|meeting, value| meeting.language = value),
+        ),
+        labeled(
+            "Transcription window",
+            vec![Item::Button(button("meetings.transcription", "Open", true, transcription_window))],
+        ),
+    ]);
     vec![
         Section::new(
             Some("Transcript"),
-            vec![
-                picker(
-                    "meetings.language",
-                    "Language",
-                    MeetingTranscriptLanguage::ALL_CASES
-                        .iter()
-                        .map(|language| (language.title().into(), language.as_str().into()))
-                        .collect(),
-                    &meeting.language,
-                    true,
-                    cx.meeting(|meeting, value| meeting.language = value),
-                ),
-                labeled(
-                    "Transcription window",
-                    vec![Item::Button(button("meetings.transcription", "Open", true, transcription_window))],
-                ),
-            ],
-            Some("Hover the overlay and click ⏺ to record both sides of a call: your microphone and the call's sound. The transcript always covers both sides; the transcription window shows it live.".into()),
+            transcript,
+            Some("Meetings are transcribed by Soniox (SONIOX_API_KEY), whatever dictation uses. Hover the overlay and click ⏺ to record both sides of a call: your microphone and the call's sound. The transcript always covers both sides; the transcription window shows it live.".into()),
         ),
         Section::new(
             Some("Assistant"),

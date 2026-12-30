@@ -9,11 +9,13 @@ pub enum STTProvider {
     Soniox,
     Elevenlabs,
     Google,
+    /// The speech model on this Mac: no key, no address (not in the Swift app).
+    Local,
 }
 
 impl STTProvider {
     /// Swift `allCases`.
-    pub const ALL_CASES: [Self; 3] = [Self::Soniox, Self::Elevenlabs, Self::Google];
+    pub const ALL_CASES: [Self; 4] = [Self::Soniox, Self::Elevenlabs, Self::Google, Self::Local];
 
     /// Swift `rawValue`.
     pub const fn as_str(self) -> &'static str {
@@ -21,6 +23,7 @@ impl STTProvider {
             Self::Soniox => "soniox",
             Self::Elevenlabs => "elevenlabs",
             Self::Google => "google",
+            Self::Local => "local",
         }
     }
 
@@ -35,6 +38,7 @@ impl STTProvider {
             Self::Soniox => "Soniox",
             Self::Elevenlabs => "ElevenLabs",
             Self::Google => "Google",
+            Self::Local => "On this Mac",
         }
     }
 
@@ -44,9 +48,27 @@ impl STTProvider {
             Self::Soniox => "stt-rt-v6",
             Self::Elevenlabs => "scribe_v3_live",
             Self::Google => "gemini-3.5-transcribe-live",
+            Self::Local => "cohere-transcribe-2",
         }
     }
 
+    /// The realtime models to choose from in the settings, the default first.
+    /// Another name can be typed. Superseded models are not here: they would
+    /// be replaced by their successor (`current_model`).
+    pub const fn models(self) -> &'static [&'static str] {
+        match self {
+            Self::Soniox => &["stt-rt-v6"],
+            Self::Elevenlabs => &["scribe_v3_live"],
+            Self::Google => &["gemini-3.5-transcribe-live", "gemini-transcribe-live-1"],
+            Self::Local => &["cohere-transcribe-2"],
+        }
+    }
+
+    /// The languages the model on this Mac knows.
+    pub const LOCAL_LANGUAGES: [&'static str; 14] =
+        ["el", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "ar", "zh", "ja", "ko", "vi"];
+
+    /// Empty for the model on this Mac.
     pub const fn default_endpoint(self) -> &'static str {
         match self {
             Self::Soniox => "wss://stt-rt.soniox.com/transcribe-websocket",
@@ -54,14 +76,17 @@ impl STTProvider {
             Self::Google => {
                 "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
             }
+            Self::Local => "",
         }
     }
 
+    /// Empty for the model on this Mac.
     pub const fn api_key_env_name(self) -> &'static str {
         match self {
             Self::Soniox => "SONIOX_API_KEY",
             Self::Elevenlabs => "ELEVENLABS_API_KEY",
             Self::Google => "GOOGLE_API_KEY",
+            Self::Local => "",
         }
     }
 
@@ -93,8 +118,8 @@ impl STTProvider {
     /// Swift `STTProvider.model(_:movingTo:)`.
     pub fn model_moving_to(model: &str, provider: STTProvider) -> String {
         let current = Self::current_model(model);
-        let is_known_default = Self::ALL_CASES.iter().any(|case| case.default_model() == current);
-        if is_known_default { provider.default_model().to_string() } else { model.to_string() }
+        let is_known = Self::ALL_CASES.iter().any(|case| case.models().contains(&current.as_str()));
+        if is_known { provider.default_model().to_string() } else { model.to_string() }
     }
 }
 

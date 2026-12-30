@@ -186,6 +186,7 @@ if [[ -z "$ICON_PATH" && -f "$DEFAULT_ICON_PATH" ]]; then
 fi
 
 require_command cargo
+require_command cmake
 require_command otool
 require_command ditto
 require_command plutil
@@ -204,14 +205,18 @@ fi
 
 if [[ "$SKIP_BUILD" -ne 1 ]]; then
   note "Building release products"
-  # The home folder of whoever builds is not written into the programs.
-  RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=~" \
-    cargo build --release -p untype -p untype-input-helper
+  # The home folder of whoever builds is not written into the programs, nor by the
+  # C++ of transcribe.cpp, which cargo compiles with CMake.
+  export CFLAGS="${CFLAGS:-} -ffile-prefix-map=$HOME=~" CXXFLAGS="${CXXFLAGS:-} -ffile-prefix-map=$HOME=~"
+  export MACOSX_DEPLOYMENT_TARGET=14.0 RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=~"
+  cargo build --release -p untype
+  # By itself: built together with the app it would carry the speech engine too.
+  cargo build --release -p untype-input-helper
 fi
 
 if [[ "$SKIP_TESTS" -ne 1 ]]; then
   note "Running test suite"
-  cargo test --workspace
+  env -u CFLAGS -u CXXFLAGS -u MACOSX_DEPLOYMENT_TARGET -u RUSTFLAGS cargo test --workspace
 fi
 
 STAGE="$OUTPUT_DIR"
@@ -297,6 +302,8 @@ chmod +x "$MACOS/untype" "$MACOS/untype-input-helper"
 [[ -f "$PROJECT_ROOT/packaging/voice/VoicePrint.mlmodelc/coremldata.bin" ]] || fail "missing voice model: packaging/voice"
 cp -R "$PROJECT_ROOT/packaging/voice/VoicePrint.mlmodelc" "$RESOURCES/"
 cp "$PROJECT_ROOT/packaging/voice/README.md" "$RESOURCES/VoicePrint-NOTICE.md"
+
+cp "$PROJECT_ROOT/packaging/speech/NOTICE.md" "$RESOURCES/SpeechModel-NOTICE.md"
 
 if [[ -n "$ICON_PATH" ]]; then
   [[ -f "$ICON_PATH" ]] || fail "icon file does not exist: $ICON_PATH"

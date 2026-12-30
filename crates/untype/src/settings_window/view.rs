@@ -303,6 +303,10 @@ impl UntypeSettingsView {
             self.model.assistant.load_catalog();
             self.context.sync_assistant_from_choice();
         }
+        if opened == UntypeSettingsPane::Speech {
+            let model = self.model.clone();
+            cx.defer(move |_| model.refresh_local_speech());
+        }
         if opened != UntypeSettingsPane::Models {
             self.deployment_note_for = None;
         }

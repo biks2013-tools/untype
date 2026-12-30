@@ -2,6 +2,7 @@
 //! do (sheets, the folder panel, opening System Settings).
 
 use std::cell::RefCell;
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -75,6 +76,8 @@ pub struct Drafts {
     pub calendar_command: String,
     pub assistant_provider: String,
     pub assistant_model: String,
+    /// The model pop-ups (by key) where "Other…" was chosen: the name is typed.
+    pub typed_models: BTreeSet<&'static str>,
 }
 
 /// What a control asks of the window.

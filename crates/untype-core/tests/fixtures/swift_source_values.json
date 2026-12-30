@@ -446,7 +446,7 @@
   "ANTHROPIC_FOUNDRY_RESOURCE",
   "DEEPSEEK_API_KEY"
  ],
- "envTemplateContent": "# untype configuration\n#\n# This file was created by untype because no ~/.tool-agents/untype/.env\n# existed yet. Every setting below is commented out and empty: untype does\n# NOT apply any value from this file until you remove the leading \"#\" and\n# fill in the value. Required settings that stay unset are reported as a\n# configuration error at session start; nothing is silently defaulted.\n#\n# Precedence, highest first: CLI flag > <cwd>/.env > this file > shell env.\n# Format: KEY=value (no quotes needed; \"#\" starts a comment).\n# Keep this file private: it holds API keys (permissions are set to 0600).\n\n# ---------------------------------------------------------------------------\n# Speech-to-text (required: the API key of the selected provider)\n# ---------------------------------------------------------------------------\n\n# Soniox API key. Required when UNTYPE_STT_PROVIDER is soniox (the default).\n# SONIOX_API_KEY=\n\n# Reminder date (YYYY-MM-DD) for renewing SONIOX_API_KEY. Optional.\n# SONIOX_API_KEY_EXPIRES_AT=\n\n# Soniox organization API key. Optional: only used to read the balance for\n# the low-balance warning (Settings → Speech → Soniox balance).\n# SONIOX_ORGANIZATION_API_KEY=\n\n# ElevenLabs API key. Required when UNTYPE_STT_PROVIDER is elevenlabs.\n# ELEVENLABS_API_KEY=\n\n# Reminder date (YYYY-MM-DD) for renewing ELEVENLABS_API_KEY. Optional.\n# ELEVENLABS_API_KEY_EXPIRES_AT=\n\n# Realtime transcription provider: soniox, elevenlabs or google. Default: soniox.\n# google uses GOOGLE_API_KEY (the same key as the google LLM provider).\n# UNTYPE_STT_PROVIDER=\n\n# STT realtime model. Default: stt-rt-v6 (Soniox), scribe_v3_live (ElevenLabs)\n# or gemini-3.5-transcribe-live (Google).\n# UNTYPE_MODEL=\n\n# STT WebSocket endpoint. Default: the selected provider's public endpoint.\n# UNTYPE_ENDPOINT=\n\n# Language hints, comma separated, or auto. Default: el,en (Soniox, Google) or auto (ElevenLabs).\n# UNTYPE_LANGUAGES=\n\n# PCM sample rate in Hz. Default: 16000.\n# UNTYPE_SAMPLE_RATE=\n\n# Provider endpoint/VAD detection: on or off. Default: on.\n# UNTYPE_ENABLE_ENDPOINT_DETECTION=\n\n# Quick Close: submit the latest push-to-talk partial immediately on release\n# instead of waiting for provider finalization: on or off. Default: off.\n# UNTYPE_QUICK_CLOSE=\n\n# ---------------------------------------------------------------------------\n# LLM refinement / translation (optional feature; keys required only when on)\n# ---------------------------------------------------------------------------\n\n# Enable LLM refinement: on or off. Default: on. With refinement on, the\n# selected LLM provider's credentials below are required.\n# UNTYPE_REFINE=\n\n# LLM provider: azure-openai, openai, anthropic, azure-anthropic, google,\n# azure-ai-inference, ollama, litellm, or openai-compat. Default: azure-openai.\n# Implemented today: azure-openai, anthropic, azure-anthropic (Claude on\n# Microsoft Foundry) and google.\n# UNTYPE_LLM_PROVIDER=\n\n# LLM model or deployment name. Default: gpt-5.4.\n# UNTYPE_LLM_MODEL=\n\n# Alternative LLM, used instead of the primary one while the Alternative\n# operator (L) is on: same prompts, limits and streaming; credentials from the\n# provider's variables below. Unset: no alternative LLM. Set both or neither.\n# For azure-openai the model is the deployment name.\n# UNTYPE_ALT_LLM_PROVIDER=\n# UNTYPE_ALT_LLM_MODEL=\n# Second alternative LLM, a further model the Push-to-Act pop-up can pick\n# (e.g. google / gemini-3.8-flash). Same rules as above.\n# UNTYPE_ALT2_LLM_PROVIDER=\n# UNTYPE_ALT2_LLM_MODEL=\n\n# Azure OpenAI (required when UNTYPE_LLM_PROVIDER is azure-openai and refinement is on).\n# AZURE_OPENAI_API_KEY=\n# AZURE_OPENAI_ENDPOINT=\n# AZURE_OPENAI_DEPLOYMENT=\n# Azure OpenAI API version. Default: 2024-10-21.\n# AZURE_OPENAI_API_VERSION=\n\n# Google Gemini (required when UNTYPE_LLM_PROVIDER is google and refinement is on).\n# GOOGLE_API_KEY=\n\n# Anthropic Claude API (required when UNTYPE_LLM_PROVIDER is anthropic and refinement is on).\n# ANTHROPIC_API_KEY=\n\n# Claude on Microsoft Foundry (required when UNTYPE_LLM_PROVIDER is azure-anthropic\n# and refinement is on). The key is the Foundry resource key; set the resource\n# name OR the full base URL (https://<resource>.services.ai.azure.com/anthropic),\n# not both. UNTYPE_LLM_MODEL is the Claude deployment name, e.g. claude-opus-5-5.\n# ANTHROPIC_FOUNDRY_API_KEY=\n# ANTHROPIC_FOUNDRY_RESOURCE=\n# ANTHROPIC_FOUNDRY_BASE_URL=\n\n# DeepSeek API (required when the provider is deepseek). The model is the\n# DeepSeek model name, e.g. deepseek-flash. Base URL default: https://api.deepseek.com\n# DEEPSEEK_API_KEY=\n# DEEPSEEK_API_BASE=\n\n# Cap on LLM output tokens. Omitted from requests when unset.\n# UNTYPE_LLM_MAX_OUTPUT_TOKENS=\n\n# Reasoning effort for reasoning-capable models: none, minimal, low, medium,\n# or high. Omitted when unset. Do not set for models that reject it.\n# UNTYPE_LLM_REASONING_EFFORT=\n\n# Stream LLM response tokens to the overlay (azure-openai/google only): on or off. Default: off.\n# UNTYPE_LLM_STREAMING=\n\n# ---------------------------------------------------------------------------\n# Interaction, voice commands, and output\n# ---------------------------------------------------------------------------\n\n# Interaction mode: dictation, agent-protocol, or hybrid. Default: dictation.\n# UNTYPE_INTERACTION_MODE=\n\n# Transcript output mode: overwrite, append, or final-only. Default: overwrite.\n# UNTYPE_OUTPUT_MODE=\n\n# Spoken phrase that closes the current turn. Default: τέλος εντολής\n# UNTYPE_GUARD_PHRASE=\n\n# Voice commands on/off. Off: no spoken marker (command phrase, section end,\n# cancel, literal phrase, guard phrase) is recognised; everything spoken is\n# dictated text. Values: true/false. Default: true\n# UNTYPE_VOICE_COMMANDS=\n\n# Spoken marker for state commands. Default: command\n# UNTYPE_COMMAND_PHRASE=\n\n# Spoken marker that submits the current section. Default: command send\n# UNTYPE_SECTION_END_PHRASE=\n\n# Spoken marker that cancels the current section. Default: command cancel\n# UNTYPE_SECTION_CANCEL_PHRASE=\n\n# Spoken marker that treats the next marker as literal dictation. Default: literal phrase\n# UNTYPE_LITERAL_NEXT_PHRASE=\n\n# Initial operator states for each session: on or off. Default: off.\n# UNTYPE_REFINE_DEFAULT=\n# UNTYPE_TRANSLATE_DEFAULT=\n# UNTYPE_CLIPBOARD_DEFAULT=\n# UNTYPE_INPUT_DEFAULT=\n# Ask: treat the dictated text as a request to the LLM and use its answer.\n# UNTYPE_ASK_DEFAULT=\n# Follow-up: Ask also sends the conversation so far.\n# UNTYPE_FOLLOWUP_DEFAULT=\n# Selection: include the text selected in the active app.\n# UNTYPE_SELECTION_DEFAULT=\n# Alternative: refine, translate and Ask use the alternative LLM.\n# UNTYPE_ALTERNATIVE_DEFAULT=\n# Screenshot: a screenshot of the active app's window goes with the request\n# (needs a vision model and Screen Recording permission) and is copied to the clipboard.\n# UNTYPE_SCREENSHOT_DEFAULT=\n# Window text: the text of the active app's window (also what is scrolled\n# out of view) goes with the request as reference.\n# UNTYPE_WINDOWTEXT_DEFAULT=\n# Output cap for Ask answers (separate from UNTYPE_LLM_MAX_OUTPUT_TOKENS). Default: 8000.\n# UNTYPE_ASK_MAX_OUTPUT_TOKENS=\n\n# Translation policy: opposite, to-en, or to-el. Default: opposite.\n# UNTYPE_TRANSLATION_POLICY=\n\n# JSONL protocol output path. Required for hybrid interaction mode.\n# UNTYPE_PROTOCOL_OUTPUT=\n\n# ---------------------------------------------------------------------------\n# Diagnostics\n# ---------------------------------------------------------------------------\n\n# Emit diagnostic logs to stderr: on or off. Default: off.\n# UNTYPE_VERBOSE=\n\n# Append push-to-talk release timing records (JSONL): on or off. Default: off.\n# UNTYPE_RELEASE_LATENCY_LOG=\n\n# Latency log path. Default: ~/.tool-agents/untype/release-latency.jsonl\n# UNTYPE_RELEASE_LATENCY_LOG_PATH=\n\n# Clear the latency log once per application start: on or off. Default: off.\n# UNTYPE_RELEASE_LATENCY_LOG_RESET_ON_START=\n",
+ "envTemplateContent": "# untype configuration\n#\n# This file was created by untype because no ~/.tool-agents/untype/.env\n# existed yet. Every setting below is commented out and empty: untype does\n# NOT apply any value from this file until you remove the leading \"#\" and\n# fill in the value. Required settings that stay unset are reported as a\n# configuration error at session start; nothing is silently defaulted.\n#\n# Precedence, highest first: CLI flag > <cwd>/.env > this file > shell env.\n# Format: KEY=value (no quotes needed; \"#\" starts a comment).\n# Keep this file private: it holds API keys (permissions are set to 0600).\n\n# ---------------------------------------------------------------------------\n# Speech-to-text (required: the API key of the selected provider)\n# ---------------------------------------------------------------------------\n\n# Soniox API key. Required when UNTYPE_STT_PROVIDER is soniox (the default).\n# SONIOX_API_KEY=\n\n# Reminder date (YYYY-MM-DD) for renewing SONIOX_API_KEY. Optional.\n# SONIOX_API_KEY_EXPIRES_AT=\n\n# Soniox organization API key. Optional: only used to read the balance for\n# the low-balance warning (Settings → Speech → Soniox balance).\n# SONIOX_ORGANIZATION_API_KEY=\n\n# ElevenLabs API key. Required when UNTYPE_STT_PROVIDER is elevenlabs.\n# ELEVENLABS_API_KEY=\n\n# Reminder date (YYYY-MM-DD) for renewing ELEVENLABS_API_KEY. Optional.\n# ELEVENLABS_API_KEY_EXPIRES_AT=\n\n# Realtime transcription provider: soniox, elevenlabs, google or local. Default: soniox.\n# google uses GOOGLE_API_KEY (the same key as the google LLM provider).\n# local is the speech model on this Mac and needs no key.\n# UNTYPE_STT_PROVIDER=\n\n# STT realtime model. Default: stt-rt-v6 (Soniox), scribe_v3_live (ElevenLabs)\n# or gemini-3.5-transcribe-live (Google).\n# UNTYPE_MODEL=\n\n# STT WebSocket endpoint. Default: the selected provider's public endpoint.\n# UNTYPE_ENDPOINT=\n\n# Language hints, comma separated, or auto. Default: el,en (Soniox, Google) or auto (ElevenLabs).\n# UNTYPE_LANGUAGES=\n\n# PCM sample rate in Hz. Default: 16000.\n# UNTYPE_SAMPLE_RATE=\n\n# Provider endpoint/VAD detection: on or off. Default: on.\n# UNTYPE_ENABLE_ENDPOINT_DETECTION=\n\n# Quick Close: submit the latest push-to-talk partial immediately on release\n# instead of waiting for provider finalization: on or off. Default: off.\n# UNTYPE_QUICK_CLOSE=\n\n# ---------------------------------------------------------------------------\n# LLM refinement / translation (optional feature; keys required only when on)\n# ---------------------------------------------------------------------------\n\n# Enable LLM refinement: on or off. Default: on. With refinement on, the\n# selected LLM provider's credentials below are required.\n# UNTYPE_REFINE=\n\n# LLM provider: azure-openai, openai, anthropic, azure-anthropic, google,\n# azure-ai-inference, ollama, litellm, or openai-compat. Default: azure-openai.\n# Implemented today: azure-openai, anthropic, azure-anthropic (Claude on\n# Microsoft Foundry) and google.\n# UNTYPE_LLM_PROVIDER=\n\n# LLM model or deployment name. Default: gpt-5.4.\n# UNTYPE_LLM_MODEL=\n\n# Alternative LLM, used instead of the primary one while the Alternative\n# operator (L) is on: same prompts, limits and streaming; credentials from the\n# provider's variables below. Unset: no alternative LLM. Set both or neither.\n# For azure-openai the model is the deployment name.\n# UNTYPE_ALT_LLM_PROVIDER=\n# UNTYPE_ALT_LLM_MODEL=\n# Second alternative LLM, a further model the Push-to-Act pop-up can pick\n# (e.g. google / gemini-3.8-flash). Same rules as above.\n# UNTYPE_ALT2_LLM_PROVIDER=\n# UNTYPE_ALT2_LLM_MODEL=\n\n# Azure OpenAI (required when UNTYPE_LLM_PROVIDER is azure-openai and refinement is on).\n# AZURE_OPENAI_API_KEY=\n# AZURE_OPENAI_ENDPOINT=\n# AZURE_OPENAI_DEPLOYMENT=\n# Azure OpenAI API version. Default: 2024-10-21.\n# AZURE_OPENAI_API_VERSION=\n\n# Google Gemini (required when UNTYPE_LLM_PROVIDER is google and refinement is on).\n# GOOGLE_API_KEY=\n\n# Anthropic Claude API (required when UNTYPE_LLM_PROVIDER is anthropic and refinement is on).\n# ANTHROPIC_API_KEY=\n\n# Claude on Microsoft Foundry (required when UNTYPE_LLM_PROVIDER is azure-anthropic\n# and refinement is on). The key is the Foundry resource key; set the resource\n# name OR the full base URL (https://<resource>.services.ai.azure.com/anthropic),\n# not both. UNTYPE_LLM_MODEL is the Claude deployment name, e.g. claude-opus-5-5.\n# ANTHROPIC_FOUNDRY_API_KEY=\n# ANTHROPIC_FOUNDRY_RESOURCE=\n# ANTHROPIC_FOUNDRY_BASE_URL=\n\n# DeepSeek API (required when the provider is deepseek). The model is the\n# DeepSeek model name, e.g. deepseek-flash. Base URL default: https://api.deepseek.com\n# DEEPSEEK_API_KEY=\n# DEEPSEEK_API_BASE=\n\n# Cap on LLM output tokens. Omitted from requests when unset.\n# UNTYPE_LLM_MAX_OUTPUT_TOKENS=\n\n# Reasoning effort for reasoning-capable models: none, minimal, low, medium,\n# or high. Omitted when unset. Do not set for models that reject it.\n# UNTYPE_LLM_REASONING_EFFORT=\n\n# Stream LLM response tokens to the overlay (azure-openai/google only): on or off. Default: off.\n# UNTYPE_LLM_STREAMING=\n\n# ---------------------------------------------------------------------------\n# Interaction, voice commands, and output\n# ---------------------------------------------------------------------------\n\n# Interaction mode: dictation, agent-protocol, or hybrid. Default: dictation.\n# UNTYPE_INTERACTION_MODE=\n\n# Transcript output mode: overwrite, append, or final-only. Default: overwrite.\n# UNTYPE_OUTPUT_MODE=\n\n# Spoken phrase that closes the current turn. Default: τέλος εντολής\n# UNTYPE_GUARD_PHRASE=\n\n# Voice commands on/off. Off: no spoken marker (command phrase, section end,\n# cancel, literal phrase, guard phrase) is recognised; everything spoken is\n# dictated text. Values: true/false. Default: true\n# UNTYPE_VOICE_COMMANDS=\n\n# Spoken marker for state commands. Default: command\n# UNTYPE_COMMAND_PHRASE=\n\n# Spoken marker that submits the current section. Default: command send\n# UNTYPE_SECTION_END_PHRASE=\n\n# Spoken marker that cancels the current section. Default: command cancel\n# UNTYPE_SECTION_CANCEL_PHRASE=\n\n# Spoken marker that treats the next marker as literal dictation. Default: literal phrase\n# UNTYPE_LITERAL_NEXT_PHRASE=\n\n# Initial operator states for each session: on or off. Default: off.\n# UNTYPE_REFINE_DEFAULT=\n# UNTYPE_TRANSLATE_DEFAULT=\n# UNTYPE_CLIPBOARD_DEFAULT=\n# UNTYPE_INPUT_DEFAULT=\n# Ask: treat the dictated text as a request to the LLM and use its answer.\n# UNTYPE_ASK_DEFAULT=\n# Follow-up: Ask also sends the conversation so far.\n# UNTYPE_FOLLOWUP_DEFAULT=\n# Selection: include the text selected in the active app.\n# UNTYPE_SELECTION_DEFAULT=\n# Alternative: refine, translate and Ask use the alternative LLM.\n# UNTYPE_ALTERNATIVE_DEFAULT=\n# Screenshot: a screenshot of the active app's window goes with the request\n# (needs a vision model and Screen Recording permission) and is copied to the clipboard.\n# UNTYPE_SCREENSHOT_DEFAULT=\n# Window text: the text of the active app's window (also what is scrolled\n# out of view) goes with the request as reference.\n# UNTYPE_WINDOWTEXT_DEFAULT=\n# Output cap for Ask answers (separate from UNTYPE_LLM_MAX_OUTPUT_TOKENS). Default: 8000.\n# UNTYPE_ASK_MAX_OUTPUT_TOKENS=\n\n# Translation policy: opposite, to-en, or to-el. Default: opposite.\n# UNTYPE_TRANSLATION_POLICY=\n\n# JSONL protocol output path. Required for hybrid interaction mode.\n# UNTYPE_PROTOCOL_OUTPUT=\n\n# ---------------------------------------------------------------------------\n# Diagnostics\n# ---------------------------------------------------------------------------\n\n# Emit diagnostic logs to stderr: on or off. Default: off.\n# UNTYPE_VERBOSE=\n\n# Append push-to-talk release timing records (JSONL): on or off. Default: off.\n# UNTYPE_RELEASE_LATENCY_LOG=\n\n# Latency log path. Default: ~/.tool-agents/untype/release-latency.jsonl\n# UNTYPE_RELEASE_LATENCY_LOG_PATH=\n\n# Clear the latency log once per application start: on or off. Default: off.\n# UNTYPE_RELEASE_LATENCY_LOG_RESET_ON_START=\n",
  "envTemplateVariableNames": [
   "SONIOX_API_KEY",
   "SONIOX_API_KEY_EXPIRES_AT",
@@ -923,51 +923,59 @@
    "stt-rt-v6",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
    "stt-rt-v4",
    "stt-rt-v6",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
    "stt-rt-v5",
    "stt-rt-v6",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
    "stt-rt-v6",
    "stt-rt-v6",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
    "scribe_v2_realtime",
    "scribe_v3_live",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
    "scribe_v3_live",
    "scribe_v3_live",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
    "gemini-3.5-transcribe-live",
    "gemini-3.5-transcribe-live",
    "stt-rt-v6",
    "scribe_v3_live",
-   "gemini-3.5-transcribe-live"
+   "gemini-3.5-transcribe-live",
+   "cohere-transcribe-2"
   ],
   [
+   "mine",
    "mine",
    "mine",
    "mine",
@@ -975,6 +983,7 @@
    "mine"
   ],
   [
+   "",
    "",
    "",
    "",
@@ -1196,6 +1205,14 @@
    "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent",
    "GOOGLE_API_KEY",
    "GOOGLE_API_KEY_EXPIRES_AT"
+  ],
+  [
+   "local",
+   "On this Mac",
+   "cohere-transcribe-2",
+   "",
+   "",
+   "_EXPIRES_AT"
   ]
  ],
  "validation": [

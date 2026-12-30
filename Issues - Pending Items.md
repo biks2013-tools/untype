@@ -2,6 +2,11 @@
 
 ## Pending
 
+- **The speech model on this Mac** (2026-12-30, plan-003; build 131): tried by the user in two short dictations on 2026-12-30; to try in a noisy room, for long dictations, with Quick Close, and on a
+  slower Mac. "Only my voice" and meetings stay with Soniox. Its number style ("5η στις 10") is the model's. `language_runs.rs`, `engine.rs` and the list of files are copies
+  of untype studio's: a correction belongs in both, until they are a library. The download from Settings was tested with a small local server, not with the 2.4 GB.
+- **Meetings with a model of their own** (2026-12-30): not tried in a real meeting while dictation uses ElevenLabs or Google. `gemini-transcribe-live-1`, new in the
+  list, was not tried with a real key.
 - **Only my voice, judged on the Mac** (2026-12-29, plan-002). To try with the real microphone: teaching (Settings → Speech → Add my voice), a held and a
   hands-free dictation alone and beside someone who speaks, Enter and Esc while a phrase is still open, period after a pause, the hotkey (Control+.) before and within a dictation. Not covered: two people at once,
   the microphone's side of a meeting. A dropped phrase cannot be fetched back; the event log says how many words were dropped.
@@ -40,6 +45,8 @@
 - **`zbus` 5.19.0: RUSTSEC-2026-0724, medium (5.5), of 2026-12-26** (seen 2026-12-27). Only in `Cargo.lock` through GPUI's Linux parts; not built on macOS. Goes with a GPUI upgrade; the fix is 6.9.0.
 
 ## Dependency vetting log
+- 2026-12-30: `transcribe-cpp 0.6.0` (MIT; with `transcribe-cpp-sys`, `transcribe-cpp-types`), the newest, already in use in untype studio; built from source with CMake. `cargo audit`:
+  no advisory on it. New since the last audit, on GPUI's Linux parts only (not built on macOS): `zbus` RUSTSEC-2026-0740, `zvariant` RUSTSEC-2026-0741.
 - 2026-12-29: `objc2-core-ml 0.3.2`, of the same family and version as the other framework crates; no advisory.
 - 2026-12-29: `agent-rustlib` (path dependency, since build 130 from its public repository; the user's own library). It brings `anthropic 0.5.0`, `anthropic-wire-derive`, `async-compression`, `compression-codecs`,
   `compression-core`, `gloo-timers`, `httpdate`, `send_wrapper`, `serde_path_to_error`. `cargo audit`: nothing beyond the known `zbus` and unmaintained crates.
@@ -55,6 +62,8 @@
 
 ## Completed
 
+- 2026-12-30: **build 131**: a speech model on this Mac (plan-003), lists of speech models, a Soniox model of their own for meetings. Released in `biks2013-tools/untype` and,
+  for the copies up to build 130, in `untype-s`.
 - 2026-12-29: **nothing reads the Swift code any more** (the user's decision). Removed: `test_scripts/swift-recorders`, `reference-ui`, the Swift half of
   `design-gallery` and the comparisons of `window-compare` (the scripts that open this app's windows stay). The source of truth is this code with its
   tests. Lost with it: recording the fixtures again, and measuring new SF Symbols with SwiftUI. All of it is in the git history (commit `465a8fc`).

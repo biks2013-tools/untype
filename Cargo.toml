@@ -37,6 +37,8 @@ objc2-uniform-type-identifiers = "0.3.2"
 objc2-carbon = "0.3.2"
 objc2-core-ml = "0.3.2"
 raw-window-handle = "0.6.2"
+# Speech recognition on this Mac (Cohere Transcribe 2), compiled from source with CMake.
+transcribe-cpp = "0.6.0"
 # The user's own library of drawn controls (macOS 26 look), shared with Trail and Fixer; same pins of the kit.
 gpui-lib = { git = "https://github.com/BikS2013-worktrail/gpui-lib", rev = "0a08525c2034b7959756e39d16b8e3920b543eca" }
 # The user's own agent: the loop of model and tools, the providers, the stores; shared with the translator's agent.

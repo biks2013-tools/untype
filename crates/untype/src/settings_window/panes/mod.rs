@@ -10,10 +10,13 @@ mod permissions;
 mod push_to;
 mod speech;
 
+use std::rc::Rc;
+
+use untype_core::resolved_config::STTProvider;
 use untype_mac::pane_scroll_memory::UntypeSettingsPane;
 
 use super::context::{PaneContext, Request, Snapshot};
-use super::form::{Button, Item, Row, Section, labeled};
+use super::form::{Button, Field, Item, Row, Section, Set, field, labeled, picker};
 use crate::design::UntypeStatusTone;
 
 /// `paneContent(for:)` (384-397). Prompts has its own view.
@@ -29,6 +32,38 @@ pub fn pane_content(pane: UntypeSettingsPane, snapshot: &Snapshot, cx: &PaneCont
         UntypeSettingsPane::Permissions => permissions::permissions_pane(snapshot, cx),
         UntypeSettingsPane::Prompts => Vec::new(),
     }
+}
+
+/// The model of a speech provider: a pop-up with its models and "Other…", which gives a row to type
+/// a name in (`<key>.name`). A model that is not in the list was typed.
+fn speech_model(key: &'static str, provider: STTProvider, model: &str, enabled: bool, cx: &PaneContext, set: Set<String>) -> Vec<Row> {
+    let models = provider.models();
+    let typed = provider != STTProvider::Local && (!models.contains(&model) || cx.drafts.borrow().typed_models.contains(key));
+    let mut choices: Vec<(String, String)> = models.iter().map(|model| (model.to_string(), model.to_string())).collect();
+    // The model on this Mac is the one there is.
+    if provider != STTProvider::Local {
+        choices.push(("Other…".to_string(), String::new()));
+    }
+    let (drafts, choose) = (cx.drafts.clone(), set.clone());
+    let mut rows = vec![picker(key, "Model", choices, if typed { "" } else { model }, enabled, move |value| {
+        if value.is_empty() {
+            drafts.borrow_mut().typed_models.insert(key);
+        } else {
+            drafts.borrow_mut().typed_models.remove(key);
+            choose(value);
+        }
+    })];
+    if typed {
+        rows.push(labeled(
+            "Model name",
+            vec![Item::Field(Field {
+                prompt: Some(provider.default_model().into()),
+                changed: Rc::clone(&set),
+                ..field(&format!("{key}.name"), model, enabled, |_| {})
+            })],
+        ));
+    }
+    rows
 }
 
 /// `status(_:tone:)` (1267-1274).

@@ -359,8 +359,8 @@ fn locked_child() {
             "ptt.after.clipboard",
             "ptt.after.input",
             "ptt.after.settings",
-            "ptt.quickClose", "pta.enabled", "pta.hotkey", "speech.provider", "speech.model",
-            "speech.latest", "speech.languages", "speech.sampleRate", "speech.endpoint", "speech.voiceHotkey", "speech.mode", "speech.voiceCommands",
+            "ptt.quickClose", "pta.enabled", "pta.hotkey", "speech.provider", "speech.model", "speech.model.name",
+            "speech.languages", "speech.sampleRate", "speech.endpoint", "speech.voiceHotkey", "speech.mode", "speech.voiceCommands",
             "operators.direction", "models.enabled", "models.provider", "models.model", "models.alt.provider", "models.alt.model",
             "models.alt2.provider", "models.alt2.model",
         ]
