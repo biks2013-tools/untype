@@ -1,6 +1,6 @@
 cask "untype-studio" do
-  version "0.10.0"
-  sha256 "2cd744f39b09c87edb869c13a18843d9ddc3878b36a711ca6a7022860aa40c59"
+  version "0.13.0"
+  sha256 "c53eda35b68905af96c063f0df932db9219d8d44cc571ec8cd1022a310d77a7e"
 
   url "https://github.com/biks2013-tools/untype-studio/releases/download/v#{version}/untype-studio-#{version}.zip"
   name "untype studio"
@@ -24,8 +24,8 @@ cask "untype-studio" do
   ]
 
   caveats <<~EOS
-    untype studio opens the recordings ntakker saved (NTAKKER_RECORDINGS_DIR).
-    It reads ntakker's settings file, ~/.tool-agents/ntakker/.env
+    untype studio opens the recordings in one folder (UNTYPE_STUDIO_RECORDINGS_DIR).
+    Its settings are in ~/.tool-agents/untype-studio/.env
     (Ask provider, keys, echo filter).
   EOS
 end
