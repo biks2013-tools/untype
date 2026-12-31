@@ -74,6 +74,11 @@ mod scenes {
             "settings-general" => pane("general"),
             "settings-push-to-talk" => pane("push-to-talk"),
             "settings-push-to-act" => pane("push-to-act"),
+            "settings-push-to-talk-sound" => Scene {
+                scroll: Some(260.0),
+                state: vec![|s| s.state.settings.mac_sound = Some("remove".into())],
+                ..pane("push-to-talk")
+            },
             "settings-meetings" => pane("meetings"),
             "settings-speech" => pane("speech"),
             "settings-operators" => pane("operators"),
@@ -87,7 +92,15 @@ mod scenes {
                 state: vec![|s| {
                     s.state.settings.provider = "local".into();
                     s.state.settings.model = "cohere-transcribe-2".into();
-                    s.state.local_speech.is_installed = true;
+                    s.state.local_speech.installed = vec!["cohere-transcribe-2"];
+                }],
+                ..pane("speech")
+            },
+            "settings-speech-whisper" => Scene {
+                state: vec![|s| {
+                    s.state.settings.provider = "local".into();
+                    s.state.settings.model = "whisper-large-v3-turbo".into();
+                    s.state.local_speech.installed = vec!["whisper-large-v3-turbo"];
                 }],
                 ..pane("speech")
             },

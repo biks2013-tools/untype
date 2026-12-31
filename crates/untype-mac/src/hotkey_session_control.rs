@@ -1,6 +1,6 @@
 //! Port of Sources/UntypeMac/NativeUntypeUILauncher.swift — UntypeUISessionOwner, HotkeySessionControl (lines 341–378)
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use untype_core::transcription_session_types::RuntimeAudioGate;
@@ -24,6 +24,8 @@ pub enum UntypeUISessionOwner {
 #[derive(Default)]
 pub struct HotkeySessionControl {
     gate_open: AtomicBool,
+    /// When it was opened and closed last.
+    turn: Mutex<(f64, f64)>,
     /// Recent microphone samples while the gate is open, for the overlay trace
     /// (`UntypeOverlayModel::microphone_waveform` hands this buffer on).
     pub waveform: Arc<UntypeWaveformBuffer>,
@@ -36,17 +38,25 @@ impl HotkeySessionControl {
 
     pub fn open(&self) {
         self.waveform.clear();
+        *self.turn.lock().unwrap_or_else(PoisonError::into_inner) = (system_uptime(), f64::INFINITY);
         self.gate_open.store(true, Ordering::SeqCst);
     }
 
     pub fn close(&self) {
-        self.gate_open.store(false, Ordering::SeqCst);
+        if self.gate_open.swap(false, Ordering::SeqCst) {
+            self.turn.lock().unwrap_or_else(PoisonError::into_inner).1 = system_uptime();
+        }
     }
 }
 
 impl RuntimeAudioGate for HotkeySessionControl {
     fn is_open(&self) -> bool {
         self.gate_open.load(Ordering::SeqCst)
+    }
+
+    fn was_open_at(&self, captured_at: f64) -> bool {
+        let (opened, closed) = *self.turn.lock().unwrap_or_else(PoisonError::into_inner);
+        self.is_open() || (opened < closed && (opened..closed).contains(&captured_at))
     }
 
     fn observe_audio_samples(&self, pcm: &[u8]) {

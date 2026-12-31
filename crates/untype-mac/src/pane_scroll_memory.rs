@@ -404,7 +404,7 @@ pub enum UntypeSettingsView {}
 impl UntypeSettingsView {
     /// The Screen Recording grant is asked for anew when this pane opens (266-270).
     pub fn refreshes_screen_recording(opened: UntypeSettingsPane) -> bool {
-        matches!(opened, UntypeSettingsPane::Meetings | UntypeSettingsPane::Permissions)
+        matches!(opened, UntypeSettingsPane::Meetings | UntypeSettingsPane::Permissions | UntypeSettingsPane::PushToTalk)
     }
 
     // MARK: General
@@ -516,6 +516,9 @@ impl UntypeSettingsView {
             }
             STTProvider::Google => {
                 "Uses GOOGLE_API_KEY (the same key as the Google LLM provider). Sample rate must be 16000 Hz. Meetings are transcribed by Soniox (Settings → Meetings)."
+            }
+            STTProvider::Local if settings.model == STTProvider::WHISPER => {
+                "Whisper Large v3 Turbo runs on this Mac: no key, no network, and what you say stays here. It knows 100 languages; name yours in Languages, the main one first. For Greek choose Cohere Transcribe 2: it makes far fewer mistakes, and it is faster. The model takes 1.6 GB and is shared with untype studio. “Only my voice” does not work with it. Meetings are transcribed by Soniox (Settings → Meetings)."
             }
             STTProvider::Local => {
                 "Cohere Transcribe 2 runs on this Mac: no key, no network, and what you say stays here. It knows 14 languages, also mixed; name yours in Languages, the main one first. The model takes 2.4 GB and is shared with untype studio. “Only my voice” does not work with it. Meetings are transcribed by Soniox (Settings → Meetings)."

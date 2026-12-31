@@ -1,7 +1,7 @@
 # transcribe.cpp
 
 untype holds transcribe.cpp 0.6.0 (https://github.com/handy-computer/transcribe.cpp) with ggml, for speech recognition on the Mac. The models it runs are not part of
-untype: they are downloaded at the user's wish (Cohere Transcribe 2 and VoxLingua107 ECAPA-TDNN, Apache License 2.0; Silero VAD, MIT).
+untype: they are downloaded at the user's wish (Cohere Transcribe 2 and VoxLingua107 ECAPA-TDNN, Apache License 2.0; Silero VAD and Whisper Large v3 Turbo, MIT).
 
 ## transcribe.cpp
 

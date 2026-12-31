@@ -12,7 +12,7 @@ use untype_core::protocol_marker_matcher::normalize_payload_whitespace;
 use untype_core::protocol_state_machine::{OperatorKey, ProtocolSettingsSnapshot};
 use untype_core::swift_compat::{dispatch_uptime_nanoseconds, localized_description, replacing_occurrences};
 use untype_core::transcription_session_types::{
-    AudioActivitySnapshot, AudioSourceEventHandlers, RuntimeAudioGate, RuntimeAudioSource, RuntimeTranscriber,
+    AudioActivitySnapshot, AudioSourceEventHandlers, RuntimeAudioGate, RuntimeAudioSource, RuntimeTranscriber, TimedAudioHandler,
     TranscriberEventHandlers, TranscriptionSessionEvent, TranscriptionSessionState,
 };
 use untype_core::untype_error::UntypeError;
@@ -373,18 +373,13 @@ impl TranscriptionSessionRuntime {
         let on_audio = self.weak_self.clone();
         let on_error = self.weak_self.clone();
         let on_end = self.weak_self.clone();
-        AudioSourceEventHandlers::new(
+        let on_timed = self.audio_source.is_delayed().then(|| self.weak_self.clone());
+        let mut handlers = AudioSourceEventHandlers::new(
             Arc::new(move |pcm: Bytes| {
                 let this = on_audio.upgrade();
                 async move {
-                    let Some(this) = this else {
-                        return;
-                    };
-                    let gated = this.audio_chunk_for_gate(&pcm);
-                    this.emit_audio_activity(&pcm, gated.muted_by_gate);
-                    if let Err(error) = this.transcriber.push_audio(gated.data).await {
-                        this.record(Arc::new(error));
-                        this.stop("audio-push-error", false).await;
+                    if let Some(this) = this {
+                        this.take_audio(pcm, None).await;
                     }
                 }
                 .boxed()
@@ -410,7 +405,29 @@ impl TranscriptionSessionRuntime {
                 }
                 .boxed()
             }),
-        )
+        );
+        handlers.timed_audio = on_timed.map(|on_timed| -> TimedAudioHandler {
+            Arc::new(move |pcm, captured_at| {
+                let this = on_timed.upgrade();
+                async move {
+                    if let Some(this) = this {
+                        this.take_audio(pcm, Some(captured_at)).await;
+                    }
+                }
+                .boxed()
+            })
+        });
+        handlers
+    }
+
+    /// `captured_at`: given by a source whose audio comes late.
+    async fn take_audio(&self, pcm: Bytes, captured_at: Option<f64>) {
+        let gated = self.audio_chunk_for_gate(&pcm, captured_at);
+        self.emit_audio_activity(&pcm, gated.muted_by_gate);
+        if let Err(error) = self.transcriber.push_audio(gated.data).await {
+            self.record(Arc::new(error));
+            self.stop("audio-push-error", false).await;
+        }
     }
 
     /// The `do` block of Swift `start()`.
@@ -528,6 +545,7 @@ impl TranscriptionSessionRuntime {
             };
             if ready {
                 self.submission_diagnostic("[untype] push-to-talk release: requesting provider final text", false);
+                self.audio_source.settle().await;
                 if let Err(error) = self.finalize_pending_utterance(&mut latency_turn).await {
                     self.finish_failed_release_latency_turn(&mut latency_turn, &error);
                     let description = localized_description(&error);
@@ -947,9 +965,10 @@ impl TranscriptionSessionRuntime {
         }
     }
 
-    fn audio_chunk_for_gate(&self, pcm: &Bytes) -> GatedAudioChunk {
+    fn audio_chunk_for_gate(&self, pcm: &Bytes, captured_at: Option<f64>) -> GatedAudioChunk {
+        let is_open = |gate: &Arc<dyn RuntimeAudioGate>| captured_at.map_or_else(|| gate.is_open(), |at| gate.was_open_at(at));
         match &self.options.audio_gate {
-            Some(audio_gate) if !audio_gate.is_open() => {
+            Some(audio_gate) if !is_open(audio_gate) => {
                 GatedAudioChunk { data: Bytes::from(vec![0; pcm.len()]), muted_by_gate: true }
             }
             _ => GatedAudioChunk { data: pcm.clone(), muted_by_gate: false },

@@ -94,5 +94,8 @@ fn the_model_on_this_mac_needs_no_key_and_no_address() {
     };
     assert!(refused(&|s| s.sample_rate = 48_000).contains("must be 16000"));
     assert!(refused(&|s| s.languages = vec!["tr".into()]).contains("does not know the language 'tr'"));
-    assert!(refused(&|s| s.model = "other".into()).contains("must be cohere-transcribe-2"));
+    assert!(refused(&|s| s.model = "other".into()).contains("must be one of cohere-transcribe-2, whisper-large-v3-turbo"));
+    // Whisper knows more.
+    let whisper = UntypeUISettings { model: STTProvider::WHISPER.into(), languages: vec!["tr".into()], ..settings.clone() };
+    assert_eq!(resolve(&whisper.session_arguments().unwrap(), &[]).model, "whisper-large-v3-turbo");
 }

@@ -83,6 +83,7 @@ pub fn patch_from_json(object: &Value) -> UntypeUISettingsPatch {
         ask_hotkey: field(object, "askHotkey"),
         turn_shortcuts: None,
         voice_hotkey: None,
+        mac_sound: None,
         selection_hotkey_enabled: field(object, "selectionHotkeyEnabled"),
         selection_hotkey: field(object, "selectionHotkey"),
         window_width: field(object, "windowWidth"),

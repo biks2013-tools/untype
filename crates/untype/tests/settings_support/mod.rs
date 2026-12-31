@@ -252,6 +252,9 @@ pub fn cases() -> Vec<Case> {
         case!(PushToTalk "ptt.askEnabled" Click, |s| s.ask_hotkey = None),
         // The shown text comes back when editing begins: no choice.
         case!(PushToTalk "ptt.after.refine" Type("Control+R"), same, needs |model| set(model, |p| p.hotkey = Some("Control+`".into()))),
+        case!(PushToTalk "ptt.macSound" Choose(1), |s| s.mac_sound = Some("silence".into())),
+        case!(PushToTalk "ptt.macSound" Choose(2), |s| s.mac_sound = Some("remove".into())),
+        case!(PushToTalk "ptt.macSound" Choose(0), |s| s.mac_sound = None),
         case!(PushToTalk "ptt.after.refine" Type("Option+E"), |s| s.turn_shortcuts = Some(chosen(&[("refine", "Option+E")]))),
         case!(PushToTalk "ptt.after.refine" Type("Option+"), same),
         case!(PushToTalk "ptt.after.clipboard" Type(""), |s| s.turn_shortcuts = Some(chosen(&[("refine", "Option+E"), ("clipboard", "")]))),
@@ -292,6 +295,7 @@ pub fn cases() -> Vec<Case> {
         case!(Speech "speech.provider" Choose(1), |s| { s.provider = "elevenlabs".into(); s.model = "scribe_v3_live".into(); s.api_key_name = "ELEVENLABS_API_KEY".into(); }),
         case!(Speech "speech.provider" Choose(0), |s| { s.provider = "soniox".into(); s.model = "stt-rt-v6".into(); s.api_key_name = "SONIOX_API_KEY".into(); }),
         case!(Speech "speech.provider" Choose(3), |s| { s.provider = "local".into(); s.model = "cohere-transcribe-2".into(); s.api_key_name = "Speech model".into(); }),
+        case!(Speech "speech.model" Choose(1), |s| s.model = "whisper-large-v3-turbo".into()),
         case!(Speech "speech.provider" Choose(0), |s| { s.provider = "soniox".into(); s.model = "stt-rt-v6".into(); s.api_key_name = "SONIOX_API_KEY".into(); }),
         // "Other…" changes nothing until a name is typed.
         case!(Speech "speech.model" Choose(1), same),

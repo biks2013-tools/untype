@@ -3,6 +3,7 @@
 use std::rc::Rc;
 
 use untype_core::resolved_config::STTProvider;
+use untype_mac::local_speech::LocalSpeechModel;
 use untype_mac::pane_scroll_memory::UntypeSettingsView;
 use untype_mac::voice_model::CoreMLVoiceModel;
 use untype_mac::untype_ui_model::UntypeUIModel;
@@ -88,27 +89,36 @@ fn speech_recognition(snapshot: &Snapshot, cx: &PaneContext) -> Section {
     )
 }
 
-/// The files of the model on this Mac.
+/// The files of the chosen model on this Mac.
 fn local_model(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Row> {
-    let state = &snapshot.state.local_speech;
+    let (state, model) = (&snapshot.state.local_speech, &snapshot.settings().model);
     let (download, cancel, remove) = (cx.model.clone(), cx.model.clone(), cx.model.clone());
-    let items = if let Some(share) = state.downloading {
+    let size = format!("{:.1} GB", LocalSpeechModel::gigabytes(model));
+    let share = state.downloading.as_ref().filter(|(downloading, _)| downloading == model).map(|(_, share)| share);
+    let items = if let Some(share) = share {
         vec![
-            Item::text(format!("Downloading… {:.0}% of 2.4 GB", (share * 100.0).floor())),
+            Item::text(format!("Downloading… {:.0}% of {size}", (share * 100.0).floor())),
             Item::Button(button("speech.local.cancel", "Cancel", true, move || cancel.cancel_local_speech_download())),
         ]
-    } else if state.is_installed {
+    } else if state.is_installed(model) {
         vec![
-            Item::text("On this Mac, 2.4 GB"),
+            Item::text(format!("On this Mac, {size}")),
             Item::Button(Button {
                 help: Some("Removes the model from this Mac, also for untype studio".into()),
                 ..button("speech.local.remove", "Remove", snapshot.can_reshape_session, move || remove.remove_local_speech())
             }),
         ]
     } else {
+        // The file whisper.cpp uses is copied from its folder.
+        let (words, title) = if LocalSpeechModel::is_elsewhere(model) {
+            ("Found in ~/whisper-models", "Use It".to_string())
+        } else {
+            ("Not downloaded", format!("Download {size}"))
+        };
         vec![
-            Item::text("Not downloaded"),
-            Item::Button(button("speech.local.download", "Download 2.4 GB", true, move || download.download_local_speech())),
+            Item::text(words),
+            // One download at a time.
+            Item::Button(button("speech.local.download", title, state.downloading.is_none(), move || download.download_local_speech())),
         ]
     };
     let mut rows = vec![labeled("Model files", items)];

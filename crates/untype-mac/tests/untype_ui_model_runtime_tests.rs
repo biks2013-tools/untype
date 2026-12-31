@@ -24,6 +24,7 @@ use untype_mac::live_focused_input_typer::LiveInputReconciliation;
 use untype_mac::release_latency_logger::{ReleaseLatencyLogRecord, ReleaseLatencyLogWriting};
 use untype_mac::transcription_session_runtime::{TranscriptionSessionRuntime, TranscriptionSessionRuntimeOptions};
 use untype_mac::untype_runtime_factory::UITranscriptRenderer;
+use untype_mac::untype_ui_settings::UntypeUISettingsPatch;
 use untype_mac::voice_agent_protocol_controller::VoiceAgentProtocolController;
 
 #[derive(Default)]
@@ -85,7 +86,11 @@ fn child() {
     let (microphone, provider, latency) =
         (Arc::new(Microphone::default()), Arc::new(Provider::default()), Arc::new(Latency::default()));
     let (mic, stt, log) = (microphone.clone(), provider.clone(), latency.clone());
+    // For each session made: whether its microphone goes through the remover of the Mac's sound.
+    let made = Arc::new(Mutex::new(Vec::new()));
+    let sessions = made.clone();
     player.set_make(Arc::new(move |options| {
+        sessions.lock().unwrap().push(options.speaker_remover.is_some());
         let emit = options.transcript.clone();
         let renderer = UITranscriptRenderer::new(emit);
         let focused = options.clone();
@@ -275,6 +280,42 @@ fn child() {
     player.step(json!({"op": "release", "source": "event-tap"}));
     let ended = player.step(json!({"op": "advance", "s": 6})).log.join("\n");
     assert!(!ended.contains("overlay show recording"), "{ended}");
+
+    // The Mac's sound: left alone, silenced from the press to the release, and not while a meeting is recorded.
+    player.step(json!({"op": "cfg", "set": {"volume": 0.62}}));
+    let volumes = |player: &mut Player| {
+        let mut set = player.step(json!({"op": "press", "source": "event-tap"})).log;
+        // Held, not tapped.
+        set.extend(player.step(json!({"op": "advance", "s": 1})).log);
+        set.push("release".to_string());
+        set.extend(player.step(json!({"op": "release", "source": "event-tap"})).log);
+        set.extend(player.step(json!({"op": "advance", "s": 1})).log);
+        set.retain(|line| line.starts_with("volume set") || line == "release");
+        set
+    };
+    let choose = |player: &Player, sound: &str| {
+        player.model().update(UntypeUISettingsPatch { mac_sound: Some(sound.to_string()), ..Default::default() });
+    };
+    assert_eq!(volumes(&mut player), ["release"]);
+    choose(&player, "silence");
+    player.step(json!({"op": "advance", "s": 1}));
+    assert_eq!(volumes(&mut player), ["volume set 0", "release", "volume set 62"]);
+    // A choice counts at once: the warm session, whose microphone is made with or without the remover, is made anew.
+    made.lock().unwrap().clear();
+    for (sound, sessions) in [("remove", vec![true]), ("silence", vec![false]), ("leave", vec![]), ("remove", vec![true]), ("silence", vec![false])] {
+        choose(&player, sound);
+        player.step(json!({"op": "advance", "s": 1}));
+        assert_eq!(std::mem::take(&mut *made.lock().unwrap()), sessions, "{sound}");
+    }
+    // While a meeting starts or runs.
+    player.step(json!({"op": "meeting"}));
+    assert!(player.model().read(|state| state.meeting_recording || state.meeting_busy));
+    assert_eq!(volumes(&mut player), ["release"]);
+    player.step(json!({"op": "meeting"}));
+    player.step(json!({"op": "advance", "s": 1}));
+    choose(&player, "leave");
+    assert_eq!(player.model().settings().mac_sound, None);
+    player.step(json!({"op": "advance", "s": 1}));
 }
 
 #[test]

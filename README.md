@@ -47,4 +47,4 @@ MIT (`LICENSE`), except for others' work below, which keeps its own licence.
 ## Others' work
 
 WebRTC's echo canceller (`vendor/UntypeAEC/licenses`); the voice model ERes2Net and voice prints computed from FLEURS
-(`packaging/voice/README.md`); transcribe.cpp and ggml (`packaging/speech/NOTICE.md`), with the model Cohere Transcribe 2, which is downloaded; the guides of gpui-kit in `docs/reference` (Apache 2.0).
+(`packaging/voice/README.md`); transcribe.cpp and ggml (`packaging/speech/NOTICE.md`), with the models Cohere Transcribe 2 and Whisper Large v3 Turbo, which are downloaded; the guides of gpui-kit in `docs/reference` (Apache 2.0).

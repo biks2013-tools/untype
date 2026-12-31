@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use sha2::{Digest, Sha256};
+use untype_core::resolved_config::STTProvider;
 use untype_core::swift_compat;
 use untype_core::untype_home::untype_home_directory;
 
@@ -41,25 +42,65 @@ pub(super) const LANGUAGE: ModelFile = ModelFile {
     sha256: "063e6cb0af3d53085fc7d68356dfde5ecee2ffa7bc79855f7e4ff930081bfe3a",
 };
 
-/// All of them, the large one last.
-pub(super) const ALL: [&ModelFile; 3] = [&SPEECH, &LANGUAGE, &TRANSCRIBE];
+/// Whisper Large v3 Turbo (OpenAI; MIT), whisper.cpp's file of it.
+pub(super) const WHISPER: ModelFile = ModelFile {
+    name: "ggml-large-v3-turbo.bin",
+    url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
+    size: 1_624_555_275,
+    sha256: "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+};
 
-/// The folder of untype studio's models: one copy of 2.4 GB for both apps.
-pub(super) fn folder() -> PathBuf {
-    swift_compat::appending_path_component(
-        &untype_home_directory(),
-        "Library/Application Support/untype-studio/Models",
-    )
+/// What finds the speech and its language, for every model.
+const HELPERS: [&ModelFile; 2] = [&SPEECH, &LANGUAGE];
+/// The models that write.
+const WRITERS: [&ModelFile; 2] = [&TRANSCRIBE, &WHISPER];
+
+/// The file that writes, by the model's name in the settings.
+pub(super) fn writer(model: &str) -> &'static ModelFile {
+    if model == STTProvider::WHISPER { &WHISPER } else { &TRANSCRIBE }
 }
 
-pub(super) fn is_installed(folder: &Path) -> bool {
-    ALL.iter().all(|file| file.is_in(folder))
+/// What a model needs, the large file last.
+pub(super) fn files(model: &str) -> [&'static ModelFile; 3] {
+    [HELPERS[0], HELPERS[1], writer(model)]
+}
+
+/// The bytes of them.
+pub(super) fn size(model: &str) -> u64 {
+    files(model).iter().map(|file| file.size).sum()
+}
+
+/// The folder of untype studio's models: one copy for both apps.
+pub(super) fn folder() -> PathBuf {
+    in_home("Library/Application Support/untype-studio/Models")
+}
+
+/// Where whisper.cpp's own tools are often given their models: a file that
+/// is there is not downloaded again. On one volume the copy takes no room.
+pub(super) fn elsewhere() -> PathBuf {
+    in_home("whisper-models")
+}
+
+fn in_home(path: &str) -> PathBuf {
+    swift_compat::appending_path_component(&untype_home_directory(), path)
+}
+
+pub(super) fn is_installed(model: &str, folder: &Path) -> bool {
+    files(model).iter().all(|file| file.is_in(folder))
+}
+
+/// Removes a model; what the others need too stays while one of them is there
+/// or on its way.
+pub(super) fn remove_model(model: &str, folder: &Path) -> Result<(), String> {
+    remove(&[writer(model)], folder)?;
+    if WRITERS.iter().any(|file| file.is_in(folder) || file.partial(folder).exists()) { Ok(()) } else { remove(&HELPERS, folder) }
 }
 
 /// Downloads what is missing. `report` gets the share that is there, 0 to 1.
 pub(super) async fn download(
     files: &[&ModelFile],
     folder: &Path,
+    elsewhere: &Path,
     cancelled: &AtomicBool,
     report: &(dyn Fn(f64) + Send + Sync),
 ) -> Result<(), String> {
@@ -68,7 +109,7 @@ pub(super) async fn download(
     let mut before = 0;
     for file in files {
         if !file.is_in(folder) {
-            file.download(folder, cancelled, &|done| report((before + done) as f64 / total as f64)).await?;
+            file.bring(folder, elsewhere, cancelled, &|done| report((before + done) as f64 / total as f64)).await?;
         }
         before += file.size;
         report(before as f64 / total as f64);
@@ -77,7 +118,7 @@ pub(super) async fn download(
 }
 
 /// Removes the files, whole and partial.
-pub(super) fn remove(files: &[&ModelFile], folder: &Path) -> Result<(), String> {
+fn remove(files: &[&ModelFile], folder: &Path) -> Result<(), String> {
     for path in files.iter().flat_map(|file| [folder.join(file.name), file.partial(folder)]) {
         match fs::remove_file(&path) {
             Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
@@ -90,13 +131,32 @@ pub(super) fn remove(files: &[&ModelFile], folder: &Path) -> Result<(), String> 
 }
 
 impl ModelFile {
-    fn is_in(&self, folder: &Path) -> bool {
+    pub(super) fn is_in(&self, folder: &Path) -> bool {
         fs::metadata(folder.join(self.name)).is_ok_and(|m| m.len() == self.size)
     }
 
     /// Not the name untype studio downloads to: both may do it at once.
     fn partial(&self, folder: &Path) -> PathBuf {
         folder.join(format!("{}.untype-partial", self.name))
+    }
+
+    /// Copies the file from `elsewhere` or, where it is not there, downloads it.
+    async fn bring(
+        &self,
+        folder: &Path,
+        elsewhere: &Path,
+        cancelled: &AtomicBool,
+        report: &(dyn Fn(u64) + Send + Sync),
+    ) -> Result<(), String> {
+        if self.is_in(elsewhere) {
+            let (from, partial) = (elsewhere.join(self.name), self.partial(folder));
+            // A clone, where the volume makes them. Then it is checked like a download.
+            tokio::task::spawn_blocking(move || fs::copy(from, partial))
+                .await
+                .map_err(|e| e.to_string())?
+                .map_err(|e| format!("could not copy {}: {e}", self.name))?;
+        }
+        self.download(folder, cancelled, report).await
     }
 
     /// An interrupted download goes on from where it stopped. The file gets
@@ -206,12 +266,12 @@ mod tests {
         let model = file(url);
         fs::write(model.partial(dir.path()), b"he").unwrap();
         let shares = std::sync::Mutex::new(Vec::new());
-        download(&[&model], dir.path(), &go, &|share| shares.lock().unwrap().push(share)).await.unwrap();
+        download(&[&model], dir.path(), Path::new("/nowhere"), &go, &|share| shares.lock().unwrap().push(share)).await.unwrap();
         assert!(server.join().unwrap().iter().any(|line| line.eq_ignore_ascii_case("range: bytes=2-")));
         assert_eq!(fs::read(dir.path().join("m.gguf")).unwrap(), b"hello");
         assert_eq!(shares.lock().unwrap().last(), Some(&1.0));
         // The server is gone: nothing is asked again.
-        download(&[&model], dir.path(), &go, &|_| {}).await.unwrap();
+        download(&[&model], dir.path(), Path::new("/nowhere"), &go, &|_| {}).await.unwrap();
         remove(&[&model], dir.path()).unwrap();
         assert!(!model.is_in(dir.path()));
         remove(&[&model], dir.path()).unwrap();
@@ -221,12 +281,39 @@ mod tests {
     async fn a_damaged_or_cancelled_download_is_not_used() {
         let dir = tempfile::tempdir().unwrap();
         let (url, _server) = serve("200 OK", b"hellO");
-        let error = download(&[&file(url)], dir.path(), &AtomicBool::new(false), &|_| {}).await.unwrap_err();
+        let error = download(&[&file(url)], dir.path(), Path::new("/nowhere"), &AtomicBool::new(false), &|_| {}).await.unwrap_err();
         assert!(error.contains("damaged"), "{error}");
         assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 0);
         let (url, _server) = serve("200 OK", b"hello");
-        let error = download(&[&file(url)], dir.path(), &AtomicBool::new(true), &|_| {}).await.unwrap_err();
+        let error = download(&[&file(url)], dir.path(), Path::new("/nowhere"), &AtomicBool::new(true), &|_| {}).await.unwrap_err();
         assert_eq!(error, "cancelled");
         assert!(!dir.path().join("m.gguf").exists());
+    }
+
+    #[tokio::test]
+    async fn a_file_that_is_on_the_mac_is_copied_not_downloaded() {
+        let (dir, other) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+        fs::write(other.path().join("m.gguf"), b"hello").unwrap();
+        let model = file("http://127.0.0.1:1/never");
+        download(&[&model], dir.path(), other.path(), &AtomicBool::new(false), &|_| {}).await.unwrap();
+        assert_eq!(fs::read(dir.path().join("m.gguf")).unwrap(), b"hello");
+        // Another file of the same name and size is found out.
+        fs::write(other.path().join("m.gguf"), b"hellO").unwrap();
+        remove(&[&model], dir.path()).unwrap();
+        let error = download(&[&model], dir.path(), other.path(), &AtomicBool::new(false), &|_| {}).await.unwrap_err();
+        assert!(error.contains("damaged"), "{error}");
+        assert!(other.path().join("m.gguf").exists());
+    }
+
+    #[test]
+    fn what_both_models_need_stays_until_the_last_is_removed() {
+        let dir = tempfile::tempdir().unwrap();
+        let put = |file: &ModelFile| File::create(dir.path().join(file.name)).unwrap().set_len(file.size).unwrap();
+        HELPERS.iter().chain(&WRITERS).for_each(|file| put(file));
+        let (cohere, whisper) = (STTProvider::COHERE_TRANSCRIBE, STTProvider::WHISPER);
+        remove_model(cohere, dir.path()).unwrap();
+        assert!(!is_installed(cohere, dir.path()) && is_installed(whisper, dir.path()));
+        remove_model(whisper, dir.path()).unwrap();
+        assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 0);
     }
 }

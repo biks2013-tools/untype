@@ -673,6 +673,13 @@ impl MeetingEchoCanceller {
         });
     }
 
+    /// What was done so far.
+    pub fn statistics(&self) -> MeetingEchoStatistics {
+        let mut statistics = MeetingEchoStatistics::default();
+        self.queue.exec_sync(|| statistics = self.state.lock().unwrap().aligner.statistics());
+        statistics
+    }
+
     /// Gives back everything still held and says what was done. Audio
     /// pushed afterwards is ignored.
     pub fn finish(&self) -> MeetingEchoStatistics {

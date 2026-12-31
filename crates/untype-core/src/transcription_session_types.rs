@@ -45,6 +45,13 @@ impl AudioSourceEventHandlers {
 pub trait RuntimeAudioSource: Send + Sync {
     async fn start(&self, handlers: AudioSourceEventHandlers) -> anyhow::Result<()>;
     async fn stop(&self) -> anyhow::Result<()>;
+    /// Whether the audio comes noticeably later than it was captured. The
+    /// gate then goes by the time of capture (not in the Swift app).
+    fn is_delayed(&self) -> bool {
+        false
+    }
+    /// Returns when the audio captured until now was handed on.
+    async fn settle(&self) {}
 }
 
 #[derive(Clone)]
@@ -76,6 +83,11 @@ pub trait RuntimeTranscriber: Send + Sync {
 
 pub trait RuntimeAudioGate: Send + Sync {
     fn is_open(&self) -> bool;
+    /// Whether it was open for audio captured at this time
+    /// (`ProcessInfo.systemUptime`), for a source whose audio comes later.
+    fn was_open_at(&self, _captured_at: f64) -> bool {
+        self.is_open()
+    }
     /// Every captured PCM16 mono chunk, before gating. Called on the audio
     /// path for each chunk, so implementations must be cheap.
     fn observe_audio_samples(&self, _pcm: &[u8]) {}

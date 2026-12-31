@@ -6,7 +6,7 @@ use untype_core::voice_filter::VoiceFilterPreferences;
 use super::UntypeUIModel;
 use crate::hands_free_punctuation::HandsFreePreferences;
 use crate::selection_hotkey::PushToActChoice;
-use crate::untype_ui_settings::{
+use crate::untype_ui_settings::{MacSound, 
     MeetingPreferences, UntypeOverlayPosition, UntypeUISettings, UntypeUISettingsPatch, UntypeUISettingsStore,
 };
 
@@ -193,4 +193,10 @@ fn is_protocol_switch_only_change(previous: &UntypeUISettings, next: &UntypeUISe
         && previous.alt2_llm_model == next.alt2_llm_model
         && previous.hotkey_enabled == next.hotkey_enabled
         && previous.hotkey == next.hotkey
+        // The microphone of a session is made with or without the remover.
+        && removes_mac_sound(previous) == removes_mac_sound(next)
+}
+
+fn removes_mac_sound(settings: &UntypeUISettings) -> bool {
+    settings.sound_while_dictating() == MacSound::Remove
 }

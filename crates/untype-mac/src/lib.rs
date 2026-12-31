@@ -92,6 +92,8 @@ pub mod observable;
 
 #[cfg(feature = "cli")]
 pub mod local_speech;
+#[cfg(feature = "cli")]
+pub mod speaker_remover;
 #[cfg(feature = "models")]
 pub mod voice_model;
 #[cfg(feature = "models")]

@@ -141,4 +141,16 @@ In the Swift app the agent is a TypeScript program (`pi-durable`) on a bundled N
 - **Meetings** are always transcribed by Soniox, with a model of their own (`meeting.speechModel` in `ui-state.json`, absent: Soniox's current one), whatever
   dictation uses: `UntypeUISettings::meeting_arguments`. Until then a meeting took dictation's provider and could not start unless that was Soniox.
 - **Language Models** shows both, with buttons to the panes where they are chosen.
-- **On this Mac** (`STTProvider::Local`): Cohere Transcribe 2 through transcribe.cpp, no key, no address (`docs/plans/plan-003-a-speech-model-on-this-mac.md`).
+- **On this Mac** (`STTProvider::Local`): Cohere Transcribe 2 or Whisper Large v3 Turbo through transcribe.cpp, no key, no address (`docs/plans/plan-003-a-speech-model-on-this-mac.md`).
+
+## The Mac's sound while dictating (2026-12-30)
+
+Settings → Push-to-Talk → The Mac's sound, `macSound` in `ui-state.json` (absent: left alone). The user's wish, against a video that plays while they dictate.
+
+- **Silence it**: `OutputVolumeDuck` from the press to the release, down to 0 (dictating to the meeting assistant lowers to 15 %, as before). Not while a meeting is
+  recorded.
+- **Remove it from the microphone** (`speaker_remover.rs`): the meetings' canceller and ScreenCaptureKit capture in front of the session's microphone. One for the
+  process, because a session ends with every turn and the canceller must know the room before the first word; let go 20 s after the last session. Where the
+  capture is refused or ends, the microphone goes on as it is and the event log says so.
+- The cleaned audio comes about 0.1 s late. So a source may say `is_delayed()`: the gate then goes by the time of capture (`RuntimeAudioGate::was_open_at`), and the
+  runtime asks for `settle()` before it commits. A plain microphone goes the way it went.

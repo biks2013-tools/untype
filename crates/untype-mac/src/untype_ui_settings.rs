@@ -102,6 +102,10 @@ pub struct UntypeUISettings {
     /// nothing about it is written in the file; empty: none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub voice_hotkey: Option<String>,
+    /// Not in the Swift app: `MacSound` raw value, what happens to the Mac's sound while the user dictates. `None`: it
+    /// is left alone.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mac_sound: Option<String>,
     pub window_width: f64,
     pub window_height: f64,
     pub monitor_sidebar_expanded: bool,
@@ -180,6 +184,7 @@ untype_core::swift_decodable!(UntypeUISettings {
     ask_hotkey: decode_optional = "askHotkey",
     turn_shortcuts: decode_optional = "turnShortcuts",
     voice_hotkey: decode_optional = "voiceHotkey",
+    mac_sound: decode_optional = "macSound",
     window_width: decode_required = "windowWidth",
     window_height: decode_required = "windowHeight",
     monitor_sidebar_expanded: decode_required = "monitorSidebarExpanded",
@@ -246,6 +251,7 @@ impl Default for UntypeUISettings {
             ask_hotkey: None,
             turn_shortcuts: None,
             voice_hotkey: None,
+            mac_sound: None,
             window_width: 1180.0,
             window_height: 760.0,
             monitor_sidebar_expanded: true,
@@ -295,6 +301,10 @@ impl UntypeUISettings {
 
     /// The keys that switch "Only my voice"; `None`: there are none. The usual ones give way to the other hotkeys and to
     /// the shortcuts the user has chosen.
+    pub fn sound_while_dictating(&self) -> MacSound {
+        self.mac_sound.as_deref().and_then(MacSound::from_raw).unwrap_or(MacSound::Leave)
+    }
+
     pub fn voice_hotkey_keys(&self) -> Option<String> {
         if let Some(keys) = &self.voice_hotkey {
             return Some(keys.clone()).filter(|keys| !keys.is_empty());
@@ -435,6 +445,19 @@ impl UntypeUISettings {
         next.turn_shortcuts = turn_shortcuts;
         next.ask_hotkey = ask_hotkey;
         next.voice_hotkey = voice_hotkey;
+        next.mac_sound = match self.mac_sound.as_deref() {
+            None => None,
+            Some(value) => match MacSound::from_raw(value) {
+                // Nothing about it in the file, as before it was chosen.
+                Some(MacSound::Leave) => None,
+                Some(sound) => Some(sound.as_str().to_string()),
+                None => {
+                    return Err(UntypeError::invalid_configuration(format!(
+                        "macSound must be leave, silence, or remove. Got: {value}."
+                    )));
+                }
+            },
+        };
         next.selected_monitor_tab = selected_monitor_tab;
         next.selected_events_filter = normalize_events_filter(&self.selected_events_filter)?;
         next.appearance = normalize_appearance(&self.appearance)?;
@@ -486,6 +509,9 @@ impl UntypeUISettings {
         );
         if let Some(ask_hotkey) = &patch.ask_hotkey {
             next.ask_hotkey = (!ask_hotkey.is_empty()).then(|| ask_hotkey.clone());
+        }
+        if let Some(mac_sound) = &patch.mac_sound {
+            next.mac_sound = Some(mac_sound.clone());
         }
         if let Some(voice_hotkey) = &patch.voice_hotkey {
             next.voice_hotkey = Some(voice_hotkey.clone());
@@ -634,7 +660,7 @@ impl UntypeUISettings {
         }
         if provider == STTProvider::Local {
             // No key: what it needs is its model.
-            let installed = local_speech_is_installed();
+            let installed = local_speech_is_installed(&next.model);
             next.api_key_status = if installed { "configured" } else { "missing" }.to_string();
             next.storage_status = if installed { "on this Mac" } else { "not found" }.to_string();
             next.expiry_status = "not set".to_string();
@@ -690,6 +716,8 @@ pub struct UntypeUISettingsPatch {
     pub turn_shortcuts: Option<TurnShortcutChoices>,
     /// Not in the Swift app: switches "Only my voice" on and off. `None`: the usual keys; empty: none.
     pub voice_hotkey: Option<String>,
+    /// Not in the Swift app: `MacSound` raw value.
+    pub mac_sound: Option<String>,
     pub window_width: Option<f64>,
     pub window_height: Option<f64>,
     pub monitor_sidebar_expanded: Option<bool>,
@@ -1148,6 +1176,8 @@ struct PersistedUISettings {
     #[serde(skip_serializing_if = "Option::is_none")]
     voice_hotkey: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    mac_sound: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     window_width: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     window_height: Option<f64>,
@@ -1220,6 +1250,7 @@ untype_core::swift_decodable!(PersistedUISettings {
     ask_hotkey: decode_optional = "askHotkey",
     turn_shortcuts: decode_optional = "turnShortcuts",
     voice_hotkey: decode_optional = "voiceHotkey",
+    mac_sound: decode_optional = "macSound",
     window_width: decode_optional = "windowWidth",
     window_height: decode_optional = "windowHeight",
     monitor_sidebar_expanded: decode_optional = "monitorSidebarExpanded",
@@ -1278,6 +1309,7 @@ impl PersistedUISettings {
             ask_hotkey: settings.ask_hotkey.clone(),
             turn_shortcuts: settings.turn_shortcuts.clone(),
             voice_hotkey: settings.voice_hotkey.clone(),
+            mac_sound: settings.mac_sound.clone(),
             window_width: Some(settings.window_width),
             window_height: Some(settings.window_height),
             monitor_sidebar_expanded: Some(settings.monitor_sidebar_expanded),
@@ -1337,6 +1369,7 @@ impl PersistedUISettings {
             ask_hotkey: self.ask_hotkey.clone(),
             turn_shortcuts: self.turn_shortcuts.clone(),
             voice_hotkey: self.voice_hotkey.clone(),
+            mac_sound: self.mac_sound.clone(),
             window_width: Some(self.window_width.unwrap_or(defaults.window_width)),
             window_height: Some(self.window_height.unwrap_or(defaults.window_height)),
             monitor_sidebar_expanded: Some(self.monitor_sidebar_expanded.unwrap_or(defaults.monitor_sidebar_expanded)),
@@ -1384,12 +1417,12 @@ fn credential_name(provider: STTProvider) -> String {
 }
 
 #[cfg(feature = "cli")]
-fn local_speech_is_installed() -> bool {
-    crate::local_speech::LocalSpeechModel::is_installed()
+fn local_speech_is_installed(model: &str) -> bool {
+    crate::local_speech::LocalSpeechModel::is_installed(model)
 }
 
 #[cfg(not(feature = "cli"))]
-fn local_speech_is_installed() -> bool {
+fn local_speech_is_installed(_model: &str) -> bool {
     false
 }
 
@@ -1765,6 +1798,41 @@ fn settings_diagnostic_line(error: &UntypeError) -> String {
 
 fn iso8601_now() -> String {
     swift_compat::iso8601_internet_date_time(jiff::Timestamp::now())
+}
+
+/// What happens to what the Mac plays while the user dictates (Settings →
+/// Push-to-Talk; not in the Swift app).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MacSound {
+    Leave,
+    /// The volume goes to nothing from the press to the release.
+    Silence,
+    /// It goes on, and is taken out of the microphone's audio.
+    Remove,
+}
+
+impl MacSound {
+    pub const ALL_CASES: [Self; 3] = [Self::Leave, Self::Silence, Self::Remove];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Leave => "leave",
+            Self::Silence => "silence",
+            Self::Remove => "remove",
+        }
+    }
+
+    pub fn from_raw(raw_value: &str) -> Option<Self> {
+        Self::ALL_CASES.into_iter().find(|case| case.as_str() == raw_value)
+    }
+
+    pub const fn title(self) -> &'static str {
+        match self {
+            Self::Leave => "Leave it",
+            Self::Silence => "Silence it",
+            Self::Remove => "Remove it from the microphone",
+        }
+    }
 }
 
 /// Meeting recording settings (Settings → Meetings).

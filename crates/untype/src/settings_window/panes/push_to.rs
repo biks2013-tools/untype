@@ -1,12 +1,14 @@
 //! Port of `pushToTalkPane` and `pushToActPane` (UntypeSettingsWindow.swift 700-770).
 
+use untype_core::settings_deep_links::{UntypeSettingsDeepLink, UntypeSettingsDeepLinkPane};
 use untype_mac::hands_free_punctuation::HandsFreePreferences;
 use untype_mac::pane_scroll_memory::UntypeSettingsView;
 use untype_mac::turn_shortcuts::TurnShortcut;
-use untype_mac::untype_ui_settings::{UntypeUISettings, UntypeUISettingsPatch};
+use untype_mac::untype_ui_settings::{MacSound, UntypeUISettings, UntypeUISettingsPatch};
 
 use super::super::context::{PaneContext, Snapshot};
-use super::super::form::{Field, FieldStyle, Item, Row, Section, button, field, labeled, toggle};
+use super::super::form::{Field, FieldStyle, Item, Row, Section, button, field, labeled, picker, toggle};
+use super::{permission_row, tone};
 
 /// The hotkey as text beside its keys (706-715, 756-765). There is no key recorder: it is typed.
 fn hotkey_row(key: &str, hotkey: &str, enabled: bool, changed: impl Fn(String) + 'static) -> Row {
@@ -66,6 +68,36 @@ fn hands_free(cx: &PaneContext, change: impl Fn(&mut HandsFreePreferences, bool)
     }
 }
 
+/// Not in the Swift app: what the Mac plays while the user dictates (the user's wish of 2026-12-30).
+fn mac_sound(snapshot: &Snapshot, cx: &PaneContext) -> Section {
+    let sound = snapshot.settings().sound_while_dictating();
+    let mut rows = vec![picker(
+        "ptt.macSound",
+        "While I dictate",
+        MacSound::ALL_CASES.iter().map(|sound| (sound.title().into(), sound.as_str().into())).collect(),
+        sound.as_str(),
+        snapshot.can_reshape_session,
+        cx.update(|value| UntypeUISettingsPatch { mac_sound: Some(value), ..Default::default() }),
+    )];
+    if sound == MacSound::Remove {
+        let (value, screen_tone) = UntypeSettingsView::screen_recording_in_meetings(snapshot.screen_recording_granted);
+        rows.push(permission_row(
+            "ptt.macSound.permission",
+            "Screen & System Audio Recording",
+            value,
+            tone(screen_tone),
+            UntypeSettingsDeepLink::url(UntypeSettingsDeepLinkPane::ScreenCapture),
+            cx,
+        ));
+    }
+    let caption = match sound {
+        MacSound::Leave => "A video or music from the loudspeakers can end up in your text, mostly when it is louder than you or while you pause.",
+        MacSound::Silence => "The Mac's volume goes to nothing from the press of the hotkey to its release, and back to where it was. What plays goes on unheard. Not while untype records a meeting, so that you miss nothing, and not on outputs without a volume of their own (some displays).",
+        MacSound::Remove => "You go on hearing it: untype takes what the Mac plays out of what the microphone hears, as in meetings. It listens to the Mac's sound all the time push-to-talk is ready, and macOS shows that in the menu bar; nothing of it is kept or sent. Words said over a loud video can still be lost. The text comes about a tenth of a second later. People in the room are not removed.",
+    };
+    Section::new(Some("The Mac's sound"), rows, Some(caption.into()))
+}
+
 pub(super) fn push_to_talk_pane(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Section> {
     let settings = snapshot.settings();
     let shaping = snapshot.can_reshape_session;
@@ -113,6 +145,7 @@ pub(super) fn push_to_talk_pane(snapshot: &Snapshot, cx: &PaneContext) -> Vec<Se
             ],
             Some("Works like push-to-talk, with Ask on for that turn alone: say a question and the model's answer is typed in the field. “LeftShift” means only the left Shift key. Needs push-to-talk to be enabled.".into()),
         ),
+        mac_sound(snapshot, cx),
         turn_shortcuts(snapshot, cx),
         Section::new(
             Some("Hands-free (after a tap)"),

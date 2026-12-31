@@ -28,7 +28,7 @@ use crate::sentence_context::SentenceDeliveryPlan;
 use crate::ui_event_text_output::{UIEventTextOutput, WeakUntypeUIModelBox};
 use crate::untype_hotkey_descriptor::ui_diagnostic_line;
 use crate::untype_runtime_factory::{UIRuntimeOptions, UntypeRuntimeSession};
-use crate::untype_ui_settings::{UntypeUIAudioStatusFormatter, UntypeUISettings};
+use crate::untype_ui_settings::{MacSound, UntypeUIAudioStatusFormatter, UntypeUISettings};
 
 const WARM_SESSION_RECYCLE_SECONDS: f64 = 5.0 * 60.0;
 const AUDIO_EVENT_INTERVAL: f64 = 2.0;
@@ -223,6 +223,10 @@ impl UntypeUIModel {
                 events.send_current(generation, move |model| model.handle_session_event(event, owner));
             }),
         );
+        if self.settings().sound_while_dictating() == MacSound::Remove {
+            let log = to_ui.clone();
+            options.speaker_remover = Some(Arc::new(move |line| log.event(line)));
+        }
         let (ui, system) = (to_ui.clone(), self.system.clone());
         options.focused_input_preparation = Arc::new(move || {
             let (ui, system) = (ui.clone(), system.clone());

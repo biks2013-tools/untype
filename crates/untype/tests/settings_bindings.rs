@@ -352,7 +352,7 @@ fn locked_child() {
     assert_eq!(
         disabled,
         [
-            "ptt.enabled", "ptt.hotkey", "ptt.askEnabled", "ptt.after.refine",
+            "ptt.enabled", "ptt.hotkey", "ptt.askEnabled", "ptt.macSound", "ptt.after.refine",
             "ptt.after.translate",
             "ptt.after.ask",
             "ptt.after.alternative",

@@ -2,9 +2,13 @@
 
 ## Pending
 
+- **The Mac's sound while dictating** (2026-12-30, build 133; in 132 the choice did not count until the turn after the next; Settings → Push-to-Talk): to try with a real video from the loudspeakers, both "Silence it" and "Remove it from
+  the microphone". Offline (synthetic voices, the model on this Mac) removing did well up to a video as loud as the user and failed with one 6 dB louder; the first
+  word can be lost while the canceller learns the room. A crash of untype within a dictation leaves the volume at nothing.
 - **The speech model on this Mac** (2026-12-30, plan-003; build 131): tried by the user in two short dictations on 2026-12-30; to try in a noisy room, for long dictations, with Quick Close, and on a
   slower Mac. "Only my voice" and meetings stay with Soniox. Its number style ("5η στις 10") is the model's. `language_runs.rs`, `engine.rs` and the list of files are copies
   of untype studio's: a correction belongs in both, until they are a library. The download from Settings was tested with a small local server, not with the 2.4 GB.
+- **Whisper on this Mac** (2026-12-30, plan-003, build 134): to try with the real microphone. In Greek it makes about four times the mistakes of Cohere Transcribe 2.
 - **Meetings with a model of their own** (2026-12-30): not tried in a real meeting while dictation uses ElevenLabs or Google. `gemini-transcribe-live-1`, new in the
   list, was not tried with a real key.
 - **Only my voice, judged on the Mac** (2026-12-29, plan-002). To try with the real microphone: teaching (Settings → Speech → Add my voice), a held and a

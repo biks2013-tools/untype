@@ -32,6 +32,7 @@ use untype_core::untype_error::UntypeError;
 use untype_core::user_dictionary::{DictionaryCorrector, UserDictionary};
 use untype_core::voice_filter::SonioxVoiceFilterMode;
 
+use crate::speaker_remover::{SpeakerFreeAudioSource, SpeakerRemoverLog};
 use crate::local_speech::{LocalTranscriber, LocalTranscriberOptions};
 use crate::av_foundation_audio_source::{AVFoundationAudioSource, AVFoundationAudioSourceOptions};
 use crate::focused_input_delivery::{FocusedInputDelivery, FocusedInputDeliveryMethod, FocusedInputDeliveryResult};
@@ -122,6 +123,9 @@ pub type SelectionReplacer =
 pub struct UIRuntimeOptions {
     pub audio_gate: Option<Arc<dyn RuntimeAudioGate>>,
     pub audio_source: Option<Arc<dyn RuntimeAudioSource>>,
+    /// What the Mac plays is removed from the microphone (not in the Swift
+    /// app); gets the lines for the event log.
+    pub speaker_remover: Option<SpeakerRemoverLog>,
     pub transcript: UITranscriptSink,
     pub protocol_output: Arc<dyn TextOutput>,
     pub diagnostics_output: Arc<dyn TextOutput>,
@@ -150,6 +154,7 @@ impl UIRuntimeOptions {
         Self {
             audio_gate: None,
             audio_source: None,
+            speaker_remover: None,
             transcript,
             protocol_output,
             diagnostics_output,
@@ -342,6 +347,7 @@ impl UntypeRuntimeFactory {
         let UIRuntimeOptions {
             audio_gate,
             audio_source: supplied_audio_source,
+            speaker_remover,
             transcript,
             protocol_output,
             diagnostics_output,
@@ -398,6 +404,10 @@ impl UntypeRuntimeFactory {
         let audio_source = supplied_audio_source.unwrap_or_else(|| {
             Arc::new(AVFoundationAudioSource::new(AVFoundationAudioSourceOptions::from_config(config)))
         });
+        let audio_source = match speaker_remover {
+            Some(log) => Arc::new(SpeakerFreeAudioSource::new(audio_source, config.sample_rate, log)),
+            None => audio_source,
+        };
         let transcriber: Arc<dyn RuntimeTranscriber> = match config.stt_provider {
             STTProvider::Soniox => {
                 let soniox = SonioxTranscriber::with_options(

@@ -158,7 +158,8 @@ impl ConfigResolver {
 
         if provider == STTProvider::Local && !provider.models().contains(&model.as_str()) {
             return Err(UntypeError::invalid_configuration(format!(
-                "--model / UNTYPE_MODEL must be {default_model} when --stt-provider=local. Got: '{model}'."
+                "--model / UNTYPE_MODEL must be one of {} when --stt-provider=local. Got: '{model}'.",
+                provider.models().join(", ")
             )));
         }
 
@@ -189,13 +190,14 @@ impl ConfigResolver {
             ));
         }
 
-        if provider == STTProvider::Local
-            && let Some(unknown) = languages.iter().find(|l| *l != "auto" && !STTProvider::LOCAL_LANGUAGES.contains(&l.as_str()))
-        {
-            return Err(UntypeError::invalid_configuration(format!(
-                "The speech model on this Mac does not know the language '{unknown}'. It knows: {}.",
-                STTProvider::LOCAL_LANGUAGES.join(", ")
-            )));
+        if provider == STTProvider::Local {
+            let known = STTProvider::local_languages(&model);
+            if let Some(unknown) = languages.iter().find(|language| *language != "auto" && !known.contains(&language.as_str())) {
+                return Err(UntypeError::invalid_configuration(format!(
+                    "The speech model {model} does not know the language '{unknown}'. It knows: {}.",
+                    known.join(", ")
+                )));
+            }
         }
 
         let sample_rate = self.parse_positive_int(

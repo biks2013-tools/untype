@@ -52,6 +52,8 @@ type Load = Arc<dyn Fn() -> Result<Box<dyn Hearing>, String> + Send + Sync>;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct LocalTranscriberOptions {
+    /// One of `STTProvider::Local.models()`.
+    pub model: String,
     /// The languages expected, the main one first; empty: any of the model's.
     pub languages: Vec<String>,
     pub enable_endpoint_detection: bool,
@@ -60,7 +62,7 @@ pub struct LocalTranscriberOptions {
 impl LocalTranscriberOptions {
     pub fn from_config(config: &ResolvedConfig) -> Self {
         let languages = config.languages.iter().filter(|language| *language != "auto").cloned().collect();
-        Self { languages, enable_endpoint_detection: config.enable_endpoint_detection }
+        Self { model: config.model.clone(), languages, enable_endpoint_detection: config.enable_endpoint_detection }
     }
 }
 
@@ -132,7 +134,8 @@ fn step(length: usize, speech: &[Span], ends_at_pauses: bool) -> Step {
 
 impl LocalTranscriber {
     pub fn new(options: LocalTranscriberOptions) -> Self {
-        Self::with_hearing(options, Arc::new(|| LoadedModel::get().map(|model| Box::new(model) as Box<dyn Hearing>)))
+        let model = options.model.clone();
+        Self::with_hearing(options, Arc::new(move || LoadedModel::get(&model).map(|model| Box::new(model) as Box<dyn Hearing>)))
     }
 
     /// For tests: `load` gives what hears.

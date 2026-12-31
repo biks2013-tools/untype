@@ -1,16 +1,16 @@
 //! Dictation with a model that hears whole pieces of sound
 //! (`local_speech/transcriber.rs`): with a stand-in, and with the real model
-//! when `UNTYPE_LOCAL_SPEECH=<16 kHz mono wav>` is given.
+//! when `UNTYPE_LOCAL_SPEECH=<16 kHz mono wav>` is given (`UNTYPE_LOCAL_MODEL`: which).
 #![cfg(feature = "cli")]
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use bytes::Bytes;
 use untype_core::transcription_session_types::{RuntimeTranscriber, TranscriberEventHandlers};
 use untype_core::untype_error::UntypeError;
-use untype_mac::local_speech::{Hearing, LocalTranscriber, LocalTranscriberOptions};
+use untype_mac::local_speech::{Hearing, LocalSpeechModel, LocalTranscriber, LocalTranscriberOptions};
 
 /// 100 ms of sound of one value.
 fn sound(value: i16, tenths: usize) -> Vec<Bytes> {
@@ -51,7 +51,7 @@ type Said = Arc<Mutex<Vec<String>>>;
 
 async fn started(ends_at_pauses: bool, fake: Fake) -> (Arc<LocalTranscriber>, Said) {
     let options =
-        LocalTranscriberOptions { languages: vec!["el".into(), "en".into()], enable_endpoint_detection: ends_at_pauses };
+        LocalTranscriberOptions { model: String::new(), languages: vec!["el".into(), "en".into()], enable_endpoint_detection: ends_at_pauses };
     let fake = Mutex::new(Some(fake));
     let transcriber = Arc::new(LocalTranscriber::with_hearing(
         options,
@@ -157,7 +157,7 @@ async fn failures_are_told() {
     tokio::time::sleep(Duration::from_millis(50)).await;
     assert_eq!(finals(&said), ["error local_speech: Speech recognition on this Mac: no"]);
 
-    let options = LocalTranscriberOptions { languages: Vec::new(), enable_endpoint_detection: true };
+    let options = LocalTranscriberOptions { model: String::new(), languages: Vec::new(), enable_endpoint_detection: true };
     let missing = LocalTranscriber::with_hearing(options, Arc::new(|| Err("not there".to_string())));
     let error = missing.start().await.unwrap_err();
     // Not tried again and again: the user has to do something.
@@ -190,9 +190,16 @@ async fn the_real_model_dictates() {
     let file = std::fs::read(path).unwrap();
     let pcm = file[file.windows(4).position(|name| name == b"data").unwrap() + 8..].to_vec();
     let transcriber = LocalTranscriber::new(LocalTranscriberOptions {
+        model: std::env::var("UNTYPE_LOCAL_MODEL").unwrap_or_else(|_| "cohere-transcribe-2".to_string()),
         languages: vec!["el".into(), "en".into()],
         enable_endpoint_detection: true,
     });
+    // Brings the model as the button in Settings does, when asked to.
+    if std::env::var("UNTYPE_LOCAL_BRING").is_ok() {
+        let model = std::env::var("UNTYPE_LOCAL_MODEL").unwrap();
+        LocalSpeechModel::download(&model, &AtomicBool::new(false), &|_| {}).await.unwrap();
+        assert!(LocalSpeechModel::is_installed(&model));
+    }
     let said = listen(&transcriber);
     let begun = Instant::now();
     transcriber.start().await.unwrap();

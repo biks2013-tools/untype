@@ -48,7 +48,7 @@ impl STTProvider {
             Self::Soniox => "stt-rt-v6",
             Self::Elevenlabs => "scribe_v3_live",
             Self::Google => "gemini-3.5-transcribe-live",
-            Self::Local => "cohere-transcribe-2",
+            Self::Local => Self::COHERE_TRANSCRIBE,
         }
     }
 
@@ -60,13 +60,29 @@ impl STTProvider {
             Self::Soniox => &["stt-rt-v6"],
             Self::Elevenlabs => &["scribe_v3_live"],
             Self::Google => &["gemini-3.5-transcribe-live", "gemini-transcribe-live-1"],
-            Self::Local => &["cohere-transcribe-2"],
+            Self::Local => &[Self::COHERE_TRANSCRIBE, Self::WHISPER],
         }
     }
 
-    /// The languages the model on this Mac knows.
-    pub const LOCAL_LANGUAGES: [&'static str; 14] =
+    /// The models that run on this Mac.
+    pub const COHERE_TRANSCRIBE: &'static str = "cohere-transcribe-2";
+    pub const WHISPER: &'static str = "whisper-large-v3-turbo";
+
+    /// The languages a model on this Mac knows.
+    pub fn local_languages(model: &str) -> &'static [&'static str] {
+        if model == Self::WHISPER { &Self::WHISPER_LANGUAGES } else { &Self::COHERE_LANGUAGES }
+    }
+
+    const COHERE_LANGUAGES: [&'static str; 14] =
         ["el", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "ar", "zh", "ja", "ko", "vi"];
+    const WHISPER_LANGUAGES: [&'static str; 100] = [
+        "en", "zh", "de", "es", "ru", "ko", "fr", "ja", "pt", "tr", "pl", "ca", "nl", "ar", "sv", "it", "id", "hi",
+        "fi", "vi", "he", "uk", "el", "ms", "cs", "ro", "da", "hu", "ta", "no", "th", "ur", "hr", "bg", "lt", "la",
+        "mi", "ml", "cy", "sk", "te", "fa", "lv", "bn", "sr", "az", "sl", "kn", "et", "mk", "br", "eu", "is", "hy",
+        "ne", "mn", "bs", "kk", "sq", "sw", "gl", "mr", "pa", "si", "km", "sn", "yo", "so", "af", "oc", "ka", "be",
+        "tg", "sd", "gu", "am", "yi", "lo", "uz", "fo", "ht", "ps", "tk", "nn", "mt", "sa", "lb", "my", "bo", "tl",
+        "mg", "as", "tt", "haw", "ln", "ha", "ba", "jw", "su", "yue",
+    ];
 
     /// Empty for the model on this Mac.
     pub const fn default_endpoint(self) -> &'static str {

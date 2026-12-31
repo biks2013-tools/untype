@@ -19,6 +19,8 @@ use crate::meeting_attachments::MeetingClipboardContent;
 use crate::meeting_calendar::{CalendarAttendee, CalendarMeeting, MeetingCalendar};
 use crate::meeting_recorder::{MeetingError, MeetingRecorder, MeetingRecordingOptions, MeetingStopReason};
 use crate::transcription_window::TranscriptionRow;
+use crate::system_output_volume::OutputVolumeDuck;
+use crate::untype_ui_settings::MacSound;
 
 /// `folder.lastPathComponent` as a title: its words, with spaces (the
 /// folder has `-`); empty until the meeting has a name.
@@ -302,30 +304,39 @@ impl UntypeUIModel {
 
     /// While the user dictates into the assistant window, loud sound from
     /// the Mac (the call) is lowered so that speech recognition hears the
-    /// user; it goes back when the dictation ends (plan-078).
+    /// user; it goes back when the dictation ends (plan-078). And it is
+    /// silenced in every dictation when Settings → Push-to-Talk says so, but
+    /// not while a meeting is recorded: the user would miss what is said.
     pub(super) fn update_output_volume_duck(&self) {
         if !self.is_hotkey_pressed() {
             self.restore_output_volume();
             return;
         }
-        if !self.assistant_window_is_key() {
+        let silences = self.settings().sound_while_dictating() == MacSound::Silence
+            && !self.read(|state| state.meeting_recording || state.meeting_busy);
+        let target = if silences {
+            0.0
+        } else if self.assistant_window_is_key() {
+            OutputVolumeDuck::QUIET
+        } else {
             return;
-        }
+        };
+        let whom = if silences { "" } else { " to the assistant" };
         let current = self.system.output_volume();
-        let Some(quiet) = self.inner().output_volume_duck.begin(current) else {
+        let Some(quiet) = self.inner().output_volume_duck.begin_at(current, target) else {
             return;
         };
         if self.system.set_output_volume(quiet) {
             self.append_event(&format!(
-                "diagnostic.info: [untype] sound lowered while dictating to the assistant ({}% → {}%)",
+                "diagnostic.info: [untype] sound lowered while dictating{whom} ({}% → {}%)",
                 percent(current.unwrap_or(0.0)),
                 percent(quiet)
             ));
         } else {
             self.inner().output_volume_duck.end(None);
-            self.append_event(
-                "diagnostic.warning: [untype] the sound could not be lowered while dictating to the assistant: this output has no volume untype can set",
-            );
+            self.append_event(&format!(
+                "diagnostic.warning: [untype] the sound could not be lowered while dictating{whom}: this output has no volume untype can set"
+            ));
         }
     }
 

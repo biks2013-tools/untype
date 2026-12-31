@@ -102,6 +102,8 @@ impl SystemOutputVolume {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct OutputVolumeDuck {
     previous: Option<f32>,
+    /// What it was lowered to.
+    quiet: f32,
 }
 
 impl OutputVolumeDuck {
@@ -120,19 +122,24 @@ impl OutputVolumeDuck {
     /// What to set the volume to at the start of a dictation, given the
     /// volume now (`None`: leave it).
     pub fn begin(&mut self, current: Option<f32>) -> Option<f32> {
+        self.begin_at(current, Self::QUIET)
+    }
+
+    /// The same, down to `quiet` (0: silence).
+    pub fn begin_at(&mut self, current: Option<f32>, quiet: f32) -> Option<f32> {
         if self.previous.is_some() {
             return None;
         }
-        let current = current.filter(|current| *current > Self::QUIET + 0.01)?;
-        self.previous = Some(current);
-        Some(Self::QUIET)
+        let current = current.filter(|current| *current > quiet + 0.01)?;
+        *self = Self { previous: Some(current), quiet };
+        Some(quiet)
     }
 
     /// What to set the volume to at the end, given the volume now (`None`:
     /// leave it, nothing was lowered or the user changed it meanwhile).
     pub fn end(&mut self, current: Option<f32>) -> Option<f32> {
         let previous = self.previous.take()?;
-        current.filter(|current| (current - Self::QUIET).abs() < 0.02)?;
+        current.filter(|current| (current - self.quiet).abs() < 0.02)?;
         Some(previous)
     }
 }

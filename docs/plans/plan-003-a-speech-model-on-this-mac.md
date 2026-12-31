@@ -45,3 +45,13 @@ Not measured: real dictations, a noisy room, memory of the GPU, battery, a slowe
   of its second half. Partials lose the final period. A sound without speech gives no words.
 - Measured through the whole transcriber, synthetic voices, at the pace of speech: the text comes 80 to 260 ms after the release, also for Greek followed by
   English (`UNTYPE_LOCAL_SPEECH=<wav> cargo test --release -p untype-mac --test local_transcriber_tests real -- --nocapture`).
+
+## Whisper Large v3 Turbo (2026-12-30)
+
+Request: the Whisper that the user runs with whisper.cpp, as a second model on this Mac. It is chosen in Settings → Speech → Model (`whisper-large-v3-turbo`, 100 languages); Cohere stays the default.
+
+- whisper.cpp's own file (1.6 GB) is read by transcribe.cpp: no server. When it is in `~/whisper-models` it is copied from there and checked, not downloaded.
+- One engine is loaded at a time. The files that find speech and its language are shared; they go with the last model.
+- Whisper writes subtitles' credits for silence and leaves out sentences around a pause. So it gets no audio without speech, it is asked for the times of its sentences, a made-up answer (credits, or a sentence that ends after the audio) is asked for again with a little silence in front, and speech without words is heard again.
+- Errors on the same unseen clips: Greek 11.8 % (Cohere 2.7 %), English 6.3 % (4.8 %); the table is in untype studio's `docs/plans/plan-002-whisper.md`.
+- After the release of the key the text came in 0.2 to 0.8 s (synthetic voice).
